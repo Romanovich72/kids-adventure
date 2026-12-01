@@ -749,7 +749,7 @@ body[data-tab=girl] .room-copy h1{color:#ffe1cb}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.treasure-item.ready{transition:transform 180ms ease}.treasure-item.ready:hover{transform:translateY(-3px)}}
 
-body[data-section=map]{background:linear-gradient(#2b183ad9,#321d40bd),url("../assets/scenes/world-background.webp") center/cover fixed}
+body[data-section=map]{background:linear-gradient(#2b183ad9,#321d40bd),url("../assets/scenes/world-background.webp") center/cover}
 body[data-section=map] #map.world-map{display:grid;grid-template-areas:"goal" "locate" "world" "book";grid-template-columns:minmax(0,1fr);gap:10px;width:min(1250px,100%);margin:auto}
 .world-brief{grid-area:goal;color:#4e2a18;border:2px solid #d39a4f;border-radius:22px;padding:clamp(12px,1.3vw,22px);background:linear-gradient(115deg,#fff1ce75,#f8d59b44),var(--paper-art) center/cover;box-shadow:inset 0 0 0 2px #fff0bcaa,inset 0 -5px 15px #ae75375e,0 4px #774624,0 9px 18px #20102480}
 .world-prize{display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:6px}
@@ -780,7 +780,7 @@ body[data-section=map] #map.world-map{display:grid;grid-template-areas:"goal" "l
 }
 .world-stages li{
   display:grid;grid-template-columns:min(38%,76px) minmax(0,1fr);align-items:center;gap:6%;
-  font:700 clamp(11px,3.35cqi,17px)/1.09 var(--display)
+  font:700 clamp(10.5px,3.1cqi,16px)/1.09 var(--display)
 }
 .world-stages small{display:block;font:700 clamp(10px,2.7cqi,14px)/1.12 system-ui;color:#664020;margin-top:4px}
 .stage-image{width:100%;position:relative;aspect-ratio:1}
@@ -814,6 +814,7 @@ body[data-section=map] #map.world-map{display:grid;grid-template-areas:"goal" "l
 body[data-section=map] .history{width:min(1250px,100%);margin:12px auto 0;padding:8px 16px;color:#f6e1bb;border:1px solid #886843;background:#34213eed;border-radius:14px}
 .history summary{font-weight:600;cursor:pointer}.history[open] button{margin-top:8px}
 @media(min-width:900px){
+ body[data-section=map]{background-attachment:fixed}
  body[data-section=map] #map.world-map{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-areas:"goal world" "book world" "locate world";position:relative;column-gap:18px;align-items:start}
  .world-window{position:absolute;inset:0;overflow-y:auto;scrollbar-color:#b79157 #443044}
  .world-prize img{max-height:clamp(78px,11vh,120px);object-fit:contain}
@@ -934,9 +935,11 @@ body:has(#parent[open]){overflow:hidden}
  #parent.parent-authorized{width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
  .parent-heading{padding:5px 12px;padding-top:max(5px,env(safe-area-inset-top))}
  .parent-heading>img{width:38px;height:38px}
- #parent-content{flex:1;padding:12px;scroll-padding-bottom:16px}
+ .parent-heading,.parent-nav,#parent-status{flex:none}
+ #parent-content{flex:1 1 auto;padding:12px;scroll-padding-bottom:16px}
+ #parent.parent-authorized #parent-content{flex:1}
  #parent-status{padding:4px 12px}
- .parent-nav{order:3;flex:none;margin:0;padding:4px 4px max(5px,env(safe-area-inset-bottom));border-radius:0;gap:3px}
+ .parent-nav{order:3;margin:0;padding:4px 4px max(5px,env(safe-area-inset-bottom));border-radius:0;gap:3px}
  #parent .parent-nav button{font-size:12px;padding-inline:2px;min-width:44px}
  .parent-overview-grid,.parent-catalog-grid{grid-template-columns:minmax(0,1fr)}
  .parent-catalog-grid:has(.parent-editor)>.parent-catalog-list{display:none}
@@ -1042,7 +1045,7 @@ body:has(#parent[open]){overflow:hidden}
     <button id="import" type="button">Импортировать JSON</button>
     <input id="backup-file" type="file" accept=".json,application/json" hidden>
   </div>
-  <p id="backup-status" class="hint" role="status"></p>
+  <div id="backup-status" class="hint" role="status"></div>
 </dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -1477,13 +1480,17 @@ function catalogImage(type, item) {
   const name = type === "quests" ? questIllustration(item) : rewardIllustration(item);
   return `<img src="../assets/${type}/${name}.webp" alt="">`;
 }
-function parentHistoryRow(entry) {
+function parentHistoryRow(entry, withDate = false) {
   const art = {quest:"nav-quests",reward:"coin",energy:"energy",family:"chest",undo:"undo",catalog:"nav-quests",settings:"parent-shield"}[entry.kind] ?? "history-book";
   const values = [["coins","монет"],["xp","XP"],["energy","сфер"]].filter(([key]) => entry[key])
     .map(([key,label]) => (entry[key] > 0 ? "+" : "−") + Math.abs(entry[key]) + " " + label);
   const title = [profiles[entry.hero]?.name, entry.kind ? eventKinds[entry.kind] : "Без категории"].filter(Boolean).join(" · ");
+  const date = new Date(entry.at);
+  const time = date.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const month = withDate ? date.toLocaleDateString("ru-RU",{month:"short"}).replace(/\.$/,"") : "";
+  const timestamp = withDate ? date.getDate() + " " + month + ", " + time : time;
   return `<li>${uiArt(art)}<span>${esc(entry.text)}${title ? `<small>${title}</small>` : ""}${values.length ? `<small>${values.join(" · ")}</small>` : ""}</span>
-    <time datetime="${esc(entry.at)}">${new Date(entry.at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</time></li>`;
+    <time datetime="${esc(entry.at)}">${esc(timestamp)}</time></li>`;
 }
 function parentOverview() {
   const kids = Object.entries(profiles).map(([id, profile]) => {
@@ -1505,7 +1512,7 @@ function parentOverview() {
         `<li ${state.steps < index*10 ? "data-future" : ""}><img src="../assets/map/stage-${art}.webp" alt=""><span>${index ? index*10 : "Старт"}</span></li>`).join("")}</ol>
       <div class="actions">${parentButton("Изменить приз",'data-parent-tab="settings" data-prize-link')}${state.steps === GOAL ? parentButton("Семейный приз получен","data-family") : ""}</div></section></div>
     <section class="parent-section"><div class="parent-title-row"><h3>Последние действия</h3>${parentButton("Вся история",'data-parent-tab="history"',"history-book")}</div>
-    ${state.history.length ? `<ul class="parent-list">${state.history.slice(0,3).map(parentHistoryRow).join("")}</ul>` : "<p>Событий пока нет.</p>"}</section></div>`;
+    ${state.history.length ? `<ul class="parent-list">${state.history.slice(0,3).map(entry => parentHistoryRow(entry,true)).join("")}</ul>` : "<p>Событий пока нет.</p>"}</section></div>`;
 }
 function parentUndo() {
   if (!state.undo) return "<p>Действий для отмены нет.</p>";
@@ -2108,7 +2115,7 @@ $("export").addEventListener("click", () => {
 });
 $("import").addEventListener("click", () => {
   if (state.pin && !unlocked) {
-    $("backup-status").innerHTML = '<form id="import-auth"><label>PIN родителя<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label><button>Продолжить импорт</button></form>';
+    $("backup-status").innerHTML = '<form id="import-auth"><label>PIN родителя<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" aria-describedby="import-pin-error" required></label><p id="import-pin-error"></p><button>Продолжить импорт</button></form>';
     $("import-auth").querySelector("input").focus();
     return;
   }
@@ -2116,10 +2123,16 @@ $("import").addEventListener("click", () => {
 });
 $("backup-status").addEventListener("submit", event => {
   event.preventDefault();
-  if (new FormData(event.target).get("pin") !== state.pin) {
-    notify("PIN не совпадает.");
+  const input = event.target.elements.pin;
+  const error = $("import-pin-error");
+  if (input.value !== state.pin) {
+    error.textContent = "PIN не совпадает.";
+    input.setAttribute("aria-invalid","true");
+    input.select();
     return;
   }
+  error.textContent = "";
+  input.removeAttribute("aria-invalid");
   $("backup-file").click();
 });
 $("backup-file").addEventListener("change", async event => {
