@@ -1,0 +1,160 @@
+{
+  "quests": [
+    {
+      "id": "teeth",
+      "label": "Гигиена",
+      "src": "assets/quests/teeth.webp"
+    },
+    {
+      "id": "room",
+      "label": "Уборка",
+      "src": "assets/quests/room.webp"
+    },
+    {
+      "id": "dishes",
+      "label": "Посуда",
+      "src": "assets/quests/dishes.webp"
+    },
+    {
+      "id": "homework",
+      "label": "Уроки",
+      "src": "assets/quests/homework.webp"
+    },
+    {
+      "id": "sport",
+      "label": "Спорт",
+      "src": "assets/quests/sport.webp"
+    },
+    {
+      "id": "art",
+      "label": "Рисование",
+      "src": "assets/quests/art.webp"
+    },
+    {
+      "id": "music",
+      "label": "Музыка",
+      "src": "assets/quests/music.webp"
+    },
+    {
+      "id": "cooking",
+      "label": "Готовка",
+      "src": "assets/quests/cooking.webp"
+    },
+    {
+      "id": "plants",
+      "label": "Растения",
+      "src": "assets/quests/plants.webp"
+    },
+    {
+      "id": "pets",
+      "label": "Питомцы",
+      "src": "assets/quests/pets.webp"
+    },
+    {
+      "id": "reading",
+      "label": "Чтение",
+      "src": "assets/quests/reading.webp"
+    },
+    {
+      "id": "quest",
+      "label": "Любой квест",
+      "src": "assets/quests/quest.webp"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "sweets",
+      "label": "Сладости",
+      "src": "assets/rewards/sweets.webp"
+    },
+    {
+      "id": "console",
+      "label": "Приставка",
+      "src": "assets/rewards/console.webp"
+    },
+    {
+      "id": "home",
+      "label": "Домик",
+      "src": "assets/rewards/home.webp"
+    },
+    {
+      "id": "cinema",
+      "label": "Кино",
+      "src": "assets/rewards/cinema.webp"
+    },
+    {
+      "id": "pizza",
+      "label": "Пицца",
+      "src": "assets/rewards/pizza.webp"
+    },
+    {
+      "id": "toy",
+      "label": "Игрушки",
+      "src": "assets/rewards/toy.webp"
+    },
+    {
+      "id": "adventure",
+      "label": "Поход",
+      "src": "assets/rewards/adventure.webp"
+    },
+    {
+      "id": "gift",
+      "label": "Подарок",
+      "src": "assets/rewards/gift.webp"
+    },
+    {
+      "id": "bike",
+      "label": "Велосипед",
+      "src": "assets/rewards/bike.webp"
+    },
+    {
+      "id": "skates",
+      "label": "Ролики",
+      "src": "assets/rewards/skates.webp"
+    },
+    {
+      "id": "art",
+      "label": "Рисование",
+      "src": "assets/rewards/art.webp"
+    },
+    {
+      "id": "park",
+      "label": "Парк развлечений",
+      "src": "assets/rewards/park.webp"
+    }
+  ],
+  "ui": [
+    {
+      "id": "coin",
+      "src": "assets/ui/coin.webp"
+    },
+    {
+      "id": "star",
+      "src": "assets/ui/star.webp"
+    },
+    {
+      "id": "energy",
+      "src": "assets/ui/energy.webp"
+    },
+    {
+      "id": "energy-off",
+      "src": "assets/ui/energy-off.webp"
+    },
+    {
+      "id": "chest",
+      "src": "assets/ui/chest.webp"
+    },
+    {
+      "id": "chest-open",
+      "src": "assets/ui/chest-open.webp"
+    },
+    {
+      "id": "trophy",
+      "src": "assets/ui/trophy.webp"
+    },
+    {
+      "id": "lock",
+      "src": "assets/ui/lock.webp"
+    }
+  ]
+}

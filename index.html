@@ -191,12 +191,11 @@
   .pawn { width: clamp(21px, 4vw, 32px); }
   .pawn .ico { width: 68%; height: 68%; }
 
-  .catalog article:first-child { background: #fff9ee; border-top: 5px solid #ffbd6b; }
-  .catalog article:last-child { background: #fff4fa; border-top: 5px solid #d38bc0; }
+
 
 
   .catalog .row .tile-icon { background: linear-gradient(#fff5e2,#ffd8b4); box-shadow: inset 0 2px 0 white, 0 2px 0 #bb806733; }
-  .catalog article:last-child .tile-icon { background: linear-gradient(#ffeef7,#efccf5); }
+
   .pill { white-space: nowrap; }
   .locked .pill { filter: saturate(.4); }
   .history { margin-top: 16px; }
@@ -260,7 +259,7 @@
   .catalog .row:nth-child(2) { --tile:#e6f0d9; }
   .catalog .row:nth-child(3) { --tile:#e8e3fc; }
   .catalog .row:nth-child(4) { --tile:#fce0dc; }
-  .catalog article:last-child .row { --tile:#f3def4; }
+
   .catalog .row .tile-icon { border-radius:18px; }
   .catalog .row .label { grid-column:1/-1; line-height:1.25; }
   .catalog .pill { justify-self:end; }
@@ -438,6 +437,529 @@
   .custom-items .actions { margin-top:6px; }
   #parent-content details { margin:12px 0; }
   #parent-content summary { cursor:pointer; font-weight:800; }
+
+html{background:#171129}:root{--world:#171129;--surface:#251a3c;--raised:#362650;--cream:#f1e8fa;--snow:#fff8f0;--dim:#cfc0de;--gold:#ffd477;--border:#ffffff26;--r:22px;--space:clamp(12px,2vw,24px)}
+body{background:radial-gradient(ellipse at 55% 0,#362251 0,transparent 54%),var(--world);color:var(--snow);font-family:system-ui,"Segoe UI",sans-serif}
+.app{width:min(1120px,100%);padding:12px var(--space) calc(100px + env(safe-area-inset-bottom))}
+.world-header{display:flex;flex-wrap:wrap;gap:12px;padding:0;border:0;box-shadow:none;background:none;margin:0 0 12px}
+.world-brand{font-size:clamp(13px,3.7vw,21px);font-weight:850;line-height:1.08;flex:1}
+.hero-picker{display:flex;gap:6px}
+.hero-picker button,.world-header #parent-open{padding:3px;min-width:44px;height:44px;border-radius:13px;background:var(--raised);border:1px solid var(--border);box-shadow:none;color:var(--snow)}
+.hero-picker button[aria-pressed=true]{border:2px solid var(--gold);box-shadow:0 0 0 2px #ffd47726}
+.hero-picker img{width:34px;height:34px;object-fit:cover;border-radius:9px;display:block}
+.portrait-choice{display:grid;place-items:center}
+.portrait-choice>*{grid-area:1/1}
+.portrait-choice img{z-index:1}
+.ui-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #170b2660)}
+.world-header #parent-open .ui-art{width:32px;height:32px;margin:auto}
+.world-hud{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.78fr) minmax(0,1fr);gap:6px;margin-bottom:12px}
+.hud-tile{min-width:0;display:flex;align-items:center;gap:5px;padding:7px 6px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:inset 0 1px #ffffff20;min-height:54px;font-variant-numeric:tabular-nums}
+.hud-tile .ui-art{flex:none;width:23px;height:23px}
+.hud-tile strong,.hud-tile small{display:block;overflow-wrap:anywhere}
+.hud-tile strong{font-size:clamp(12px,3.4vw,17px)}
+.hud-tile small{font-size:10px;color:var(--dim)}
+.hud-xp{min-width:0;flex:1}
+.hud-xp progress{margin:3px 0;height:5px}
+.world-hud progress,.family-card progress{--accent:#b57724}
+.hud-energy{justify-content:center;gap:0}
+.hud-energy .ui-art{width:31%;height:32px}
+.hud-energy .lit{animation:orb-breathe 4s ease-in-out infinite alternate}
+@keyframes orb-breathe{to{filter:drop-shadow(0 0 4px #ffb14b75)}}
+#home{display:grid;gap:12px}
+.room{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);min-height:clamp(300px,96vw,490px);display:flex;align-items:flex-end;background:radial-gradient(ellipse at 50% 40%,#634964,#251a3c);box-shadow:0 12px 24px #120a2380}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;z-index:-2}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#180e2bde);z-index:-1}
+.room-copy{padding:18px;color:#fff8ef}
+.room-copy h1{font-size:clamp(29px,7.8vw,48px);letter-spacing:-.04em;line-height:1.08}
+.room-copy p{font-size:clamp(13px,3.7vw,17px);margin-top:4px}
+.home-side{display:grid;gap:12px;align-content:center}
+.family-card{width:100%;text-align:left;display:grid;grid-template-columns: minmax(0,1fr) 68px;align-items:center;gap:7px;background:var(--cream);color:#241633;border:1px solid #fff8;padding:12px;box-shadow:inset 0 2px #fff8,0 5px #241633}
+.family-card h2{font-size:clamp(16px,4.3vw,22px);margin:0 0 4px}
+.family-card p,.family-card small{font-size:13px;line-height:1.35}
+.family-card progress{height:8px;margin:6px 0}
+.world-nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:6px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#211631;border-top:1px solid #68547d}
+.world-nav button{display:grid;justify-items:center;gap:3px;color:var(--dim);padding:4px 2px;font-size:11px;min-height:48px;min-width:0;border:1px solid transparent}
+.world-nav .ico,.world-nav .ui-art{width:22px;height:22px;margin:0}
+.world-nav button[aria-current=page]{color:var(--gold);background:var(--raised);border-color:#ffd47750}
+.catalog,.dashboard{display:block;margin-top:0}
+body[data-section=quests] .catalog .shop,body[data-section=shop] .catalog .quests{display:none}
+.catalog .panel,.dashboard .map-hero,.history{color:#302340}
+.history{margin-top:20px}body:not([data-section=map]) .history{display:none}.world-header #parent-open .ico{width:26px;height:26px}
+@media(min-width:760px){
+.app{padding-top:22px;padding-bottom:28px}
+.world-header{margin-bottom:16px}.hero-picker button,.world-header #parent-open{width:52px;height:52px}.hero-picker img{width:41px;height:41px}
+.world-hud{gap:12px;max-width:640px;margin:0 auto 18px}.hud-tile{padding:8px 12px;min-height:60px;gap:8px}.hud-tile .ui-art{width:29px;height:29px}.hud-tile small{font-size:12px}.hud-energy .ui-art{width:34px;height:34px}
+.world-nav{position:static;border:1px solid var(--border);border-radius:16px;padding:5px;max-width:640px;margin:0 auto 18px}.world-nav button{grid-auto-flow:column;justify-content:center;align-items:center;min-height:44px;font-size:14px;gap:6px}
+#home{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:18px}.room{min-height:clamp(390px,43vw,590px)}.room-copy{padding:22px}.home-side{gap:18px}
+.family-card{padding:18px;grid-template-columns:minmax(0,1fr) 90px}
+}
+
+/* Главная: сцена, следующий квест и общая цель. */
+.world-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;margin-bottom:9px}
+.world-brand{letter-spacing:-.025em}.hero-picker{grid-column:2;grid-row:1}.world-header #parent-open{grid-column:3;grid-row:1}
+.world-hud{grid-column:1/-1;margin:0;max-width:none;width:100%}
+.hud-tile{min-height:48px;background:linear-gradient(150deg,#35234d,#251a3c)}
+.hud-tile strong{font-weight:720}
+.hud-tile small{font-weight:450}
+.world-nav button{font-weight:650}
+.world-nav button[aria-current=page]{background:linear-gradient(145deg,#4e376d,#34234d);box-shadow:inset 0 1px #fff2}
+#home{gap:10px}
+.room{min-height:0;height:clamp(280px,89vw,390px);border-radius:24px;border:1px solid #ffffff27}
+.room img{object-position:center 49%}
+.room-copy{padding:17px}
+.room-copy p{font-weight:450;color:#f8efe9}
+.home-side{align-content:stretch;gap:10px}
+.quest-entry,.family-card{position:relative;isolation:isolate;overflow:hidden;text-align:left;font-weight:450}
+.quest-entry{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 12px;border-radius:18px;background:linear-gradient(145deg,#ffe9b5,#f2bc5c);color:#372315;border:1px solid #fff3cd;box-shadow:inset 0 2px 0 #fff8,0 4px 0 #9f662e,0 9px 17px #0a061f76}
+.quest-entry strong{font-size:clamp(16px,4.5vw,25px);display:block;line-height:1.1}
+.family-card small{display:block;font-size:12px;font-weight:500;line-height:1.3}
+.quest-entry .ui-art{height:47px}
+.card-arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#56311918;font-weight:700}
+.family-card{grid-template-columns:minmax(0,1fr) 68px;gap:8px;padding:11px 13px;border-radius:20px;background:linear-gradient(145deg,#fbf3ff,#ded0f3);box-shadow:inset 0 2px 0 #fff9,0 4px 0 #8569a0,0 9px 18px #0a061f68}
+.family-card h2{font-weight:780}
+.family-card p{font-weight:500}
+.family-card p strong{font-weight:750}
+.family-card .family-art{display:none}
+.family-card .family-note{color:#4f3b65}
+.family-card .chest-art{height:68px}
+.family-card progress{margin:5px 0;height:7px}
+@media(min-width:760px){
+ .world-header{grid-template-columns:minmax(102px,.8fr) auto minmax(0,2fr) auto;gap:10px;margin-bottom:12px}
+ .world-hud{grid-column:3;grid-row:1;gap:7px}
+ .world-header #parent-open{grid-column:4;grid-row:1}
+ .hero-picker button,.world-header #parent-open{height:46px;width:46px}
+ .hero-picker img{width:36px;height:36px}
+ .hud-tile{padding:4px 7px;min-height:46px}
+ .hud-tile .ui-art{width:23px;height:23px}
+ .hud-tile small{font-size:11px}
+ .hud-energy .ui-art{width:min(31%,29px);height:28px}
+ .world-nav{margin:0 0 15px;max-width:none}
+ #home{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:15px}
+ .room{height:clamp(330px,calc(100svh - 180px),510px)}
+ .room-copy{padding:24px}
+ .home-side{grid-template-rows:auto minmax(0,1fr);gap:14px;min-width:0}
+ .quest-entry{grid-template-columns:86px minmax(0,1fr) auto;padding:13px 16px;gap:12px;border-radius:22px}
+ .quest-entry .ui-art{height:77px}
+ .family-card{grid-template-columns:minmax(0,1fr) 90px;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:0 15px 15px}
+ .family-card .family-art{display:block;align-self:stretch;min-height:0;height:100%;width:calc(100% + 30px);max-height:245px;margin:0 -15px;grid-column:1/-1;object-fit:cover;object-position:50% 63%;border-bottom:1px solid #c1aacf}
+ .family-card .chest-art{height:84px}
+}
+
+/* Adventure World: общая игровая оболочка. */
+:root{--gold-line:#d2a761;--ivory:#ffe8b5;--leather:#301840;--ink-warm:#43221e;--display:Georgia,"Times New Roman",serif;--paper-art:url("../assets/scenes/parchment.webp")}
+body{min-height:100svh;background:linear-gradient(180deg,#190e2b38,#1a0e2a16),url("../assets/scenes/world-background.webp") center bottom/cover fixed no-repeat,#211032}
+.app{width:min(1380px,100%);padding:10px 12px calc(96px + env(safe-area-inset-bottom))}
+.world-header{padding:5px 0 8px;border-bottom:1px solid #cfab723c;column-gap:7px;row-gap:7px}
+.world-brand{display:flex;align-items:center;gap:5px;color:var(--ivory);font:700 clamp(12px,3.6vw,23px)/1.03 var(--display);letter-spacing:0;min-width:0}
+.world-brand .ui-art{width:clamp(33px,10vw,69px);height:auto;aspect-ratio:1;flex:none}
+.hero-picker button,.world-header #parent-open{background:linear-gradient(#543061,#2d193e);border:1px solid #af7d9f87;box-shadow:inset 0 1px #ffdfab3b,0 3px 6px #120b20a0}
+.hero-picker button{display:grid;justify-items:center;align-content:center;min-width:47px;height:54px;padding:2px 4px;gap:1px;color:#f5dfc9;font:700 11px/1.1 var(--display)}
+.hero-picker button[aria-pressed=true]{border:1px solid #f4ce83;box-shadow:inset 0 0 6px #de9c4b50,0 0 0 1px #ac7247}
+.hero-picker img{width:30px;height:30px}
+.hero-name{white-space:nowrap}
+.world-hud{gap:4px;padding:3px 4px;background:linear-gradient(155deg,#40204e99,#281537d9);border-radius:999px;border:1px solid #bb8b694e;box-shadow:inset 0 1px #ffffff20,0 4px 8px #140c2370}
+.hud-tile{background:none;border:0;border-radius:0;box-shadow:none;min-height:40px;padding:4px 6px;color:#fff0d7}
+.hud-tile + .hud-tile{border-left:1px solid #cfab724f}
+.hud-xp progress{background:#271536;border:1px solid #d2a761;height:7px}
+.hud-xp progress::-webkit-progress-bar{background:#271536}
+.hud-xp progress::-webkit-progress-value,.family-card progress::-webkit-progress-value{background:linear-gradient(#ffe399,#cb8b31)}
+.hud-energy .ui-art{max-width:31px}
+.room{border:1px solid var(--gold-line);box-shadow:0 0 0 1px #4f302c,0 9px 22px #130a24b0;height:clamp(275px,84vw,384px)}
+.room img{object-position:center 47%}
+.room::after{background:linear-gradient(transparent 63%,#27132adc 100%)}
+.room-copy h1{font:700 clamp(28px,8vw,46px)/1.03 var(--display);color:#ffe6ae;text-shadow:0 2px 3px #180d1c}
+body[data-tab=girl] .room-copy h1{color:#ffe1cb}
+.room-copy p{color:#fff0d7}
+.quest-entry,.family-card{border-color:#e5b66b;color:var(--ink-warm);box-shadow:inset 0 1px #fff4d7,0 3px #99633a,0 8px 17px #140a23af}
+.quest-entry{background:#efc77f var(--paper-art) center/cover no-repeat;padding:7px 13px}
+.quest-entry strong,.family-card h2{font-family:var(--display);font-weight:700}
+.quest-entry .ui-art{height:51px}
+.family-card{grid-template-rows:auto auto;padding:0 12px 12px;background:linear-gradient(#ffe9c48a,#fff0d3ae),var(--paper-art) center/cover,#f6d59c}
+.family-card .family-art{display:block;grid-column:1/-1;width:calc(100% + 24px);margin:0 -12px;height:76px;object-fit:cover;object-position:center 62%;border-bottom:1px solid #b98653}
+.family-card .family-note{color:#593b30}
+.family-card progress{background:#dcb485}
+.family-card progress::-webkit-progress-bar{background:#e1bd8f}
+.world-nav{background:linear-gradient(160deg,#482852,#291736);border:1px solid #ae824f;border-radius:19px 19px 0 0;box-shadow:inset 0 1px #efd4a567,0 -3px 15px #160a25a6}
+.world-nav .ui-art{width:30px;height:30px}
+.world-nav button{color:#f2dcc0;font:700 13px/1.05 var(--display)}
+.world-nav button[aria-current=page]{color:#ffe3aa;background:linear-gradient(#65385e,#402342);border-color:#f0c17d;box-shadow:inset 0 0 8px #e8af5f38}
+@media(min-width:760px){
+ .app{padding:12px 20px 20px}
+ .world-header{grid-template-columns:minmax(144px,1fr) auto minmax(0,1.9fr) auto;gap:12px;padding:0 0 10px;margin-bottom:12px}
+ .hero-picker button{width:60px;height:59px;font-size:12px}
+ .hero-picker img{width:36px;height:36px}
+ .world-hud{margin:0;min-height:51px}
+ .hud-tile{min-height:43px;padding-inline:10px}
+ .hud-tile .ui-art{width:29px;height:29px}
+ .hud-energy .ui-art{width:min(31%,32px);height:32px}
+ #home{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-auto-rows:clamp(360px,calc(100svh - 225px),650px);gap:17px}
+ .room{height:100%;border-radius:27px}
+ .room img{object-position:center 39%}
+ .room-copy{padding:23px}
+ .room-copy h1{font-size:clamp(32px,4.3vw,59px)}
+ .home-side{gap:14px;min-height:0}
+ .quest-entry{min-height:clamp(104px,17vh,166px);grid-template-columns:clamp(76px,10vw,140px) minmax(0,1fr) auto;padding:9px 17px}
+ .quest-entry .ui-art{height:clamp(76px,13vh,128px)}
+ .quest-entry strong{font-size:clamp(22px,3vw,43px)}
+ .family-card{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) clamp(74px,9vw,128px);padding:0 16px 16px}
+ .family-card .family-art{width:calc(100% + 32px);margin:0 -16px;height:100%;max-height:none}
+ .family-card h2{font-size:clamp(21px,2.45vw,36px)}
+ .family-card p,.family-card small{font-size:clamp(13px,1.15vw,16px)}
+ .family-card .chest-art{height:clamp(77px,9vw,122px)}
+ .world-nav{position:static;margin:16px auto 0;max-width:760px;padding:5px;border-radius:24px;box-shadow:inset 0 1px #efd4a567,0 7px 16px #190c2b88}
+ .world-nav button{grid-auto-flow:row;font-size:17px;gap:2px;min-height:62px}
+ .world-nav .ui-art{width:40px;height:40px}
+}
+
+/* 2.2.4 — настольная полировка поверх общей оболочки. */
+@media (min-width: 760px) {
+  .world-hud { grid-template-columns: minmax(0,1.7fr) minmax(max-content,.72fr) minmax(max-content,.82fr); gap: 0; }
+  .world-hud .hud-tile { padding-inline: clamp(7px,1.1vw,15px); }
+  .hud-tile:first-child .ui-art { width: 33px; height: 33px; }
+  .hud-tile:nth-child(2) .ui-art { width: 38px; height: 38px; }
+  .hud-tile:nth-child(2) strong { font-size: clamp(21px,1.65vw,24px); line-height: 1.1; }
+  .hud-energy .ui-art { width: clamp(32px,3.4vw,42px); height: auto; aspect-ratio: 1; }
+  .hud-xp { max-width: 300px; }
+  .hud-energy { gap: 4px; }
+  .hud-tile:nth-child(2) { justify-content: center; }
+  .hud-xp progress { height: 9px; border-color: #d7a96a; box-shadow: 0 1px #170e26; }
+  .hud-xp progress::-webkit-progress-bar { box-shadow: inset 0 2px 4px #130a1d; }
+  .hud-xp progress::-webkit-progress-value { box-shadow: inset 0 1px #fff2bb; }
+  #home { grid-auto-rows: clamp(345px,calc(100svh - 237px),650px); }
+  .room::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #ffe9ab70, inset 0 -2px 0 #794b37b0; }
+  .room-copy h1 { font-size: clamp(30px,3.75vw,52px); }
+  .room-copy { padding: 23px 23px 26px; }
+  .room-copy p { font-size: clamp(14px,1.3vw,16px); color: #f4e5d4; }
+  .quest-entry { gap: clamp(9px,1.35vw,19px); padding-inline: clamp(13px,1.6vw,24px); }
+  .quest-entry strong { font-size: clamp(21px,2.65vw,37px); }
+  .quest-entry .ui-art { height: clamp(72px,12vh,116px); }
+  .quest-entry, .world-nav button { transition: transform 190ms ease, box-shadow 190ms ease, filter 190ms ease; }
+  .quest-entry:active { transform: translateY(2px); box-shadow: inset 0 2px 5px #78492360,0 1px #95643d; }
+  .family-card { grid-template-columns: minmax(0,1fr) clamp(69px,7.4vw,110px); }
+  .family-card h2 { font-size: clamp(19px,2.04vw,29px); line-height: 1.12; margin-bottom: 9px; }
+  .family-card p { font-size: clamp(13px,1.04vw,15px); }
+  .family-card small { margin-top: 3px; font-weight: 400; }
+  .family-card progress { height: 10px; margin: 7px 0 10px; border: 1px solid #ae784b80; }
+  .family-card progress::-webkit-progress-bar { box-shadow: inset 0 2px 4px #94633f52; }
+  .family-card progress::-webkit-progress-value { box-shadow: inset 0 1px #fff3b7; }
+  .world-nav { max-width: 720px; box-shadow: inset 0 2px #f2d5aa50,inset 0 -5px 10px #170d25a6,0 7px 16px #190c2b88; }
+  .world-nav .ui-art { width: 47px; height: 47px; }
+  .world-nav button { min-height: 69px; border-radius: 17px; }
+  .world-nav button[aria-current=page] { border-color: #eaca8b; box-shadow: inset 0 1px #ffeaba55,inset 0 -3px 7px #24122c80; }
+  .world-nav button:active { transform: translateY(1px) scale(.98); }
+  .hero-picker button { transition: border-color 190ms ease, box-shadow 190ms ease, transform 190ms ease; }
+  .world-nav .ui-art { transition: transform 190ms ease; }
+  .world-nav button:active .ui-art { transform: scale(.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .quest-entry:hover:not(:active), .world-nav button:hover:not(:active), .world-nav button:active, .world-nav button:active .ui-art { transform: none; }
+  }
+  @media (hover: hover) {
+    .quest-entry:hover:not(:active), .world-nav button:hover:not(:active) { transform: translateY(-2px); }
+    .quest-entry:hover { filter: brightness(1.045); }
+    .world-nav button:hover { filter: brightness(1.14); }
+  }
+}
+
+
+#catalog > .quest-hall { color:#fff0d7; padding:0; border:0; background:none; box-shadow:none; }
+.quest-banner { position:relative; isolation:isolate; overflow:hidden; padding:20px 24px; border:1px solid #bc905d; border-radius:23px; background:#352044; box-shadow:0 6px 17px #140a24a0; }
+.quest-banner img { position:absolute; inset:0 0 0 auto; width:65%; height:100%; object-fit:cover; object-position:center 55%; z-index:-2; }
+.quest-banner::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#2b183b 24%,#2b183bf0 43%,#2b183b60 100%); z-index:-1; }
+.quest-banner h1 { font:700 clamp(27px,3.6vw,49px)/1.04 var(--display); color:#ffe2a5; }
+.quest-banner p { margin-top:6px; color:#fff1db; font-size:clamp(13px,1.35vw,17px); }
+.quest-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0; padding:5px 11px; border-radius:13px; background:#2b183de8; border:1px solid #bd905b65; font-size:14px; }
+.quest-meta img { width:30px;height:30px; border-radius:8px; object-fit:cover; }
+.quest-meta span { color:#e1c9e7; }
+.quest-grid { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+.quest-hall .quest-grid > .quest-mission { display:grid; grid-template-columns:clamp(105px,31%,159px) minmax(0,1fr); align-items:center; gap:12px; min-height:147px; padding:12px; color:#41251d; background:linear-gradient(#fff0d250,#ffe3ae80),var(--paper-art) center/cover,#f9dfad; border:1px solid #d39c50; border-radius:20px; box-shadow:inset 0 1px #fff7de,0 4px #8b5734,0 8px 15px #160b24a0; }
+.quest-object { position:relative; isolation:isolate; display:grid; place-items:center; aspect-ratio:1; min-width:0; border-radius:18px; background:radial-gradient(ellipse at 50% 63%,#fff4d2,#b9876a3e 73%,transparent 74%); }
+.quest-object > * { grid-area:1/1; }
+.quest-object .ico { width:50%; height:50%; } .quest-object:has(img:not([hidden])) .ico { visibility:hidden; }
+.quest-object img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 7px 5px #572f314a); z-index:1; }
+.quest-mission h2 { overflow-wrap:anywhere; font:700 clamp(17px,1.8vw,26px)/1.12 var(--display); }
+.quest-pay { display:inline-flex; align-items:center; gap:4px; margin-bottom:6px; padding:3px 8px; border-radius:30px; background:#723f25; color:#fff2c7; font-weight:750; font-size:13px; }
+.quest-pay .ui-art { width:23px; height:23px; }
+.quest-action { margin-top:9px; padding:7px 11px; color:#41251d; background:linear-gradient(#ffe495,#edab4e); border:1px solid #b47836; border-radius:11px; font-size:13px; box-shadow:inset 0 1px #fff6d6,0 2px #986039; }
+.quest-action:active { transform:translateY(2px); }
+.quest-confirmed { color:#275138; margin:5px 0 0; font-size:12px; font-weight:700; }
+.quest-note { margin:14px 0 0; padding:6px 0; color:#f5e4cd; font-size:13px; }
+@media(min-width:760px){.quest-hall{max-width:1030px;margin:auto}.quest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.quest-hall .quest-grid > .quest-mission{min-height:157px;padding:10px 15px}.quest-object{max-width:135px}.quest-meta{margin:11px 0}.quest-banner{padding-block:15px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.quest-mission{transition:transform 180ms ease}.quest-mission:hover{transform:translateY(-2px)}}
+  .quest-empty { grid-column:1/-1; background:#352044; border-radius:15px; padding:16px; }
+  .quest-art-picker { display:grid; grid-template-columns:repeat(auto-fit,minmax(69px,1fr));gap:6px; }
+  .quest-art-picker label { position:relative;cursor:pointer;min-width:0;text-align:center;font-size:11px; }
+  .quest-art-picker input { position:absolute;opacity:0;width:1px;height:1px; }
+  .quest-art-picker span { display:grid;justify-items:center;padding:4px;background:#fff3d8;border:2px solid transparent;border-radius:10px; }
+  .quest-art-picker img { width:54px;height:54px;object-fit:contain; }
+  .quest-art-picker input:checked + span { border-color:#9e662d;background:#ffe2a0; }
+  .quest-art-picker input:focus-visible + span { outline:2px solid #513561;outline-offset:1px; }
+
+.treasure-shop{width:min(1100px,100%);margin:auto;color:#ffefda}
+.treasure-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:15px;padding:10px 22px;min-height:106px;border:1px solid #d3a568;border-radius:24px;background:#39213e;box-shadow:0 7px 20px #1c092baf}
+.treasure-banner .treasure-room{position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:center 50%;z-index:-2}
+.treasure-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#382032 16%,#382032e8 45%,#38203232);z-index:-1}
+.treasure-banner .ui-art{width:clamp(49px,8vw,95px);height:auto;flex:none}
+.treasure-banner h1{font:700 clamp(25px,4.3vw,52px)/1 var(--display);color:#ffe7ae}
+.treasure-banner p{margin-top:8px}
+
+.treasure-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:16px; margin-top:16px;
+}
+.treasure-item {
+  width:100%; max-width:356px; min-width:0; justify-self:center;
+  display:grid; grid-template-rows:auto 1fr; overflow:hidden;
+  border:1px solid #d1a368; border-radius:23px; color:#43291e;
+  background:linear-gradient(#fff5da35,#fff0ce88),var(--paper-art) center/cover,#f7d9a4;
+  box-shadow:inset 0 1px #ffecb9,0 4px #8b5b39,0 10px 23px #190e30a3;
+}
+.treasure-object {
+  display:grid; place-items:center; min-width:0; padding:1px 8px 0;
+  background:radial-gradient(ellipse at 50% 65%,#fff6d8b0,transparent 72%);
+}
+.treasure-object img {
+  display:block; width:min(100%,240px); height:clamp(170px,22vw,225px);
+  object-fit:contain; filter:drop-shadow(0 7px 5px #603b3440);
+}
+.treasure-grid .treasure-object img { margin-bottom:-10px; }
+.treasure-copy { padding:5px 17px 10px; display:grid; justify-items:start; align-content:start; gap:4px; min-width:0; }
+.treasure-copy h2 { font:700 clamp(19px,1.85vw,26px)/1.12 var(--display); overflow-wrap:anywhere; min-height:2.24em; }
+.treasure-copy .quest-pay { margin:0; padding-block:2px; font-size:15px; }
+.treasure-copy .quest-pay .ui-art { width:27px; height:27px; }
+.treasure-copy .quest-action { margin-top:1px; }
+.treasure-copy progress{height:9px;background:#c28d605e}
+.treasure-copy progress::-webkit-progress-bar{background:#c28d605e}
+.treasure-copy progress::-webkit-progress-value{background:linear-gradient(#f7be51,#b87526)}
+.treasure-status{display:flex;gap:4px;align-items:center;font-size:13px;font-weight:650;color:#47291e}
+.treasure-status .ui-art,.treasure-rest .ui-art{width:24px;height:24px;flex:none}
+.treasure-item.ready .treasure-status{color:#31513d;font-weight:750}
+.treasure-rest{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:9px 12px;background:#3c274e;border:1px solid #cba673;border-radius:13px}
+.treasure-rest p{flex:1;min-width:145px}
+.treasure-rest .quest-action{margin:0}
+.reward-preview .treasure-item{max-width:250px}
+.reward-preview .treasure-object img{height:120px}
+@media(max-width:540px) {
+  .treasure-item { grid-template-columns:minmax(100px,40%) minmax(0,1fr);grid-template-rows:auto; }
+  .treasure-object { padding:5px; }
+  .treasure-object img { height:144px; }
+  .treasure-grid .treasure-object img { margin-bottom:0; }
+  .treasure-copy { padding:9px 9px 9px 4px;gap:4px; }
+  .treasure-copy h2 { min-height:0; }
+  .treasure-banner { padding:10px 14px; min-height:87px; }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.treasure-item.ready{transition:transform 180ms ease}.treasure-item.ready:hover{transform:translateY(-3px)}}
+
+body[data-section=map]{background:linear-gradient(#2b183ad9,#321d40bd),url("../assets/scenes/world-background.webp") center/cover fixed}
+body[data-section=map] #map.world-map{display:grid;grid-template-areas:"goal" "locate" "world" "book";grid-template-columns:minmax(0,1fr);gap:10px;width:min(1250px,100%);margin:auto}
+.world-brief{grid-area:goal;color:#4e2a18;border:2px solid #d39a4f;border-radius:22px;padding:clamp(12px,1.3vw,22px);background:linear-gradient(115deg,#fff1ce75,#f8d59b44),var(--paper-art) center/cover;box-shadow:inset 0 0 0 2px #fff0bcaa,inset 0 -5px 15px #ae75375e,0 4px #774624,0 9px 18px #20102480}
+.world-prize{display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:6px}
+.world-prize h1{font:700 clamp(25px,3vw,43px)/.98 var(--display);margin:0}
+.world-prize p{font-size:clamp(13px,1.1vw,16px);margin:8px 0}
+.world-prize img{width:100%;height:auto}
+#map-status{font:700 clamp(24px,2.4vw,36px)/1.07 var(--display);margin:6px 0}
+#map-progress{display:block;width:100%;height:14px;border:1px solid #a1723b;border-radius:20px;overflow:hidden;appearance:none;background:#d6b17d;accent-color:#c99527}
+#map-progress::-webkit-progress-bar{background:#d6b17d;box-shadow:inset 0 2px 4px #734c2c66}
+#map-progress::-webkit-progress-value{background:linear-gradient(#fff1a0,#f6ba40 45%,#c78722);transition:width 300ms}
+#map-progress::-moz-progress-bar{background:#ecae37}
+.world-totals{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #ae793b66;margin-top:12px;padding-top:8px;font-size:clamp(12px,1vw,14px)}
+.world-totals>span{display:flex;align-items:center;gap:5px}.world-totals img{width:24px;height:24px;object-fit:contain}
+.world-stages{
+  grid-area:book;width:min(100%,520px);aspect-ratio:1.19;justify-self:center;align-self:center;
+  position:relative;container-type:inline-size;
+  background:url("../assets/map/journey-book.webp") center 37%/100% auto no-repeat;color:#472713
+}
+.world-stages h2{
+  position:absolute;top:-2.6%;left:10%;width:80%;aspect-ratio:1024/341;
+  display:grid;place-items:center;padding:0 12% 6%;margin:0;
+  background:url("../assets/map/journey-ribbon.webp") center/contain no-repeat;
+  font:700 clamp(15px,4.95cqi,25px)/1 var(--display);white-space:nowrap;color:#fff4cb;text-shadow:0 2px 3px #371535
+}
+.world-stages ol{
+  position:absolute;inset:22% 10.5% 27%;margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7% 9%
+}
+.world-stages li{
+  display:grid;grid-template-columns:min(38%,76px) minmax(0,1fr);align-items:center;gap:6%;
+  font:700 clamp(11px,3.35cqi,17px)/1.09 var(--display)
+}
+.world-stages small{display:block;font:700 clamp(10px,2.7cqi,14px)/1.12 system-ui;color:#664020;margin-top:4px}
+.stage-image{width:100%;position:relative;aspect-ratio:1}
+.stage-image>img:first-child{display:block;width:100%;height:100%;border-radius:19%;border:2px solid #a36931;object-fit:cover}
+.world-stages [data-phase=passed] .stage-image>img:first-child{border-color:#9c611c;box-shadow:0 1px 3px #59361b46}
+.world-stages [data-phase=ahead] .stage-image>img:first-child{filter:saturate(.38);border-color:#988468}
+.world-stages [data-phase=current] .stage-image>img:first-child{outline:2px solid #ffdc65;box-shadow:0 0 0 4px #a26924}
+.world-stages [data-phase=current] small{color:#754108}
+.stage-image b{
+  position:absolute;right:-5px;top:-5px;display:grid;place-items:center;color:#fff9e0;background:#2e653c;
+  border:1px solid #fff2bd;border-radius:50%;font:800 clamp(10px,3cqi,15px)/1 system-ui;
+  width:clamp(16px,5cqi,24px);aspect-ratio:1;box-shadow:0 1px 3px #49310a66
+}
+.world-stages [data-phase=current] b{color:#553006;background:#ffdd73}
+.world-stages [data-phase=ahead] b{background:#61574b}
+.stage-image b img{width:78%;height:auto}
+.stage-image .stage-chest{position:absolute;width:75%;height:75%;object-fit:contain;inset:16% auto auto 12%}
+#map-locate{grid-area:locate;justify-self:center;align-self:start;padding:7px 20px;background:linear-gradient(#ffe69c,#efb03d);border:1px solid #9a641e;border-radius:24px;color:#42251b;box-shadow:inset 0 1px #fff2c7,0 3px #865023;font-weight:750}
+.world-window{grid-area:world;min-width:0;border:2px solid #c99d59;border-radius:21px;overflow:hidden;background:#365240;box-shadow:0 6px 20px #21142c99}
+.world-board{position:relative;width:100%;aspect-ratio:941/1672;container-type:inline-size}
+.world-board>img{display:block;width:100%;height:auto}
+.world-step,.world-token{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.world-step{color:#4b301a;font:800 clamp(9px,2.65cqi,18px)/1 system-ui}
+.world-step span{display:grid;place-items:center;min-width:4.7cqi;height:3.8cqi;padding:0 3px;border-radius:50%;background:linear-gradient(#fff9ee,#dcd4c2);border:1px solid #89785c;box-shadow:0 2px 2px #42321a88}
+.world-step.passed span,.world-step.current span{background:linear-gradient(#ffe583,#e69b18 60%,#c97a0e);border-color:#824e15;box-shadow:inset 0 1px #fff3af,0 2px 2px #623507b0}
+.world-step.waypoint span{width:6cqi;height:6cqi;background:transparent url("../assets/map/map-medallion.webp") center/contain no-repeat;box-shadow:none;border:0}
+.world-step.waypoint:not(.passed):not(.current){filter:saturate(.3) brightness(.93)}
+.world-goal img{position:absolute;width:8cqi;height:auto;bottom:40%}.world-goal span{position:relative}
+.world-token{width:6.4cqi;transform:translate(-50%,-100%);margin-top:-2cqi;z-index:2}.world-token img{width:100%;height:auto}
+.world-board.unlocked-now .world-goal img{animation:chest-open 780ms var(--ease) both}
+body[data-section=map] .history{width:min(1250px,100%);margin:12px auto 0;padding:8px 16px;color:#f6e1bb;border:1px solid #886843;background:#34213eed;border-radius:14px}
+.history summary{font-weight:600;cursor:pointer}.history[open] button{margin-top:8px}
+@media(min-width:900px){
+ body[data-section=map] #map.world-map{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-areas:"goal world" "book world" "locate world";position:relative;column-gap:18px;align-items:start}
+ .world-window{position:absolute;inset:0;overflow-y:auto;scrollbar-color:#b79157 #443044}
+ .world-prize img{max-height:clamp(78px,11vh,120px);object-fit:contain}
+ .world-brief{padding:clamp(12px,1vw,18px)}
+ .world-stages{width:min(100%,520px,max(330px,52vh))}
+ #map-locate{margin-top:-32px;transform:translateX(-40px)}
+}
+@media(min-width:900px) and (max-height:800px){.world-prize h1{font-size:clamp(25px,2.1vw,32px)}.world-prize p{margin:4px 0}.world-prize img{height:74px}.world-totals{margin-top:7px}.world-stages{width:min(100%,max(320px,44vh))}#map-locate{margin-top:-17px;transform:translateX(-20px)}}
+@media(min-width:760px) and (max-width:899px){body[data-section=map] .world-nav{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
+@media(max-width:899px){body[data-section=map] .app{padding-bottom:calc(105px + env(safe-area-inset-bottom))}}
+@container(max-width:400px){.world-stages li{grid-template-columns:35% minmax(0,1fr);gap:6%}.world-stages small{margin-top:2px}}
+@container(max-width:325px){.world-stages li{grid-template-columns:30% minmax(0,1fr);gap:5%}.world-stages li span{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){.stage-arrival,.world-step[data-arrival=true] span{animation:map-arrival 450ms ease-out}@keyframes map-arrival{50%{scale:1.12;filter:brightness(1.12)}}}
+@media(prefers-reduced-motion:reduce){#map-progress::-webkit-progress-value{transition:none}}
+/* Родительский пульт */
+#parent{
+  --parent-gold:#ffda8e;--parent-line:#89668d;--parent-soft:#e3cce4;
+  width:min(1160px,calc(100% - 32px));max-width:none;max-height:min(960px,calc(100dvh - 32px));
+  padding:0;border:1px solid #b78b60;border-radius:22px;color:#fff4ea;
+  background:linear-gradient(160deg,#392047,#211429);box-shadow:0 20px 70px #100818c0;overflow:hidden
+}
+#parent[open]{display:flex;flex-direction:column}
+body:has(#parent[open]){overflow:hidden}
+#parent:not(.parent-authorized){width:min(440px,calc(100% - 28px))}
+#parent::backdrop{background:#160c20d9}
+.parent-heading{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid #88658b77}
+.parent-heading>img{width:53px;height:53px}
+.parent-heading h2{margin:0;color:#ffe8b5;font:700 clamp(23px,3vw,34px)/1.1 var(--display)}
+.parent-heading button{margin-left:auto}
+#parent-content{overflow:auto;overscroll-behavior:contain;padding:18px 22px;min-height:0}
+#parent:has(.parent-home) #parent-content{padding-top:14px}
+#parent-status{margin:0;padding:7px 22px;color:#ffeac1;font-size:14px}
+#parent-status:empty{display:none}
+.parent-nav{order:0}
+#parent-content{order:1}
+#parent-status{order:2}
+.parent-nav{display:flex;gap:5px;margin:9px 22px 0;padding:4px;border:1px solid #88658b99;border-radius:15px;background:#22132d}
+.parent-nav button{flex:1}
+#parent button{min-height:44px;color:#fff1df;background:#4d315b;border:1px solid #8e6d94;box-shadow:none;padding:7px 12px;font-weight:650}
+#parent button:disabled{opacity:.55}
+#parent button.primary,#parent button[aria-current=page]{background:linear-gradient(#ffe69e,#e9ad49);color:#472718;border-color:#ffc568}
+#parent button:focus-visible,#parent :is(input,select):focus-visible{outline:2px solid #ffd484;outline-offset:2px}
+#parent [data-close]{min-width:44px}
+#parent input:not([type=radio]),#parent select{color:#fff3ec;background:#261832;border:1px solid #89668d;min-height:44px;padding:8px 10px;border-radius:9px;font-size:16px}
+#parent input::placeholder{color:#d8bddb}
+#parent label{color:inherit}
+#parent h3,#parent h4{margin:0 0 8px}
+#parent h3{font:700 clamp(22px,3vw,30px)/1.15 var(--display)}
+#parent p{overflow-wrap:anywhere}
+#parent .ui-art{flex:none;object-fit:contain}
+.parent-home,.parent-stack{display:grid;gap:14px}
+.parent-section{padding:14px;border:1px solid #89668d9c;border-radius:16px;background:#34213f;min-width:0}
+.parent-section.paper{color:#462819;background:linear-gradient(#fff0cc70,#ffe0ab66),var(--paper-art) center/cover;border-color:#cf9955}
+.parent-section.paper button:not(.primary){color:#543222;background:#f8dfaf;border-color:#936533}
+.parent-pair,.parent-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#parent .parent-kid{display:flex;align-items:center;gap:10px;text-align:left;background:#4b3059;min-width:0;min-height:105px}
+#parent .parent-kid[aria-pressed=true]{border:2px solid #ffcc78;background:#624260}
+.parent-avatar{width:clamp(38px,7vw,72px);aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #e6b577}
+.parent-kid>span{display:grid;gap:3px;min-width:0}
+.parent-kid strong{font:700 clamp(18px,3vw,24px)/1.1 var(--display)}
+.parent-kid small{font-size:13px;font-weight:500;line-height:1.25}
+.parent-kid small{display:flex;align-items:center;gap:3px}
+.parent-kid small .ui-art{width:14px;height:14px}
+.parent-stage-summary{display:flex;justify-content:space-between;gap:6px;max-width:260px;padding:0;margin:6px 0;list-style:none}
+.parent-stage-summary li{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700}
+.parent-stage-summary img{width:27px;height:27px;border-radius:6px;border:1px solid #84501c}
+.parent-stage-summary li[data-future] img{filter:saturate(.38)}
+.parent-orbs{display:flex;align-items:center;gap:3px}
+.parent-orbs .ui-art{width:25px;height:25px}
+.parent-energy .parent-orbs .ui-art{width:54px;height:54px}
+.parent-art-button{display:flex;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere}
+.parent-art-button .ui-art{width:37px;height:37px}
+.parent-overview-grid,.parent-catalog-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.parent-family>img{float:right;width:80px;height:80px}
+.parent-family progress{display:block;width:100%;height:10px;accent-color:#ad711c;appearance:none;border:1px solid #ba8e53;border-radius:20px;overflow:hidden}
+.parent-family progress::-webkit-progress-bar{background:#d0aa78}
+.parent-family progress::-webkit-progress-value{background:linear-gradient(#ffdf87,#ad701e)}
+.parent-family progress::-moz-progress-bar{background:#bb801f}
+.parent-list time{color:inherit;opacity:.85}
+.family-card .family-note,#map-prize-name{overflow-wrap:anywhere}
+#parent .parent-kid[aria-pressed=true] strong::after{content:" ✓";color:#ffdc91}
+#parent .parent-quick{align-items:stretch}
+#parent .parent-quick button{min-height:60px}
+.parent-family p{margin:4px 0 8px}
+.parent-caption{font-size:14px}
+.parent-filter{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.parent-filter>*{flex:1 1 124px;min-width:0;max-width:100%}
+.parent-list{list-style:none;padding:0;margin:0}
+.parent-list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #9876966b;min-width:0}
+.parent-list li:last-child{border-bottom:0}
+.parent-list li[hidden]{display:none}
+.parent-list li>span,.parent-list li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.parent-list small{display:block;font-size:13px;line-height:1.35}
+.parent-list img{width:45px;height:45px;object-fit:contain}
+.parent-list time{font-size:13px;white-space:nowrap}
+.parent-list .actions{flex:0 0 auto;margin:0}
+#parent .parent-list .actions button{padding-inline:7px}
+.parent-empty{padding:12px 0}
+.parent-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.parent-confirm{width:min(100%,650px);margin:auto}
+.parent-stack>[data-parent-work]{justify-self:start}
+.parent-catalog-grid:not(:has(.parent-editor)){grid-template-columns:minmax(0,1fr)}
+.parent-confirm .parent-list img{width:76px;height:76px}
+.parent-settings>article{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px}
+.parent-settings>article>img{width:100%;height:auto}
+.parent-settings input{width:100%}
+#parent .parent-settings .paper input{color:#482922;background:#fff0d9;border-color:#9c7245}
+#parent fieldset[data-catalog-fields]{margin:0;padding:0;border:0;background:none;color:inherit}
+#parent fieldset[data-catalog-fields] label{color:inherit}
+#parent .quest-art-picker span{color:#472719}
+#parent .quest-art-picker{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+#parent .reward-preview .treasure-item{max-width:230px;margin:8px auto}
+#parent .reward-preview .treasure-object{height:110px}
+.parent-quest-preview{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px;border-radius:12px;background:#f4d9a1;color:#492b20;overflow-wrap:anywhere}
+.parent-quest-preview img{width:65px;height:65px;object-fit:contain}
+@media(max-width:720px){
+ #parent:not(.parent-authorized){max-height:calc(100dvh - 24px)}
+ #parent.parent-authorized{width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ .parent-heading{padding:5px 12px;padding-top:max(5px,env(safe-area-inset-top))}
+ .parent-heading>img{width:38px;height:38px}
+ #parent-content{flex:1;padding:12px;scroll-padding-bottom:16px}
+ #parent-status{padding:4px 12px}
+ .parent-nav{order:3;flex:none;margin:0;padding:4px 4px max(5px,env(safe-area-inset-bottom));border-radius:0;gap:3px}
+ #parent .parent-nav button{font-size:12px;padding-inline:2px;min-width:44px}
+ .parent-overview-grid,.parent-catalog-grid{grid-template-columns:minmax(0,1fr)}
+ .parent-catalog-grid:has(.parent-editor)>.parent-catalog-list{display:none}
+ .parent-section{padding:11px}
+ .parent-stage-summary{display:none}
+ .parent-pair{gap:6px}
+ #parent .parent-kid{display:grid;grid-template-columns:38px minmax(0,1fr);padding:7px;gap:6px}
+ .parent-kid .parent-orbs .ui-art{width:20px;height:20px}
+ .parent-kid strong{font-size:17px}
+ .parent-kid small{font-size:12px}
+ .parent-settings>article{grid-template-columns:45px minmax(0,1fr);gap:9px}
+ .parent-section.paper.parent-setting{color:#fff0e5;background:#3d2749;border-color:#89668d}
+ #parent .parent-settings .paper input{color:#fff3ec;background:#261832;border-color:#89668d}
+ .parent-list li{flex-wrap:wrap}
+ .parent-catalog-list .parent-list li{display:grid;grid-template-columns:45px minmax(0,1fr);column-gap:9px;row-gap:4px}
+ .parent-catalog-list .parent-list li[hidden]{display:none}
+ #parent .parent-catalog-list li>.actions{grid-column:2;justify-content:flex-start}
+ #parent .parent-list .actions{flex:1 1 auto;justify-content:flex-end}
+ .parent-art-button .ui-art{width:29px;height:29px}
+ #parent .parent-quick button{padding-inline:7px;gap:5px;font-size:14px}
+ .parent-quick .ui-art{width:23px;height:23px}
+ .parent-filter input[type=search]{flex-basis:100%}
+}
 </style>
 </head>
 <body data-tab="boy">
@@ -465,44 +987,50 @@
 <symbol id="i-console" viewBox="0 0 48 48"><path d="M11 12q6-3 13 1 8-4 13-1 6 4 9 23-1 10-11 1l-5-5H18l-5 5Q2 45 3 35q2-19 8-23" fill="url(#violet-depth)"/><path d="M14 17v12m-6-6h12" stroke="#fff6dc" stroke-width="4"/><circle cx="33" cy="23" r="3" fill="#ffce58"/><circle cx="38" cy="18" r="3" fill="#ff98ad"/></symbol>
 <symbol id="i-home" viewBox="0 0 48 48"><path d="M8 21h32v21H8z" fill="#ffcc7c"/><path d="m2 22 22-18 22 18-4 4-18-14L6 26z" fill="#de686e"/><path d="M21 29h9v13h-9z" fill="#a66756"/></symbol>
 <symbol id="i-gift" viewBox="0 0 48 48"><path d="M6 18h36v26H6z" fill="url(#pink-depth)"/><path d="M3 15h42v8H3z" fill="#b95c82"/><path d="M21 15h6v29h-6z" fill="#ffdb73"/><path d="M24 15Q2 11 12 5q8-2 12 10 7-14 14-9 5 8-14 9z" fill="#ffc14d"/></symbol>
-<symbol id="i-map" viewBox="0 0 48 48"><path d="m3 11 13-5 15 6 14-5v30l-14 6-15-6-13 5z" fill="url(#leaf-depth)"/><path d="m16 6 15 6v31l-15-6z" fill="#f6d78a"/><path d="m8 28 12-12 13 11 7-10" fill="none" stroke="#795791" stroke-width="3" stroke-dasharray="4 2"/></symbol>
+<symbol id="i-map" viewBox="0 0 48 48"><path d="M5 13 17 7l13 4 12-5v29l-12 7-13-4-12 5Z" fill="#795230" stroke="#422c33" stroke-width="2"/><path d="m7 13 10-5 13 5 10-5v24l-10 6-13-4-10 5Z" fill="url(#gold-depth)"/><path d="M17 8v26l13 4V13Z" fill="#f4dda7"/><path d="M11 29q6-12 13-5t12-9" fill="none" stroke="#496457" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="36" cy="15" r="4" fill="#a74858" stroke="#fff0bc" stroke-width="1.5"/></symbol>
 <symbol id="i-lock" viewBox="0 0 48 48"><path d="M14 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#b3a5d0" stroke-width="5"/><rect x="7" y="20" width="34" height="23" rx="7" fill="#f8c76a"/><circle cx="24" cy="31" r="4" fill="#755775"/></symbol>
 <symbol id="i-orb" viewBox="0 0 48 48"><circle cx="24" cy="23" r="20" fill="url(#orb-light)"/><ellipse cx="17" cy="13" rx="6" ry="3" fill="#fff7d9" transform="rotate(-33 17 13)"/></symbol></defs></svg>
 <main class="app">
-  <header>
-    <div class="brand">
-      <span class="brand-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-star"/></svg></span>
-      <div><b>Команда<br>приключений</b><small>Семейная RPG</small></div>
+  <header class="world-header">
+    <div class="world-brand"><img class="ui-art" src="../assets/ui/brand-emblem.webp" alt=""><strong>Команда<br>приключений</strong></div>
+    <div class="hero-picker" role="group" aria-label="Герой">
+      <button type="button" data-hero="boy" aria-label="Мот"><span class="portrait-choice"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-boy"/></svg><img src="../img/boy.jpg" alt="" hidden></span><span class="hero-name">Мот</span></button>
+      <button type="button" data-hero="girl" aria-label="Ульяша"><span class="portrait-choice"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-girl"/></svg><img src="../img/girl.jpg" alt="" hidden></span><span class="hero-name">Ульяша</span></button>
     </div>
-    <button id="parent-open" type="button"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-lock"/></svg> Пульт родителя</button>
-  <nav aria-label="Разделы">
-    <button type="button" data-tab="boy" aria-controls="profile"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-boy"/></svg> Мот</button>
-    <button type="button" data-tab="girl" aria-controls="profile"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-girl"/></svg> Ульяша</button>
-    <button type="button" data-tab="map" aria-controls="map"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-map"/></svg> Общая карта</button>
-  </nav>
+    <button id="parent-open" type="button" aria-label="Пульт родителя"><img class="ui-art" src="../assets/ui/lock.webp" alt=""></button>
+    <div id="world-hud" class="world-hud" aria-label="Показатели героя"></div>
   </header>
+  <section id="home"></section>
   <div class="dashboard">
   <section id="profile" aria-label="Профиль"></section>
-  <section id="map" class="panel map-hero" hidden aria-label="Общая карта">
-    <div class="eyebrow">Цель команды</div>
-    <h1>Карта приключений</h1>
-    <p><strong>Семейный выходной: кино или пицца!</strong></p>
-    <progress id="map-progress" max="30" value="0" aria-label="Шагов до семейного приза"></progress>
-    <p id="map-status" role="status"></p>
-    <div id="board" class="board" aria-label="Дорожка из 30 шагов"></div>
+  <section id="map" class="world-map" hidden aria-label="Общая карта">
+    <article class="world-brief">
+      <div class="world-prize"><div><h1>Семейное приключение</h1><p id="map-prize-name"></p></div><img id="map-chest" class="ui-art" alt=""></div>
+      <p id="map-status" role="status"></p><progress id="map-progress" max="30" value="0" aria-label="Общий прогресс семьи"></progress>
+      <div class="world-totals"><span><img src="../assets/ui/trophy.webp" alt=""><span id="map-adventures"></span></span><span><img src="../assets/ui/star.webp" alt=""><span id="map-remaining"></span></span></div>
+    </article>
+    <section class="world-stages" aria-labelledby="world-stages-title"><h2 id="world-stages-title">Наше путешествие</h2><ol id="world-stages-list"></ol></section>
+    <button type="button" id="map-locate">К текущей точке</button>
+    <div class="world-window" id="map-window" tabindex="0" role="region" aria-label="Карта мира — маршрут семьи">
+      <div id="board" class="world-board" aria-label="Дорожка из 30 шагов">
+        <img src="../assets/map/world.webp" alt="Тропа от домика через лес и мост к горной вершине" width="941" height="1672">
+        <div id="world-points"></div><div id="world-token" class="world-token" aria-hidden="true"><img src="../assets/map/map-pawn.webp" alt=""></div>
+      </div>
+    </div>
   </section>
   </div>
   <section id="catalog" class="catalog"></section>
-  <section class="panel history" aria-labelledby="history-title">
-    <div class="heading">
-      <h2 id="history-title">Журнал приключений</h2>
-      <button id="backup-open" type="button">Резервная копия</button>
-    </div>
-    <ul id="history"></ul>
-  </section>
+  <nav class="world-nav" aria-label="Разделы">
+    <button type="button" data-section="home"><img class="ui-art" src="../assets/ui/nav-home.webp" alt="">Главная</button>
+    <button type="button" data-section="quests"><img class="ui-art" src="../assets/ui/nav-quests.webp" alt="">Квесты</button>
+    <button type="button" data-section="shop"><img class="ui-art" src="../assets/ui/nav-shop.webp" alt="">Магазин</button>
+    <button type="button" data-section="map"><img class="ui-art" src="../assets/ui/nav-map.webp" alt="">Карта</button>
+  </nav>
+  <details class="panel history"><summary>Журнал приключений</summary><button id="backup-open" type="button">Резервная копия</button><ul id="history"></ul></details>
 </main>
 <dialog id="parent" aria-labelledby="parent-title">
-  <div class="heading"><h2 id="parent-title">Пульт родителя</h2><button type="button" data-close aria-label="Закрыть">×</button></div>
+  <div class="parent-heading"><img class="ui-art" src="../assets/ui/parent-shield.webp" alt=""><h2 id="parent-title">Пульт родителя</h2><button type="button" data-close aria-label="Закрыть пульт">×</button></div>
+  <nav id="parent-nav" class="parent-nav" aria-label="Разделы родительского пульта" hidden></nav>
   <div id="parent-content"></div>
   <p class="hint" id="parent-status" role="status"></p>
 </dialog>
@@ -525,13 +1053,15 @@ const icons = {"coin":true,"star":true,"cup":true,"boy":true,"girl":true,"teeth"
 function icon(name) {
   return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 }
-const STORAGE_KEY = "family-adventure-v1";
+const STORAGE_KEY = "family-adventure-v2-dev";
 const GOAL = 30;
+const DEFAULT_FAMILY_PRIZE = "Семейный выходной: кино или пицца!";
+const PRIZE_LIMIT = 120;
 const MAX_ENERGY = 3;
 const XP_PER_LEVEL = 20;
 const profiles = {
-  boy: { name: "Мот", age: 10, theme: "Футбол · Спартак · рисование", photo: "img/boy.jpg" },
-  girl: { name: "Ульяша", age: 8, theme: "Пение · танцы · рисование", photo: "img/girl.jpg" },
+  boy: { name: "Мот", age: 10, theme: "Футбол · Спартак · рисование", photo: "../img/boy.jpg" },
+  girl: { name: "Ульяша", age: 8, theme: "Пение · танцы · рисование", photo: "../img/girl.jpg" },
 };
 const defaultQuests = [
   { id: "teeth", name: "Чистка зубов без напоминаний", value: 2, icon: "teeth" },
@@ -567,6 +1097,7 @@ function freshState() {
     kids: { boy: child(), girl: child() },
     steps: 0,
     adventures: 0,
+    familyPrize: DEFAULT_FAMILY_PRIZE,
     undo: null,
     quests: structuredClone(defaultQuests),
     rewards: structuredClone(defaultRewards),
@@ -575,19 +1106,50 @@ function freshState() {
 }
 
 // Проверяем сохранение и импорт, чтобы повреждённые данные не ломали интерфейс.
+const questArt = new Map([
+  ["teeth","Гигиена"], ["room","Уборка"], ["dishes","Посуда"], ["homework","Уроки"],
+  ["sport","Спорт"], ["art","Рисование"], ["music","Музыка"], ["cooking","Готовка"],
+  ["plants","Растения"], ["pets","Питомцы"], ["reading","Чтение"], ["quest","Свиток"]
+]);
+const rewardArt = new Map([
+  ["sweets","Сладости"], ["console","Приставка"], ["home","Домик"], ["cinema","Кино"],
+  ["pizza","Пицца"], ["toy","Игрушки"], ["adventure","Поход"], ["gift","Подарок"],
+  ["art","Рисование"], ["bike","Велосипед"], ["park","Парк"], ["skates","Ролики"]
+]);
+function rewardIllustration(item) {
+  return item?.illustrationId ?? (rewardArt.has(item?.id) ? item.id : "toy");
+}
+function questIllustration(item) {
+  return item?.illustrationId ?? (questArt.has(item?.id) ? item.id : questArt.has(item?.icon) ? item.icon : "quest");
+}
+function itemAvailable(item, hero) {
+  return !item.archived && (!item.assignee || item.assignee === "both" || item.assignee === hero);
+}
+const eventKinds = { quest:"Квесты", reward:"Награды", energy:"Энергия", family:"Семейное приключение",
+  undo:"Отмена", catalog:"Каталоги", settings:"Настройки", legacy:"Старые записи" };
+
+function validHistoryEntry(item) {
+  return item && typeof item.text === "string" && typeof item.at === "string" && !isNaN(Date.parse(item.at))
+    && (item.kind === undefined || (typeof item.kind === "string" && item.kind !== "legacy" && Object.hasOwn(eventKinds,item.kind)))
+    && (item.hero === undefined || (typeof item.hero === "string" && Object.hasOwn(profiles,item.hero)))
+    && (item.itemId === undefined || typeof item.itemId === "string")
+    && ["coins","xp","energy"].every(key => item[key] === undefined || Number.isSafeInteger(item[key]));
+}
 function validState(value) {
   if (!value || value.version !== 1 || !/^([0-9]{4})?$/.test(value.pin ?? "x")
       || typeof value.day !== "string" || !integer(value.steps) || value.steps > GOAL
       || (value.adventures !== undefined && !integer(value.adventures))
+      || (value.familyPrize !== undefined && (typeof value.familyPrize !== "string" || !value.familyPrize.trim() || value.familyPrize.length > PRIZE_LIMIT))
       || (value.undo != null && !validUndo(value.undo))) return false;
-  const validItem = item => item && typeof item.id === "string" && typeof item.name === "string"
+  const validItem = (item, art) => item && typeof item.id === "string" && typeof item.name === "string"
     && item.name.trim() && item.name.length <= 80 && integer(item.value) && item.value > 0
     && item.value <= 999 && typeof item.icon === "string"
-    && (item.archived === undefined || typeof item.archived === "boolean");
-  return validKids(value.kids) && [value.quests, value.rewards].every(items => Array.isArray(items) && items.length > 0
-    && items.length <= 200 && items.every(validItem) && new Set(items.map(item => item.id)).size === items.length)
-    && Array.isArray(value.history) && value.history.length <= 50 && value.history.every(item =>
-      item && typeof item.text === "string" && typeof item.at === "string" && !isNaN(Date.parse(item.at)));
+    && (item.archived === undefined || typeof item.archived === "boolean")
+    && (item.assignee === undefined || ["boy","girl","both"].includes(item.assignee))
+    && (item.illustrationId === undefined || art.has(item.illustrationId));
+  return validKids(value.kids) && [value.quests, value.rewards].every((items, index) => Array.isArray(items) && items.length > 0
+    && items.length <= 200 && items.every(item => validItem(item, index === 0 ? questArt : rewardArt)) && new Set(items.map(item => item.id)).size === items.length)
+    && Array.isArray(value.history) && value.history.length <= 50 && value.history.every(validHistoryEntry);
 }
 
 function validKids(kids) {
@@ -603,7 +1165,7 @@ function validUndo(undo) {
     && typeof undo.label === "string" && undo.label.length <= 180;
 }
 function migrate(saveData) {
-  return { ...saveData, adventures: saveData.adventures ?? 0, undo: saveData.undo ?? null };
+  return { ...saveData, adventures: saveData.adventures ?? 0, familyPrize: saveData.familyPrize?.trim() ?? DEFAULT_FAMILY_PRIZE, undo: saveData.undo ?? null };
 }
 
 let state = freshState();
@@ -613,6 +1175,7 @@ try {
   if (validState(saved)) state = migrate(saved);
 } catch { storageFailed = true; }
 let tab = "boy";
+let section = "home";
 let target = "boy";
 let unlocked = false;
 let toastId;
@@ -634,6 +1197,14 @@ function rememberAction(label) {
 function undoAction() {
   const previous = state.undo;
   if (!previous) return;
+  const affected = Object.keys(profiles).filter(id =>
+    state.kids[id].xp !== previous.kids[id].xp || state.kids[id].coins !== previous.kids[id].coins
+    || (state.day === previous.day && state.kids[id].energy !== previous.kids[id].energy));
+  const hero = affected.length === 1 ? affected[0] : undefined;
+  const changes = hero ? {
+    hero, coins:previous.kids[hero].coins - state.kids[hero].coins, xp:previous.kids[hero].xp - state.kids[hero].xp,
+    energy:state.day === previous.day ? previous.kids[hero].energy - state.kids[hero].energy : 0
+  } : {};
   for (const id of Object.keys(profiles)) {
     const { xp, coins, energy } = previous.kids[id];
     Object.assign(state.kids[id], { xp, coins });
@@ -644,11 +1215,7 @@ function undoAction() {
   state.undo = null;
   lastMapAdvance = null;
   $("parent").querySelectorAll(".milestone,.reward-burst,.flying-coin").forEach(node => node.remove());
-  update("Отменено: " + previous.label);
-}
-function isCustom(type, item) {
-  const defaults = type === "quests" ? defaultQuests : defaultRewards;
-  return !defaults.some(entry => entry.id === item.id);
+  update("Отменено: " + previous.label, state.steps, false, {kind:"undo",...changes});
 }
 
 function save() {
@@ -661,8 +1228,8 @@ function notify(message) {
   $("toast").classList.add("visible");
   toastId = setTimeout(() => $("toast").classList.remove("visible"), 3200);
 }
-function log(text) {
-  state.history.unshift({ text, at: new Date().toISOString() });
+function log(text, details) {
+  state.history.unshift({ text, at: new Date().toISOString(), ...details });
   state.history.length = Math.min(50, state.history.length);
 }
 function resetDailyEnergy() {
@@ -700,11 +1267,8 @@ function renderProfile(energyChanged = false) {
       </article>
     </div>`;
   $("catalog").innerHTML = `
-      <article class="panel quests"><h2>${icon("star")} Квесты</h2><div class="stack">${state.quests.filter(item => !item.archived).map(item => card(item, true)).join("")}</div></article>
-      <article class="panel shop ${child.energy ? "" : "locked"}"><h2>${icon(child.energy ? "gift" : "lock")} Магазин наград</h2>
-        <p class="hint">${child.energy ? "Награду выдаёт родитель." : "Выполни любой квест, чтобы зажечь сферу и снова открыть магазин."}</p>
-        <div class="stack">${state.rewards.filter(item => !item.archived).map(item => card(item, false)).join("")}</div>
-      </article>`;
+      ${section === "quests" ? questHall() : ""}
+      ${section === "shop" ? treasureShop() : ""}`;
   const photo = new Image();
   photo.alt = "Аватар — " + info.name;
   photo.hidden = true;
@@ -713,111 +1277,356 @@ function renderProfile(energyChanged = false) {
   photo.src = info.photo;
 }
 
-function card(item, quest) {
+
+let pendingAction = null;
+function questHall() {
   const child = state.kids[tab];
-  const availability = child.energy === 0 ? "Магазин на паузе"
-    : child.coins >= item.value ? "Можно получить" : "Не хватает монет";
-  const artwork = Object.hasOwn(icons, item.id) ? item.id : quest ? "star" : "gift";
-  const remaining = Math.max(0, item.value - child.coins);
-  const status = !child.energy ? "paused" : remaining ? "saving" : "ready";
-  return `<div class="row item-${artwork} ${quest ? "" : status}"><span class="tile-icon" aria-hidden="true">${icon(artwork)}</span>
-    <span class="pill">${quest ? "+" : ""}${item.value} ${icon("coin")}</span>
-    <strong class="label">${esc(item.name)}</strong>${quest ? "" : `<div class="reward-progress"><progress max="${item.value}" value="${Math.min(item.value, child.coins)}" aria-label="Накоплено на награду"></progress><span class="availability">${availability}${remaining ? " · осталось " + remaining : ""}</span></div>`}</div>`;
+  const quests = state.quests.filter(item => itemAvailable(item, tab));
+  return `<article class="panel quests quest-hall">
+    <div class="quest-banner"><img src="../assets/scenes/quests.webp" alt=""><h1>Зал приключений</h1><p>Выбирай квесты и собирай монеты для наград.</p></div>
+    <div class="quest-meta"><img src="${profiles[tab].photo}" alt=""><strong>${profiles[tab].name}</strong><span>Доступно квестов: ${quests.length}</span></div>
+    <div class="quest-grid">${quests.length ? "" : "<p class=\"quest-empty\">Пока нет заданий для этого героя. Родитель может добавить или вернуть квест из архива.</p>"}${quests.map(item => {
+      const art = questIllustration(item);
+      const confirmed = state.undo?.label === profiles[tab].name + " — " + item.name
+        && child.xp > state.undo.kids[tab].xp;
+      return `<article class="quest-mission"><div class="quest-object">${icon("homework")}<img src="../assets/quests/${art}.webp" alt="" loading="lazy"></div>
+        <div><span class="quest-pay">${uiArt("coin")} +${item.value}</span><h2 title="${esc(item.name)}">${esc(item.name)}</h2>
+        ${confirmed ? '<p class="quest-confirmed" role="status">Последний квест засчитан</p>' : ""}
+        <button type="button" class="quest-action" data-request-quest="${esc(item.id)}" aria-label="Выполнить: ${esc(item.name)}">Выполнить</button></div></article>`;
+    }).join("")}</div>
+    <p class="quest-note">Родитель подтверждает выполнение. Квесты можно проходить снова.</p>
+  </article>`;
 }
-
-const landscape = `<svg class="landscape" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 70Q70 4 140 62T285 36T440 80T640 35V0H0Z" fill="#d7efaa"/>
-  <path d="M0 254Q84 177 153 239T290 252T452 231T640 238V300H0Z" fill="#85bf8f"/>
-  <path d="M0 111Q95 70 184 110T367 105T640 85V24Q526 58 437 36T255 49T0 61Z" fill="#efeec4" opacity=".48"/><g fill="#fff9df" opacity=".85"><ellipse cx="87" cy="23" rx="42" ry="13"/><ellipse cx="105" cy="16" rx="22" ry="11"/><ellipse cx="521" cy="29" rx="46" ry="13"/><ellipse cx="506" cy="19" rx="23" ry="11"/></g><g opacity=".95">
-    <use href="#i-tree" x="7" y="40" width="36" height="49"/><use href="#i-tree" x="603" y="86" width="31" height="44"/>
-    <use href="#i-tree" x="13" y="211" width="42" height="55"/><use href="#i-tree" x="485" y="248" width="42" height="49"/>
-    <use href="#i-tree" x="567" y="234" width="53" height="60"/><use href="#i-stone" x="94" y="263" width="43" height="24"/>
-    <use href="#i-stone" x="370" y="271" width="42" height="24"/><use href="#i-stone" x="599" y="184" width="36" height="26"/>
-  </g>
-</svg>`;
-
-const trail = [
-  [10,19], [22,14], [35,12], [48,16], [62,21], [76,19], [89,23],
-  [92,38], [81,44], [68,39], [54,35], [40,38], [27,44], [14,43],
-  [8,57], [17,66], [30,64], [43,57], [56,55], [69,61], [82,65],
-  [92,59], [93,75], [82,84], [69,81], [55,74], [43,76], [33,84],
-  [25,92], [16,91], [9,79]
+function catalogueFields(type, item) {
+  const rewards = type === "rewards";
+  const art = rewards ? rewardArt : questArt;
+  const selected = rewards ? rewardIllustration(item) : questIllustration(item);
+  return `<fieldset data-catalog-fields="${type}">
+    <legend>${rewards ? "Настройки награды" : "Настройки квеста"}</legend>
+    <label>Кому доступен<select name="assignee">${[["both","Обоим детям"],["boy","Моту"],["girl","Ульяше"]].map(([id,label]) =>
+      `<option value="${id}" ${(item?.assignee ?? "both") === id ? "selected" : ""}>${label}</option>`).join("")}</select></label>
+    <div role="group" aria-label="Иллюстрация" class="quest-art-picker">${Array.from(art, ([id,label]) =>
+      `<label><input type="radio" name="${rewards ? "rewardIllustration" : "illustrationId"}" value="${id}" ${selected === id ? "checked" : ""}><span><img src="../assets/${type}/${id}.webp" loading="lazy" alt="">${label}</span></label>`).join("")}</div>
+    ${rewards ? `<p>Предпросмотр карточки</p><div class="reward-preview">${rewardCard(item ?? {id:"",name:"Новая награда",value:1},state.kids[target],true)}</div>` : ""}
+  </fieldset>`;
+}
+function rewardCard(item, child, preview = false) {
+  const art = rewardIllustration(item);
+  const missing = Math.max(0, item.value - child.coins);
+  const ready = child.energy > 0 && missing === 0;
+  const status = child.energy === 0 ? "Лавка на паузе" : ready ? "Награда доступна" : "Не хватает: " + missing + " монет";
+  return `<article class="treasure-item ${ready ? "ready" : ""}" data-art="${art}">
+    <div class="treasure-object"><img src="../assets/rewards/${art}.webp" alt="" loading="lazy"></div>
+    <div class="treasure-copy"><h2>${esc(item.name)}</h2>
+    <span class="quest-pay">${uiArt("coin")} ${item.value}</span>
+    <progress max="${item.value}" value="${Math.min(item.value, child.coins)}" aria-label="Накоплено на награду"></progress>
+    <p class="treasure-status">${child.energy === 0 ? uiArt("lock") : ""}${status}</p>
+    ${ready && !preview ? `<button type="button" class="quest-action" data-request-reward="${esc(item.id)}" aria-label="Получить: ${esc(item.name)}">Получить</button>` : ""}</div>
+  </article>`;
+}
+function treasureShop() {
+  const child = state.kids[tab];
+  const rewards = state.rewards.filter(item => itemAvailable(item, tab));
+  return `<section class="shop treasure-shop">
+    <div class="treasure-banner"><img class="treasure-room" src="../assets/scenes/shop.webp" alt="">
+      ${uiArt("nav-shop")}<div><h1>Лавка сокровищ</h1><p>Копи монеты и выбирай награды.</p></div></div>
+    ${child.energy ? "" : `<div class="treasure-rest">${uiArt("lock")}<p>Лавка пока отдыхает. Выполни один квест, чтобы вернуть сферу энергии.</p><button type="button" class="quest-action" data-section="quests">К квестам</button></div>`}
+    <div class="treasure-grid">${rewards.map(item => rewardCard(item, child)).join("") || '<p class="quest-empty">Пока нет наград для этого героя.</p>'}</div>
+  </section>`;
+}
+function animateShopBalance(from, to) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const counter = $("world-hud").querySelector('[data-counter="coins"]');
+  const meters = [...document.querySelectorAll(".treasure-grid progress")];
+  const started = performance.now();
+  function tick(now) {
+    if (!counter.isConnected) return;
+    const progress = Math.min(1, Math.max(0, (now - started) / 230));
+    const coins = from + (to - from) * progress;
+    counter.textContent = Math.round(coins);
+    meters.forEach(meter => { meter.value = Math.min(meter.max, coins); });
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  tick(started);
+  animateFeedback($("catalog").querySelector(".treasure-grid"), 3);
+}
+// Центры точек на исходном ландшафте 941 × 1672, снизу вверх.
+const worldTrail = [
+  [560,1588],[474,1494],[481,1419],[606,1352],[683,1268],
+  [571,1171],[385,1113],[217,1061],[157,996],[311,938],
+  [483,911],[635,869],[626,791],[475,738],[372,676],
+  [475,616],[613,580],[757,536],[631,483],[465,444],
+  [558,394],[714,363],[754,322],[633,280],[479,232],
+  [557,190],[690,172],[777,153],[804,104],[741,94],[629,97]
 ];
-
+// Промежуточные точки только для движения, без дополнительных шагов.
+const trailBends = {
+  5:[[670,1209],[622,1186]], 8:[[153,1030]],9:[[201,963]],
+  12:[[658,835]],15:[[387,649]],17:[[719,559]],18:[[738,513]],
+  19:[[539,464]],20:[[470,419]],23:[[711,300]],24:[[550,255]],
+  25:[[478,211],[513,198]],27:[[745,163]],28:[[791,130]],29:[[782,98]]
+};
+const worldPosition = ([x,y]) => ({left:x/941*100+"%",top:y/1672*100+"%"});
 function renderMap(previous = state.steps) {
   const steps = state.steps;
   $("map-progress").value = steps;
-  $("map-status").textContent = steps === GOAL ? "Приз команды открыт! 30 из 30 шагов." : steps + " из 30 шагов";
-  $("map-status").textContent += " · Завершено приключений: " + state.adventures;
+  $("map-prize-name").textContent = state.familyPrize;
+  $("map-chest").src = "../assets/ui/" + (steps === GOAL ? "chest-open" : "chest") + ".webp";
+  const stages = [[0,"Домик у тропы"],[10,"Лесная тропа"],[20,"Подъём над водопадом"],[30,"Семейное сокровище"]];
+  const currentStage = stages.findLast(([step]) => step <= steps)[0];
+  const illustrations = ["home","forest","waterfall","summit"];
+  $("world-stages-list").innerHTML = stages.map(([step, title], index) => {
+    const phase = steps === GOAL || step < currentStage ? "passed" : step === currentStage ? "current" : "ahead";
+    const status = {passed:"Достигнуто",current:"Текущий этап",ahead:"Впереди"}[phase];
+    const badge = phase === "ahead" ? uiArt("lock") : phase === "current" ? "◆" : "✓";
+    return `<li data-phase="${phase}" class="${step === steps && previous + 1 === steps ? "stage-arrival" : ""}" aria-label="${title}, ${status}" ${phase === "current" ? 'aria-current="true"' : ""}>
+      <div class="stage-image"><img src="../assets/map/stage-${illustrations[index]}.webp" alt="">${step === GOAL ? uiArt(steps === GOAL ? "chest-open" : "chest","stage-chest") : ""}<b aria-hidden="true">${badge}</b></div>
+      <span>${title}<small>${step ? "Шаг " + step : "Старт"}</small></span></li>`;
+  }).join("");
+  $("map-status").textContent = steps + " из 30 шагов";
+  $("map-remaining").textContent = steps === GOAL ? "Семейный приз открыт!" : "Осталось шагов: " + (GOAL - steps);
+  $("map-adventures").textContent = "Завершено приключений: " + state.adventures;
   const board = $("board");
   board.classList.remove("unlocked-now");
   pawnAnimation?.cancel();
-  const cells = Array.from({ length: GOAL + 1 }, (_, step) => {
-    const [x, y] = trail[step];
-    return `<div data-step="${step}" class="cell ${step <= steps ? "passed" : ""} ${step === steps ? "current" : ""} ${step === GOAL ? "goal" : ""} ${step === 10 || step === 20 ? "landmark" : ""}"
-      style="--x:${x}%;--y:${y}%" aria-label="${step ? "Шаг " + step : "Старт"}"${step === steps ? ' aria-current="step"' : ""}>
-      ${step === GOAL ? icon(steps === GOAL ? "chest-open" : "chest") + (steps === GOAL ? '<span class="chest-lid-start">' + icon("chest") + '</span>' : "") : step || "Старт"}</div>`;
-  });
-  board.innerHTML = cells.join("") + '<div class="pawn" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-star"/></svg></div>';
-  const pawn = board.querySelector(".pawn");
-  const position = step => {
-    const cell = board.querySelector('[data-step="' + step + '"]');
-    return "translate(" + (cell.offsetLeft - pawn.offsetWidth / 2) + "px,"
-      + (cell.offsetTop - pawn.offsetHeight / 2) + "px)";
-  };
-  const route = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  route.setAttribute("class", "route");
-  route.setAttribute("aria-hidden", "true");
-  route.setAttribute("viewBox", "0 0 1000 600");
-  route.setAttribute("preserveAspectRatio", "none");
-  const line = document.createElementNS(route.namespaceURI, "path");
-  const points = trail.map(([x, y]) => [x * 10, y * 6]);
-  // Tangents keep the trail smooth through each stepping stone.
-  const segments = points.slice(1).map(([x, y], i) => {
-    const [ax, ay] = points[i];
-    const [px, py] = points[Math.max(0, i - 1)];
-    const [nx, ny] = points[Math.min(points.length - 1, i + 2)];
-    return "C" + [ax + (x - px) / 6, ay + (y - py) / 6, x - (nx - ax) / 6, y - (ny - ay) / 6, x, y].join(" ");
-  });
-  line.setAttribute("d", "M" + points[0].join(" ") + segments.join(" "));
-  line.setAttribute("vector-effect", "non-scaling-stroke");
-  line.setAttribute("fill", "none");
-  line.setAttribute("stroke", "#edce93");
-  line.setAttribute("stroke-width", "13");
-  line.setAttribute("stroke-linejoin", "round");
-  line.setAttribute("stroke-linecap", "round");
-  const edge = line.cloneNode();
-  edge.setAttribute("stroke", "#7b956c");
-  edge.setAttribute("stroke-width", "19");
-  route.append(edge, line);
-  board.prepend(route);
-  board.insertAdjacentHTML("afterbegin", landscape);
-  const end = position(steps);
-  pawn.style.transform = end;
-  if (previous !== steps && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    pawnAnimation = pawn.animate([{ transform: position(previous) + " scale(.94)", opacity: 1 }, { transform: end + " translateY(-10px) scale(1.19)", opacity: 1, offset: .72 }, { transform: end, opacity: steps === GOAL ? 0 : 1 }],
-      { duration: 390, easing: "cubic-bezier(.16,1,.3,1)" });
+  $("world-points").innerHTML = worldTrail.map(([x,y], step) => {
+    const point = worldPosition([x,y]);
+    return `<div class="world-step ${step < steps ? "passed" : ""} ${step === steps ? "current" : ""} ${step === 10 || step === 20 ? "waypoint" : ""} ${step === GOAL ? "world-goal" : ""}"
+      data-arrival="${step === steps && previous + 1 === steps}" data-step="${step}" style="left:${point.left};top:${point.top}" aria-label="${step ? "Шаг " + step : "Старт"}"${step === steps ? ' aria-current="step"' : ""}>
+      ${step === GOAL ? uiArt(steps === GOAL ? "chest-open" : "chest") : ""}<span>${step || "Старт"}</span></div>`;
+  }).join("");
+  const pawn = $("world-token");
+  Object.assign(pawn.style, worldPosition(worldTrail[steps]));
+  pawn.hidden = steps === GOAL;
+  if (steps === previous + 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pawn.hidden = false;
+    const path = [worldTrail[previous], ...(trailBends[steps] ?? []), worldTrail[steps]];
+    pawnAnimation = pawn.animate(path.map(worldPosition), {duration:460,easing:"ease-in-out"});
+    pawnAnimation.onfinish = () => { pawn.hidden = steps === GOAL; };
   }
 }
 
+function uiArt(name, extra = "") {
+  return `<img class="ui-art ${extra}" src="../assets/ui/${name}.webp" alt="">`;
+}
+function renderHud() {
+  const child = state.kids[tab], xp = child.xp % XP_PER_LEVEL;
+  $("world-hud").innerHTML = `
+    <div class="hud-tile">${uiArt("star")}<div class="hud-xp"><strong>Уровень ${1 + Math.floor(child.xp / XP_PER_LEVEL)}</strong>
+      <progress max="${XP_PER_LEVEL}" value="${xp}" aria-label="До следующего уровня"></progress><small><span data-counter="xp">${child.xp}</span> XP · ещё ${XP_PER_LEVEL - xp}</small></div></div>
+    <div class="hud-tile">${uiArt("coin")}<div><strong data-counter="coins">${child.coins}</strong><small>Монеты</small></div></div>
+    <div class="hud-tile hud-energy" role="img" aria-label="${child.energy} из 3 сфер">${Array.from({length:3}, (_, i) => i < child.energy ? uiArt("energy", "lit") : uiArt("energy-off")).join("")}</div>`;
+}
+function renderHome() {
+  const boy = tab === "boy", info = profiles[tab], remaining = GOAL - state.steps;
+  const home = $("home");
+  if (home.dataset.hero !== tab) {
+    home.dataset.hero = tab;
+    home.innerHTML = `
+      <article class="room"><img src="../assets/scenes/${tab}-room.webp" alt="">
+        <div class="room-copy"><h1>Привет, ${info.name}!</h1><p>${boy ? "Готов к новым приключениям?" : "Какое приключение придумаем сегодня?"}</p></div></article>
+      <div class="home-side">
+        <button type="button" class="quest-entry" data-section="quests"><img class="ui-art" src="../assets/ui/nav-quests.webp" alt=""><span><strong>К заданиям</strong></span><span class="card-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="family-card" data-section="map"></button>
+      </div>`;
+  }
+  home.querySelector(".family-card").innerHTML = `<img class="family-art" src="../assets/map/world.webp" alt=""><div><h2>Семейное приключение</h2><p><strong>${state.steps} из ${GOAL} шагов</strong></p>
+    <progress value="${state.steps}" max="${GOAL}" aria-label="Семейный прогресс"></progress>
+    <p class="family-note">${esc(state.familyPrize)}</p><small>${remaining ? "Осталось шагов: " + remaining : "Семейный приз открыт!"}</small></div>${uiArt(remaining ? "chest" : "chest-open", "chest-art")}`;
+}
 function render(previous, energyChanged) {
   document.body.dataset.tab = tab;
-  document.querySelectorAll("nav button").forEach(button =>
-    button.setAttribute("aria-pressed", button.dataset.tab === tab));
-  $("profile").hidden = tab === "map";
-  $("map").hidden = false;
-  $("catalog").hidden = tab === "map";
-  if (tab !== "map") renderProfile(energyChanged);
-  renderMap(previous);
+  document.body.dataset.section = section;
+  document.querySelectorAll("button[data-hero]").forEach(button => button.setAttribute("aria-pressed", button.dataset.hero === tab));
+  document.querySelectorAll(".world-nav button").forEach(button => {
+    if (button.dataset.section === section) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  $("profile").hidden = true;
+  $("home").hidden = section !== "home";
+  $("map").hidden = section !== "map";
+  $("catalog").hidden = section !== "quests" && section !== "shop";
+  renderHud();
+  if (section === "home") renderHome();
+  if (!$("catalog").hidden) renderProfile(energyChanged);
+  if (section === "map") renderMap(previous);
   $("history").innerHTML = state.history.slice(0, 7).map(event => {
     const stamp = new Date(event.at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     return `<li><time datetime="${esc(event.at)}">${esc(stamp)}</time>${esc(event.text.replaceAll("\u{1FA99}", "монет").replaceAll("\u{1F3C6}", ""))}</li>`;
   }).join("") || "<li>Здесь появятся первые достижения команды.</li>";
 }
 
-// Пульт. XP равен заработанным за квест монетам, уровень растёт каждые 20 XP.
+const parentTabs = { overview:"Обзор", catalogs:"Каталоги", history:"История", settings:"Настройки" };
+let parentTab = "overview";
+let parentWork = "";
+let parentAction = null;
+let catalogType = "quests";
+let catalogFilter = { query:"", assignee:"", status:"active" };
+let historyFilter = { hero:"", kind:"", days:"" };
+
+function parentOptions(options, value) {
+  return options.map(([key,label]) => `<option value="${key}" ${key === value ? "selected" : ""}>${label}</option>`).join("");
+}
+function parentButton(label, attributes, art = "") {
+  return `<button type="button" ${attributes}${art ? ' class="parent-art-button"' : ""}>${art ? uiArt(art) : ""}<span>${label}</span></button>`;
+}
+function parentOrbs(energy) {
+  return `<span class="parent-orbs" role="img" aria-label="${energy} из 3 сфер">${Array.from({length:MAX_ENERGY}, (_, index) => uiArt(index < energy ? "energy" : "energy-off")).join("")}</span>`;
+}
+function catalogImage(type, item) {
+  const name = type === "quests" ? questIllustration(item) : rewardIllustration(item);
+  return `<img src="../assets/${type}/${name}.webp" alt="">`;
+}
+function parentHistoryRow(entry) {
+  const art = {quest:"nav-quests",reward:"coin",energy:"energy",family:"chest",undo:"undo",catalog:"nav-quests",settings:"parent-shield"}[entry.kind] ?? "history-book";
+  const values = [["coins","монет"],["xp","XP"],["energy","сфер"]].filter(([key]) => entry[key])
+    .map(([key,label]) => (entry[key] > 0 ? "+" : "−") + Math.abs(entry[key]) + " " + label);
+  const title = [profiles[entry.hero]?.name, entry.kind ? eventKinds[entry.kind] : "Без категории"].filter(Boolean).join(" · ");
+  return `<li>${uiArt(art)}<span>${esc(entry.text)}${title ? `<small>${title}</small>` : ""}${values.length ? `<small>${values.join(" · ")}</small>` : ""}</span>
+    <time datetime="${esc(entry.at)}">${new Date(entry.at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</time></li>`;
+}
+function parentOverview() {
+  const kids = Object.entries(profiles).map(([id, profile]) => {
+    const child = state.kids[id];
+    return `<button type="button" class="parent-kid" data-child="${id}" aria-pressed="${id === target}"><img class="parent-avatar" src="../img/${id}.jpg" alt="">
+      <span><strong>${profile.name}</strong><small>${uiArt("star")} Уровень ${1 + Math.floor(child.xp / XP_PER_LEVEL)} · ${child.xp} XP</small><small>${uiArt("coin")} ${child.coins} монет</small>${parentOrbs(child.energy)}</span></button>`;
+  }).join("");
+  return `<div class="parent-home"><section><h3 tabindex="-1">Выберите ребёнка</h3><div class="parent-pair">${kids}</div></section>
+    <div class="parent-overview-grid"><section class="parent-section"><h3>Быстрые действия</h3><div class="parent-quick">
+    ${parentButton("Засчитать квест",'data-parent-work="quest"',"nav-quests")}
+    ${parentButton("Выдать награду",'data-parent-work="reward"',"nav-shop")}
+    ${parentButton("Управление энергией",'data-parent-work="energy"',"energy")}
+    ${parentButton("Отменить действие",'data-parent-work="undo" ' + (state.undo ? "" : "disabled"),"undo")}
+    </div>${state.undo ? `<p class="parent-caption">Можно отменить: ${esc(state.undo.label)}</p>` : ""}</section>
+    <section class="parent-section paper parent-family">${uiArt(state.steps === GOAL ? "chest-open" : "chest")}<h3>Семейное приключение</h3><p>${esc(state.familyPrize)}</p>
+      <strong>${state.steps} из ${GOAL} шагов</strong><progress value="${state.steps}" max="${GOAL}" aria-label="Семейный прогресс"></progress>
+      <p>Осталось шагов: ${GOAL - state.steps} · Завершено: ${state.adventures}</p>
+      <ol class="parent-stage-summary" aria-label="Этапы маршрута">${["home","forest","waterfall","summit"].map((art,index) =>
+        `<li ${state.steps < index*10 ? "data-future" : ""}><img src="../assets/map/stage-${art}.webp" alt=""><span>${index ? index*10 : "Старт"}</span></li>`).join("")}</ol>
+      <div class="actions">${parentButton("Изменить приз",'data-parent-tab="settings" data-prize-link')}${state.steps === GOAL ? parentButton("Семейный приз получен","data-family") : ""}</div></section></div>
+    <section class="parent-section"><div class="parent-title-row"><h3>Последние действия</h3>${parentButton("Вся история",'data-parent-tab="history"',"history-book")}</div>
+    ${state.history.length ? `<ul class="parent-list">${state.history.slice(0,3).map(parentHistoryRow).join("")}</ul>` : "<p>Событий пока нет.</p>"}</section></div>`;
+}
+function parentUndo() {
+  if (!state.undo) return "<p>Действий для отмены нет.</p>";
+  const previous = state.undo;
+  const changes = Object.entries(profiles).map(([id, profile]) => {
+    const metrics = [["coins","монеты"],["xp","XP"],["energy","энергия"]].filter(([key]) =>
+      state.kids[id][key] !== previous.kids[id][key] && (key !== "energy" || state.day === previous.day));
+    return metrics.length ? `<p>${profile.name}: ${metrics.map(([key,label]) => label + " " + state.kids[id][key] + " → " + previous.kids[id][key]).join(", ")}</p>` : "";
+  }).join("");
+  return `<section class="parent-section parent-confirm"><h3>Отменить действие?</h3><p>${esc(previous.label)}</p>${changes}
+    ${previous.steps !== state.steps ? `<p>Шаг карты: ${state.steps} → ${previous.steps}</p>` : ""}
+    ${previous.adventures !== state.adventures ? `<p>Завершено приключений: ${state.adventures} → ${previous.adventures}</p>` : ""}
+    <div class="actions">${parentButton("Назад",'data-parent-work=""')}<button type="button" class="primary" data-undo>Подтвердить отмену</button></div></section>`;
+}
+function parentWorkArea() {
+  if (parentWork === "undo") return parentUndo();
+  const child = state.kids[target], name = profiles[target].name;
+  if (parentWork === "energy") return `<section class="parent-section parent-energy"><h3>Управление энергией · ${name}</h3>
+    ${parentOrbs(child.energy)}<p>${child.energy} из 3 сфер</p>
+    <div class="actions">
+      ${parentButton("Погасить сферу",'data-energy="-1" ' + (child.energy ? "" : "disabled"))}
+      ${parentButton("Восстановить сферу",'data-energy="1" ' + (child.energy === MAX_ENERGY ? "disabled" : ""))}
+    </div><h4>Штрафы</h4><div class="actions">${penalties.map((item,index) =>
+      parentButton(`${item.name} −${item.value}`,`data-energy="-${item.value}" data-penalty="${index}" ${child.energy ? "" : "disabled"}`)).join("")}</div></section>`;
+  const quest = parentWork === "quest", type = quest ? "quests" : "rewards";
+  const heading = quest ? "Засчитать квест" : "Выдать награду";
+  const item = parentAction && state[type][parentAction.index];
+  if (item && item.id === parentAction.id && itemAvailable(item,target)) {
+    const available = quest || (child.energy > 0 && child.coins >= item.value);
+    const coins = bounded(child.coins + item.value,child.coins) - child.coins;
+    const xp = bounded(child.xp + item.value,child.xp) - child.xp;
+    const outcome = quest ? `<p>+${coins} монет · +${xp} XP</p><p>Энергия: ${child.energy} → ${child.energy || 1} из 3</p><p>Карта: ${state.steps} → ${Math.min(GOAL,state.steps+1)} из ${GOAL}</p>` :
+      `<p>Стоимость: ${item.value} монет</p><p>${available ? `Баланс: ${child.coins} → ${child.coins-item.value} монет` : !child.energy ? "Магазин на паузе: нет энергии." : `Не хватает ${item.value-child.coins} монет.`}</p>`;
+    return `<section class="parent-section parent-confirm"><h3>${heading}?</h3><p>Ребёнок: <strong>${name}</strong></p><ul class="parent-list"><li>${catalogImage(type,item)}<strong>${esc(item.name)}</strong></li></ul>${outcome}
+      <div class="actions">${parentButton("Отмена","data-parent-cancel")}<button type="button" class="primary" data-parent-confirm="${type}:${parentAction.index}" ${available ? "" : "disabled"}>Подтвердить</button></div></section>`;
+  }
+  const rows = state[type].map((entry,index) => {
+    if (!itemAvailable(entry,target)) return "";
+    const missing = Math.max(0,entry.value - child.coins);
+    const availability = quest ? "" : !child.energy ? "Магазин на паузе: нет энергии" : missing ? `Не хватает ${missing} монет` : "Доступно";
+    return `<li data-find="${esc(entry.name.toLocaleLowerCase("ru"))}">${catalogImage(type,entry)}<span><strong>${esc(entry.name)}</strong>
+      <small>${quest ? "+" : ""}${entry.value} монет${availability ? " · " + availability : ""}</small></span>${parentButton("Выбрать",`data-pick="${index}" ${!quest && (!child.energy || missing) ? "disabled" : ""}`)}</li>`;
+  }).join("");
+  return `<section class="parent-section"><h3>${heading} · ${name}</h3><div class="parent-filter"><input type="search" data-action-search aria-label="Поиск по названию" placeholder="Поиск по названию"></div>
+    <ul class="parent-list">${rows}</ul><p class="parent-empty" ${rows ? "hidden" : ""}>Подходящих записей нет.</p></section>`;
+}
+function parentCatalogs() {
+  const type = catalogType, quest = type === "quests";
+  const rows = state[type].map((item,index) => {
+    const assignee = item.assignee ?? "both";
+    const whom = {boy:"Моту",girl:"Ульяше",both:"Обоим детям"}[assignee];
+    return `<li data-find="${esc(item.name.toLocaleLowerCase("ru"))}" data-assignee="${assignee}" data-active="${item.archived ? "archived" : "active"}">
+      ${catalogImage(type,item)}<span><strong>${esc(item.name)}</strong><small>${quest ? "+" : ""}${item.value} монет · ${whom} · ${item.archived ? "В архиве" : "Активно"}</small></span>
+      <div class="actions">${item.archived ? parentButton("Восстановить",`data-restore="${type}:${index}"`) :
+      parentButton("Изменить",`data-edit="${type}:${index}"`) + parentButton("В архив",`data-archive="${type}:${index}"`)}</div></li>`;
+  }).join("");
+  const item = editing && state[type][editing.index];
+  const editor = editing ? `<section class="parent-section parent-editor"><h3>${item ? "Редактирование" : quest ? "Новый квест" : "Новая награда"}</h3>
+    <form data-kind="custom" class="parent-stack"><label>Название<input name="name" maxlength="80" value="${item ? esc(item.name) : ""}" required></label>
+    <label>Монеты<input name="value" type="number" min="1" max="999" step="1" value="${item?.value ?? ""}" required></label>
+    ${catalogueFields(type,item)}
+    ${quest ? `<div class="parent-quest-preview">${catalogImage(type,item)}<span><b>${esc(item?.name ?? "Новый квест")}</b><br>+${item?.value ?? 1} монет</span></div>` : ""}
+    <div class="actions"><button class="primary">${item ? "Сохранить изменения" : "Добавить"}</button>${parentButton("Отмена","data-cancel-edit")}</div></form></section>` : "";
+  return `<div class="parent-title-row"><h3>Каталоги</h3><div class="actions">
+    ${parentButton("Квесты",'data-catalog="quests" ' + (quest ? 'aria-current="page"' : ""))}
+    ${parentButton("Награды",'data-catalog="rewards" ' + (!quest ? 'aria-current="page"' : ""))}</div></div>
+    <div class="parent-catalog-grid"><section class="parent-section parent-catalog-list">
+      ${parentButton(quest ? "Создать квест" : "Создать награду","data-new-catalog")}
+      <div class="parent-filter"><input type="search" data-catalog-filter="query" aria-label="Поиск по названию" placeholder="Поиск по названию" value="${esc(catalogFilter.query)}">
+      <select aria-label="Назначение" data-catalog-filter="assignee">${parentOptions([["","Все дети"],["boy","Мот"],["girl","Ульяша"],["both","Обоим детям"]],catalogFilter.assignee)}</select>
+      <select aria-label="Статус" data-catalog-filter="status">${parentOptions([["","Все записи"],["active","Активные"],["archived","Архивные"]],catalogFilter.status)}</select></div>
+      <ul class="parent-list">${rows}</ul><p class="parent-empty" hidden>Подходящих записей нет.</p></section>${editor}</div>`;
+}
+function filterParentRows(surface, matches) {
+  if (!surface) return;
+  let found = false;
+  for (const row of surface.querySelectorAll("[data-find]")) {
+    row.hidden = !matches(row.dataset);
+    found ||= !row.hidden;
+  }
+  surface.querySelector(".parent-empty").hidden = found;
+}
+function filterCatalog() {
+  const {query,assignee,status} = catalogFilter;
+  filterParentRows(document.querySelector(".parent-catalog-list"), row =>
+    row.find.includes(query.trim().toLocaleLowerCase("ru")) && (!status || row.active === status)
+      && (!assignee || row.assignee === assignee || row.assignee === "both"));
+}
+function parentHistory() {
+  const groups = new Map(), {hero,kind,days} = historyFilter;
+  const minDate = new Date();
+  minDate.setHours(0,0,0,0);
+  minDate.setDate(minDate.getDate() - (Number(days) - 1));
+  for (const entry of state.history) {
+    const date = new Date(entry.at);
+    if ((hero && (entry.hero ?? "unknown") !== hero) || (kind && (entry.kind ?? "legacy") !== kind) || (days && date < minDate)) continue;
+    const label = date.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+    if (!groups.has(label)) groups.set(label,[]);
+    groups.get(label).push(entry);
+  }
+  return `<section class="parent-section paper"><h3>Журнал приключений</h3><div class="parent-filter">
+    <select aria-label="Ребёнок" data-history-filter="hero">${parentOptions([["","Все дети"],["boy","Мот"],["girl","Ульяша"],["unknown","Без привязки"]],hero)}</select>
+    <select aria-label="Тип действия" data-history-filter="kind">${parentOptions([["","Все действия"],...Object.entries(eventKinds)],kind)}</select>
+    <select aria-label="Период" data-history-filter="days">${parentOptions([["","За всё время"],["1","Сегодня"],["7","Последние 7 дней"],["30","Последние 30 дней"]],days)}</select>
+    </div><div class="parent-stack">${Array.from(groups,([date,entries]) => `<section><h4>${date}</h4><ul class="parent-list">${entries.map(parentHistoryRow).join("")}</ul></section>`).join("") || "<p>За выбранный период событий нет.</p>"}</div></section>`;
+}
+function parentSettings() {
+  const pin = (name,label) => `<label>${label}<input type="password" name="${name}" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="${name === "current" ? "current-password" : "new-password"}"></label>`;
+  return `<h3>Настройки</h3><div class="parent-stack parent-settings">
+    <article class="parent-section paper parent-setting">${uiArt("chest")}<div><h4>Семейное приключение</h4><form data-kind="family-prize">
+      <label>Название приза<input name="prize" maxlength="${PRIZE_LIMIT}" value="${esc(state.familyPrize)}" required></label><div class="actions"><button class="primary">Сохранить приз</button></div></form></div></article>
+    <article class="parent-section paper parent-setting">${uiArt("parent-shield")}<div><h4>Безопасность</h4><details><summary>Сменить PIN</summary>
+      <form data-kind="change-pin">${pin("current","Действующий PIN")}${pin("next","Новый PIN")}${pin("repeat","Повторите новый PIN")}
+      <div class="actions"><button class="primary">Сохранить новый PIN</button></div></form></details></div></article>
+    <article class="parent-section paper parent-setting">${uiArt("backup-scroll")}<div><h4>Сохранения</h4><p>Скачайте прогресс в JSON или восстановите его из копии.</p>
+      <div class="actions">${parentButton("Резервная копия","data-parent-backup")}</div></div></article></div>`;
+}
 function renderParent() {
   const content = $("parent-content");
+  $("parent").classList.toggle("parent-authorized",unlocked);
+  $("parent-nav").hidden = !unlocked;
   if (!unlocked) {
     content.innerHTML = `<form id="pin-form">
       <label>${state.pin ? "Введите PIN" : "Придумайте PIN из 4 цифр"}
@@ -825,46 +1634,29 @@ function renderParent() {
       </label><button class="primary">${state.pin ? "Открыть пульт" : "Сохранить PIN"}</button></form>`;
     return;
   }
-  const child = state.kids[target];
-  const actionGrid = (items, kind) => items.map((item, index) => {
-    if (item.archived) return "";
-    const quest = kind === "quest";
-    const disabled = !quest && (!child.energy || child.coins < item.value);
-    const artwork = Object.hasOwn(icons, item.id) ? item.id : quest ? "star" : "gift";
-    return `<button type="button" data-${kind}="${index}" ${disabled ? "disabled" : ""}>
-      ${icon(artwork)}<span>${esc(item.name)}</span><b>${quest ? "+" : "−"}${item.value}</b></button>`;
-  }).join("");
-  const customItems = ["quests", "rewards"].flatMap(type => state[type].map((item, index) => {
-    if (!isCustom(type, item) || item.archived) return "";
-    return `<li><strong>${type === "quests" ? "Квест" : "Награда"} · ${esc(item.name)} · ${item.value} монет</strong>
-      <div class="actions"><button type="button" data-edit="${type}:${index}">Редактировать</button>
-      <button type="button" class="danger" data-archive="${type}:${index}">Архивировать</button></div></li>`;
-  })).join("");
-  const selectedItem = editing ? state[editing.type][editing.index] : null;
-  content.innerHTML = `
-    <div class="parent-children" role="group" aria-label="Ребёнок">${Object.entries(profiles).map(([id, item]) =>
-      `<button type="button" data-child="${id}" aria-pressed="${id === target}">${icon(id)} ${item.name}</button>`).join("")}</div>
-    <p class="parent-stats">${icon("coin")} <span data-counter="coins">${child.coins}</span> монет ·
-      <span data-counter="xp">${child.xp}</span> XP · ${child.energy} из 3 сфер</p>
-    <div class="actions"><button type="button" data-undo ${state.undo ? "" : "disabled"}>Отменить последнее действие</button>
-      ${state.steps === GOAL ? '<button type="button" class="primary" data-family>Семейный приз получен</button>' : ""}</div>
-    <fieldset><legend>Засчитать квест</legend><div class="parent-grid">${actionGrid(state.quests, "quest")}</div></fieldset>
-    <fieldset><legend>Сферы энергии</legend>
-      <div class="actions">${penalties.map((item, index) =>
-        `<button type="button" class="danger" data-energy="-${item.value}" data-penalty="${index}" ${child.energy ? "" : "disabled"}>${item.name} −${item.value}</button>`).join("")}
-        <button type="button" data-energy="-1" ${child.energy ? "" : "disabled"}>Погасить сферу</button>
-        <button type="button" data-energy="1" ${child.energy === MAX_ENERGY ? "disabled" : ""}>Зажечь сферу</button>
-      </div></fieldset>
-    <fieldset><legend>Выдать награду</legend>
-      ${child.energy ? "" : '<p class="hint">Магазин на паузе. Выполните квест, чтобы зажечь сферу.</p>'}
-      <div class="parent-grid">${actionGrid(state.rewards, "reward")}</div></fieldset>
-    ${customItems ? `<details ${editing ? "open" : ""}><summary>Управление своими квестами и наградами</summary><ul class="custom-items">${customItems}</ul></details>` : ""}
-    <form data-kind="custom"><fieldset><legend>${selectedItem ? "Редактировать запись" : "Добавить свой квест или приз"}</legend>
-      ${selectedItem ? "" : '<label>Тип<select name="type"><option value="quests">Квест</option><option value="rewards">Приз</option></select></label>'}
-      <label>Название<input name="name" maxlength="80" value="${selectedItem ? esc(selectedItem.name) : ""}" required></label>
-      <label>Монеты<input name="value" type="number" min="1" max="999" step="1" value="${selectedItem?.value ?? ""}" required></label>
-      <button>${selectedItem ? "Сохранить изменения" : "Добавить"}</button>
-      ${selectedItem ? '<button type="button" data-cancel-edit>Отменить редактирование</button>' : ""}</fieldset></form>`;
+  for (const button of $("parent-nav").querySelectorAll("button")) {
+    if (button.dataset.parentTab === parentTab) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  const body = parentTab === "overview" ? (parentWork ? parentWorkArea() : parentOverview())
+    : parentTab === "catalogs" ? parentCatalogs() : parentTab === "history" ? parentHistory() : parentSettings();
+  content.innerHTML = parentTab === "overview" && parentWork ? `<div class="parent-stack">${parentButton("← К обзору",'data-parent-work=""')}<p class="parent-caption">${profiles[target].name} · <span data-counter="coins">${state.kids[target].coins}</span> монет · <span data-counter="xp">${state.kids[target].xp}</span> XP</p>${body}</div>` : body;
+  if (parentTab === "catalogs") filterCatalog();
+}
+function parentRefresh(focusSelector, resetScroll = true) {
+  renderParent();
+  if (resetScroll) $("parent-content").scrollTop = 0;
+  const focus = focusSelector ? contentForParentFocus(focusSelector) : null;
+  focus?.focus();
+}
+function contentForParentFocus(selector) {
+  const node = $("parent-content").querySelector(selector);
+  if (node?.tagName === "H3") node.tabIndex = -1;
+  return node;
+}
+function openParentBackup() {
+  $("backup-status").textContent = "";
+  $("backup").showModal();
 }
 function animateFeedback(element, offset = 4) {
   if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -873,8 +1665,8 @@ function animateFeedback(element, offset = 4) {
     { opacity: 1, transform: "translateY(0) scale(1)" },
   ], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" });
 }
-function update(message, previous = state.steps, energyChanged = false) {
-  log(message);
+function update(message, previous = state.steps, energyChanged = false, details) {
+  log(message, details);
   save();
   render(previous, energyChanged);
   renderParent();
@@ -917,8 +1709,9 @@ function questFeedback(start, before, child) {
     coin.remove();
   }
   const counters = [...parent.querySelectorAll("[data-counter]")];
-  if (tab === target) counters.push(...$("profile").querySelectorAll("[data-counter]"));
-  const destination = parent.querySelector('[data-counter="coins"]').getBoundingClientRect();
+  if (tab === target) counters.push(...$("world-hud").querySelectorAll("[data-counter]"));
+  const destination = parent.querySelector('[data-counter="coins"]')?.getBoundingClientRect();
+  if (!destination) return;
   const started = performance.now();
   const after = { coins: child.coins, xp: child.xp };
   for (const counter of counters) counter.textContent = before[counter.dataset.counter];
@@ -980,15 +1773,15 @@ function grantQuest(item, start) {
   state.steps = Math.min(GOAL, state.steps + 1);
   if (previous < GOAL) lastMapAdvance = { previous, next: state.steps };
   const milestone = previous < GOAL && state.steps === GOAL;
-  if (milestone) log("Команда открыла приз «Семейный выходной: кино или пицца!»");
+  if (milestone) log("Команда открыла приз «" + state.familyPrize + "»", {kind:"family"});
   update(profiles[target].name + " — " + item.name + " +" + item.value + " монет и XP"
     + (restores ? " · сфера зажглась" : "") + (milestone ? " · семейный приз открыт!" : "")
-    + (Math.floor(child.xp / XP_PER_LEVEL) > oldLevel ? " · новый уровень!" : ""), previous, restores);
+    + (Math.floor(child.xp / XP_PER_LEVEL) > oldLevel ? " · новый уровень!" : ""), previous, restores, {kind:"quest",hero:target,itemId:item.id,coins:child.coins-before.coins,xp:child.xp-before.xp,energy:Number(restores)});
   questFeedback(start, before, child);
   const level = 1 + Math.floor(child.xp / XP_PER_LEVEL);
   if (milestone) {
     const levelMessage = level > oldLevel + 1 ? " · " + profiles[target].name + " — уровень " + level : "";
-    showMilestone("Семейный приз открыт!", "Семейный выходной: кино или пицца!" + levelMessage, "chest-open");
+    showMilestone("Семейный приз открыт!", state.familyPrize + levelMessage, "chest-open");
     $("board").classList.add("unlocked-now");
   } else if (level > oldLevel + 1) {
     showMilestone("Новый уровень!", profiles[target].name + " · Уровень " + level, "star", level);
@@ -997,82 +1790,193 @@ function grantQuest(item, start) {
   tactile(milestone ? [35, 45, 60] : level > oldLevel + 1 ? [22, 35, 35] : 18);
 }
 function giveReward(item) {
-  const child = state.kids[target];
+  const hero = target, id = item.id, cost = item.value;
+  const child = state.kids[hero];
   if (child.energy === 0) return $("parent-status").textContent = "Магазин закрыт: нет энергии.";
   if (child.coins < item.value) return $("parent-status").textContent = "Для этой награды пока не хватает монет.";
   if (item.value >= 50 && !confirm(`Выдать «${item.name}» за ${item.value} монет? Выбранный профиль: ${profiles[target].name}.`)) return;
   if (resetDailyEnergy()) render();
+  const current = state.rewards.find(entry => entry.id === id);
+  if (!unlocked || hero !== target || !current || !itemAvailable(current, hero)
+      || current.value !== cost || child.coins < cost || !child.energy) return;
+  const previousCoins = child.coins;
   rememberAction(profiles[target].name + " — награда «" + item.name + "»");
   child.coins -= item.value;
-  update(profiles[target].name + " — награда «" + item.name + "», −" + item.value + " монет");
+  parentAction = null;
+  update(profiles[target].name + " — награда «" + item.name + "», −" + item.value + " монет", state.steps, false, {kind:"reward",hero,itemId:id,coins:-cost});
+  if (tab === hero) animateShopBalance(previousCoins, child.coins);
   celebrate();
   tactile(30);
 }
 
 let lastMapAdvance = null;
-document.querySelector("nav").addEventListener("click", event => {
-  const button = event.target.closest("button[data-tab]");
+document.addEventListener("error", event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.closest(".app")) return;
+  img.hidden = true;
+  if (img.closest("#parent-open")) img.insertAdjacentHTML("afterend", icon("lock"));
+}, true);
+const lockArt = $("parent-open").querySelector("img");
+if (lockArt.complete && !lockArt.naturalWidth && !lockArt.hidden) {
+  lockArt.hidden = true;
+  lockArt.insertAdjacentHTML("afterend", icon("lock"));
+}
+document.querySelectorAll(".portrait-choice img").forEach(img => {
+  const reveal = () => { if (img.naturalWidth) img.hidden = false; };
+  img.addEventListener("load", reveal);
+  reveal();
+});
+document.querySelector(".app").addEventListener("click", event => {
+  const request = event.target.closest("button[data-request-quest],button[data-request-reward]");
+  if (request) {
+    pendingAction = { hero: tab, kind: request.hasAttribute("data-request-quest") ? "quest" : "reward",
+      id: request.dataset.requestQuest ?? request.dataset.requestReward };
+    $("parent-open").click();
+    return;
+  }
+  const button = event.target.closest("button[data-hero],button[data-section]");
   if (!button) return;
+  const hero = button.dataset.hero;
+  const next = button.dataset.section;
+  if (hero === tab || next === section) return;
   resetDailyEnergy();
-  tab = button.dataset.tab;
-  const previous = tab === "map" && lastMapAdvance?.next === state.steps ? lastMapAdvance.previous : state.steps;
-  if (tab === "map") lastMapAdvance = null;
+  if (hero) tab = hero;
+  if (next) section = next;
+  const previous = section === "map" && lastMapAdvance?.next === state.steps ? lastMapAdvance.previous : state.steps;
+  if (section === "map") lastMapAdvance = null;
   render(previous);
-  animateFeedback(tab === "map" ? $("map") : $("profile"), 8);
+  if (next) {
+    window.scrollTo(0, 0);
+    if (next === "map" && matchMedia("(min-width: 900px)").matches) locateFamily(false);
+    document.querySelector('.world-nav [data-section="' + section + '"]')?.focus({preventScroll:true});
+  }
+  animateFeedback($(section === "home" ? "home" : section === "map" ? "map" : "catalog"), 5);
 });
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
 }
 $("parent-open").addEventListener("click", () => {
   resetDailyEnergy();
-  target = tab === "map" ? target : tab;
+  target = pendingAction?.hero ?? tab;
   unlocked = false;
+  parentTab = "overview";
+  parentWork = "";
+  parentAction = editing = null;
+  catalogType = "quests";
+  catalogFilter = { query:"", assignee:"", status:"active" };
+  historyFilter = { hero:"", kind:"", days:"" };
   $("parent-status").textContent = "";
-  renderParent();
+  parentRefresh();
   $("parent").showModal();
+  $("pin-value").focus();
 });
-$("parent").addEventListener("close", () => { unlocked = false; editing = null; });
-$("parent-content").addEventListener("click", event => {
+$("parent").addEventListener("close", () => {
+  unlocked = false;
+  editing = pendingAction = parentAction = null;
+  renderParent();
+});
+
+function openParentTab(next, focusSelector) {
+  parentTab = next;
+  parentWork = "";
+  editing = parentAction = null;
+  parentRefresh(focusSelector ?? "#parent-content h3");
+}
+$("parent").addEventListener("click", event => {
   const button = event.target.closest("button");
-  if (!button || !unlocked) return;
-  const { child: selected, quest, reward, energy, edit, archive } = button.dataset;
-  if (button.hasAttribute("data-cancel-edit")) {
-    editing = null;
-    renderParent();
-    return;
-  }
-  if (edit || archive) {
-    const [type, rawIndex] = (edit || archive).split(":");
-    const index = Number(rawIndex);
-    const item = state[type][index];
-    if (!item || item.archived || !isCustom(type, item)) return;
-    if (edit) {
-      editing = { type, index };
-      renderParent();
-      const input = $("parent-content").querySelector('[name="name"]');
-      input.focus();
-      return;
-    }
-    if (!confirm(`Архивировать «${item.name}»? Записи в журнале сохранятся.`)) return;
-    if (editing?.type === type && editing.index === index) editing = null;
-    item.archived = true;
-    update("В архиве: " + item.name);
-    return;
-  }
-  if (selected) {
-    target = selected;
+  if (!button || !unlocked || !$("parent").open) return;
+  const data = button.dataset;
+  if (data.parentTab) {
     $("parent-status").textContent = "";
-    renderParent();
-    $("parent-content").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    openParentTab(data.parentTab, button.hasAttribute("data-prize-link") ? '[name="prize"]' : undefined);
+    return;
+  }
+  if (button.hasAttribute("data-parent-backup")) {
+    openParentBackup();
+    return;
+  }
+  if (data.parentWork !== undefined || button.hasAttribute("data-parent-cancel")) {
+    if (data.parentWork !== undefined) parentWork = data.parentWork;
+    parentAction = null;
+    $("parent-status").textContent = "";
+    parentRefresh();
+    return;
+  }
+  if (data.child) {
+    target = data.child;
+    $("parent-status").textContent = "";
+    parentRefresh('[data-child][aria-pressed=true]',false);
     tactile(12);
     return;
   }
-  const undo = button.hasAttribute("data-undo");
-  const family = button.hasAttribute("data-family");
-  if (quest === undefined && reward === undefined && energy === undefined && !undo && !family) return;
-  if (isDuplicate(button, event)) return;
-  if (resetDailyEnergy()) { render(); renderParent(); }
-  if (undo) { undoAction(); return; }
+  if (data.catalog) {
+    catalogType = data.catalog;
+    editing = null;
+    catalogFilter = { query:"", assignee:"", status:"active" };
+    parentRefresh();
+    return;
+  }
+  if (button.hasAttribute("data-new-catalog") || button.hasAttribute("data-cancel-edit")) {
+    editing = button.hasAttribute("data-new-catalog") ? {type:catalogType,index:null} : null;
+    parentRefresh(editing ? '[name="name"]' : "[data-new-catalog]");
+    return;
+  }
+  if (data.edit || data.archive || data.restore) {
+    const [type,rawIndex] = (data.edit || data.archive || data.restore).split(":");
+    const index = Number(rawIndex), item = state[type][index];
+    if (!item) return;
+    if (data.edit && !item.archived) {
+      editing = {type,index};
+      parentRefresh('[name="name"]');
+      return;
+    }
+    if (data.archive && !item.archived && confirm(`Архивировать «${item.name}»? Записи в журнале сохранятся.`)) {
+      if (editing?.index === index && editing.type === type) editing = null;
+      item.archived = true;
+      update("В архиве: " + item.name, state.steps, false, {kind:"catalog",itemId:item.id});
+    }
+    if (data.restore && item.archived) {
+      delete item.archived;
+      update("Восстановлено: " + item.name, state.steps, false, {kind:"catalog",itemId:item.id});
+    }
+    return;
+  }
+  const actionType = parentWork === "quest" ? "quests" : "rewards";
+  if (data.pick !== undefined) {
+    const index = Number(data.pick), item = state[actionType][index];
+    if (item && itemAvailable(item,target)) {
+      parentAction = {index,id:item.id,hero:target};
+      parentRefresh("[data-parent-confirm]");
+    }
+    return;
+  }
+  const confirmAction = button.hasAttribute("data-parent-confirm");
+  const undo = button.hasAttribute("data-undo"), family = button.hasAttribute("data-family");
+  if (!confirmAction && !undo && !family && data.energy === undefined) return;
+  if (isDuplicate(button,event)) return;
+  if (resetDailyEnergy()) {
+    render();
+    if (confirmAction) {
+      parentRefresh("[data-parent-confirm]");
+      $("parent-status").textContent = "Начался новый день. Проверьте обновлённые показатели.";
+      return;
+    }
+  }
+  if (confirmAction) {
+    const chosen = parentAction, item = chosen && state[actionType][chosen.index];
+    if (!item || chosen.hero !== target || item.id !== chosen.id || !itemAvailable(item,target)) return;
+    if (parentWork === "quest") {
+      const start = button.getBoundingClientRect();
+      parentAction = null;
+      grantQuest(item,start);
+    } else giveReward(item);
+    return;
+  }
+  if (undo) {
+    parentWork = "";
+    undoAction();
+    return;
+  }
   if (family) {
     if (state.steps !== GOAL || !integer(state.adventures + 1)
         || !confirm("Отметить семейный приз полученным и начать новое путешествие?")) return;
@@ -1081,74 +1985,116 @@ $("parent-content").addEventListener("click", event => {
     state.steps = 0;
     lastMapAdvance = null;
     $("parent").querySelector(".milestone.chest-open")?.remove();
-    update("Семейный приз получен. Началось новое путешествие!");
+    update("Получен семейный приз «" + state.familyPrize + "». Началось новое путешествие!", state.steps, false, {kind:"family"});
     return;
   }
-  if (quest !== undefined || reward !== undefined) {
-    const start = button.getBoundingClientRect();
-    const item = quest !== undefined ? state.quests[Number(quest)] : state.rewards[Number(reward)];
-    if (!item || item.archived) return;
-    if (quest !== undefined) grantQuest(item, start);
-    else giveReward(item);
-    $("parent-content").querySelector(quest !== undefined ? '[data-quest="' + quest + '"]' : '[data-reward="' + reward + '"]')?.focus({ preventScroll: true });
-    return;
-  }
-  const child = state.kids[target];
-  const before = child.energy;
-  const next = Math.max(0, Math.min(MAX_ENERGY, before + Number(energy)));
+  const child = state.kids[target], before = child.energy;
+  const next = Math.max(0, Math.min(MAX_ENERGY,before + Number(data.energy)));
   if (next === before) return;
-  const label = penalties[Number(button.dataset.penalty)]?.name || (next > before ? "сфера зажглась" : "сфера погашена");
+  const label = penalties[Number(data.penalty)]?.name || (next > before ? "сфера зажглась" : "сфера погашена");
   rememberAction(profiles[target].name + " — " + label);
   child.energy = next;
-  update(profiles[target].name + " — " + label + " · " + child.energy + " из 3 сфер", state.steps, true);
+  update(profiles[target].name + " — " + label + " · " + next + " из 3 сфер", state.steps, true,
+    {kind:"energy",hero:target,energy:next-before});
   tactile(28);
+});
+$("parent-content").addEventListener("input", event => {
+  const input = event.target;
+  if (!unlocked) return;
+  if (input.dataset.catalogFilter) {
+    catalogFilter[input.dataset.catalogFilter] = input.value;
+    filterCatalog();
+    return;
+  }
+  if (input.hasAttribute("data-action-search")) {
+    filterParentRows(input.closest("section"), row => row.find.includes(input.value.trim().toLocaleLowerCase("ru")));
+    return;
+  }
+  const form = input.closest('form[data-kind="custom"]');
+  if (!form || !editing) return;
+  const isReward = editing.type === "rewards";
+  const illustrationId = form.querySelector(`[name="${isReward ? "rewardIllustration" : "illustrationId"}"]:checked`)?.value;
+  const name = form.elements.name.value.trim() || (isReward ? "Новая награда" : "Новый квест");
+  const value = Math.min(999,Math.max(1,Number(form.elements.value.value)||1));
+  if (isReward) {
+    form.querySelector(".reward-preview").innerHTML = rewardCard({id:"",name,value,illustrationId},state.kids[target],true);
+  } else {
+    form.querySelector(".parent-quest-preview").innerHTML = `${catalogImage("quests",{illustrationId})}<span><b>${esc(name)}</b><br>+${value} монет</span>`;
+  }
+});
+$("parent-content").addEventListener("change", event => {
+  const filter = event.target.dataset.historyFilter;
+  if (unlocked && filter) {
+    historyFilter[filter] = event.target.value;
+    parentRefresh(`[data-history-filter="${filter}"]`,false);
+  }
 });
 $("parent-content").addEventListener("submit", event => {
   event.preventDefault();
   const form = event.target;
+  const status = $("parent-status");
   if (form.id === "pin-form") {
     const pin = $("pin-value").value;
     if (!/^[0-9]{4}$/.test(pin)) return;
     if (state.pin && pin !== state.pin) {
-      $("parent-status").textContent = "PIN не совпадает.";
+      status.textContent = "PIN не совпадает.";
       $("pin-value").select();
       return;
     }
-    state.pin = pin;
+    if (!state.pin) { state.pin = pin; save(); }
     unlocked = true;
-    save();
-    $("parent-status").textContent = "";
-    renderParent();
-    $("parent-content").querySelector('[aria-pressed="true"]').focus();
+    const request = pendingAction;
+    pendingAction = null;
+    if (request?.hero === target) {
+      parentWork = request.kind;
+      const list = state[request.kind === "quest" ? "quests" : "rewards"];
+      const index = list.findIndex(item => item.id === request.id && itemAvailable(item,target));
+      if (index >= 0) parentAction = {index,id:request.id,hero:target};
+    }
+    status.textContent = "";
+    parentRefresh(parentAction ? "[data-parent-confirm]" : "[data-child][aria-pressed=true]");
     return;
   }
   if (!unlocked) return;
-  resetDailyEnergy();
   const data = new FormData(form);
-  if (form.dataset.kind === "custom") {
-    const type = editing?.type ?? data.get("type");
-    const name = String(data.get("name")).trim();
-    const value = Number(data.get("value"));
-    if (!["quests", "rewards"].includes(type) || !name || !integer(value) || value < 1 || value > 999) return;
-    if (editing) {
-      const item = state[type][editing.index];
-      if (!item || item.archived || !isCustom(type, item)) return;
-      Object.assign(item, { name, value });
-      editing = null;
-      update("Изменено: " + name);
-      return;
-    }
-    if (state[type].length >= 200) { $("parent-status").textContent = "В этой категории уже 200 записей."; return; }
-    state[type].push({ id: Date.now() + "-" + Math.random().toString(36).slice(2), name, value, icon: type === "quests" ? "star" : "gift" });
-    update("Добавлено: " + name);
+  if (form.dataset.kind === "family-prize") {
+    const prize = String(data.get("prize") ?? "").trim();
+    if (!prize || prize.length > PRIZE_LIMIT) { status.textContent = "Введите название семейного приза."; return; }
+    if (state.familyPrize === prize) { status.textContent = "Это название уже сохранено."; return; }
+    state.familyPrize = prize;
+    update("Изменён семейный приз: " + prize, state.steps, false, {kind:"settings"});
+    return;
   }
+  if (form.dataset.kind === "change-pin") {
+    if (data.get("current") !== state.pin) { status.textContent = "Действующий PIN не совпадает."; return; }
+    const pin = data.get("next");
+    if (!/^[0-9]{4}$/.test(pin) || pin !== data.get("repeat")) { status.textContent = "Введите и повторите новый PIN из четырёх цифр."; return; }
+    state.pin = pin;
+    update("PIN изменён.", state.steps, false, {kind:"settings"});
+    return;
+  }
+  if (form.dataset.kind !== "custom" || !editing) return;
+  const {type,index} = editing;
+  const name = String(data.get("name") ?? "").trim(), value = Number(data.get("value"));
+  const art = type === "quests" ? questArt : rewardArt;
+  const assignee = data.get("assignee"), illustrationId = data.get(type === "quests" ? "illustrationId" : "rewardIllustration");
+  if (!name || name.length > 80 || !integer(value) || value < 1 || value > 999
+      || !["boy","girl","both"].includes(assignee) || !art.has(illustrationId)) return;
+  const fields = {name,value,assignee,illustrationId};
+  let item = state[type][index];
+  if (index !== null) {
+    if (!item || item.archived) return;
+    Object.assign(item,fields);
+  } else {
+    if (state[type].length >= 200) { status.textContent = "В этой категории уже 200 записей."; return; }
+    item = {id:Date.now() + "-" + Math.random().toString(36).slice(2),...fields,icon:type === "quests" ? "star" : "gift"};
+    state[type].push(item);
+  }
+  editing = null;
+  update((index !== null ? "Изменено: " : "Добавлено: ") + name, state.steps, false, {kind:"catalog",itemId:item.id});
 });
-
 // Резервные копии и обновление энергии по местной дате.
-$("backup-open").addEventListener("click", () => {
-  $("backup-status").textContent = "";
-  $("backup").showModal();
-});
+$("backup-open").addEventListener("click", openParentBackup);
 $("export").addEventListener("click", () => {
   resetDailyEnergy();
   const copy = { ...state, pin: "" };
@@ -1193,12 +2139,22 @@ $("backup-file").addEventListener("change", async event => {
     resetDailyEnergy();
     save();
     render();
+    if (unlocked && $("parent").open) renderParent();
     $("backup-status").textContent = "Резервная копия восстановлена.";
   } catch {
     $("backup-status").textContent = "Этот файл не похож на резервную копию семейной RPG.";
   }
 });
-window.addEventListener("resize", () => { renderMap(); });
+function locateFamily(animate) {
+  const marker = $("world-points").querySelector("[aria-current=step]");
+  if (!marker) return;
+  const behavior = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant";
+  if (matchMedia("(min-width: 900px)").matches) {
+    const frame = $("map-window");
+    frame.scrollTo({top:marker.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop - frame.clientHeight / 2,behavior});
+  } else marker.scrollIntoView({block:"center",behavior});
+}
+$("map-locate").addEventListener("click", () => locateFamily(true));
 function refreshDay() {
   if (resetDailyEnergy()) {
     render();
@@ -1207,6 +2163,7 @@ function refreshDay() {
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshDay(); });
 setInterval(refreshDay, 30000);
+$("parent-nav").innerHTML = Object.entries(parentTabs).map(([id,label]) => parentButton(label, 'data-parent-tab="' + id + '"')).join("");
 resetDailyEnergy();
 render();
 if (storageFailed) notify("Проверьте доступ к хранилищу браузера. Прогресс можно сохранить в JSON.");
