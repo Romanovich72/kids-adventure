@@ -1064,6 +1064,60 @@ body[data-storage-warning] .app::before,body[data-storage-warning] dialog[open]:
   content:"Прогресс только в памяти. Скачайте JSON до закрытия страницы.";display:block;
   padding:6px 12px;color:#522c19;background:#ffe4af;font-size:14px;text-align:center;flex:none
 }
+.home-side{grid-template-rows:auto repeat(2,minmax(0,1fr))}
+.adventure-entry.family-card{grid-template-columns:40% clamp(26px,5vw,70px) minmax(0,1fr) auto;grid-template-rows:1fr;padding:0 10px 0 0;gap:4px;min-height:84px}
+.adventure-entry.family-card .family-art{display:block;grid-column:auto;width:100%;height:100%;min-height:84px;max-height:none;margin:0;border:0;object-fit:cover}
+.adventure-entry .route-crest{width:125%;max-width:none;transform:translateX(-22%)}
+.adventure-copy{display:grid;gap:3px;line-height:1.15;font-size:clamp(11px,2.1vw,17px)}
+.adventure-copy strong{font:700 clamp(14px,2.1vw,30px)/1.07 var(--display)}
+.adventure-copy progress{width:100%}
+.adventure-entry.family-card{container-type:inline-size;grid-template-columns:33% clamp(22px,4vw,56px) minmax(0,1fr) clamp(20px,3vw,34px);gap:clamp(4px,.75vw,10px);padding-right:clamp(6px,1.3vw,16px)}
+.adventure-entry .adventure-copy{min-width:0;padding-block:6px}
+.adventure-entry .adventure-copy strong{font-size:clamp(13px,4.6cqi,27px);overflow-wrap:normal;word-break:normal;hyphens:none}
+.adventure-entry .card-arrow{position:static;inset:auto;transform:none;width:100%;height:auto;aspect-ratio:1;font-size:clamp(12px,2vw,22px)}
+body[data-section=map] #map.world-map{grid-template-areas:"routes" "goal" "locate" "world" "book"}
+@media(min-width:900px){body[data-section=map] #map.world-map{grid-template-areas:"routes routes" "goal world" "book world" "locate world"}}
+#route-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;grid-area:routes}
+nav#route-picker{position:static;width:auto;margin:0;padding:4px;border:1px solid #8e633b;border-radius:16px;background:#281435;box-shadow:0 3px 8px #170e22a0}
+#route-picker button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;padding:3px 5px;border:2px solid #825b88;border-radius:12px;background:linear-gradient(#543363,#321b46);color:#fff0cd;box-shadow:none;font-size:clamp(12px,2.2vw,17px)}
+#route-picker button[aria-pressed=true]{border-color:#ffcf6a;background:linear-gradient(#71476b,#472444);box-shadow:inset 0 0 0 1px #e8ad594d}
+#route-picker .route-crest{width:clamp(23px,5vw,36px);flex:none}
+.parent-adventures{display:grid;gap:8px;align-content:start}
+.parent-route{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;padding:8px;border-radius:12px}
+.parent-route h4,.parent-route p{margin:0;overflow-wrap:anywhere}
+.parent-route progress{display:block;width:100%;height:6px;margin:3px 0;appearance:none;border:0;border-radius:99px;background:#a77551;overflow:hidden}
+.parent-route progress::-webkit-progress-bar{background:#a77551}
+.parent-route progress::-webkit-progress-value{background:linear-gradient(#ffe69e,#b87922)}
+.parent-route progress::-moz-progress-bar{background:linear-gradient(#ffe69e,#b87922)}
+.parent-adventures{gap:5px;padding:9px}
+#parent .parent-adventures h3,#parent .parent-route h4{margin:0}
+.parent-route{grid-template-columns:34px minmax(0,1fr);align-items:center;gap:7px;padding:5px 8px}
+.parent-route .route-crest{width:34px}
+.parent-route strong,.parent-route p{font-size:13px;line-height:1.15}
+#parent .prize-setting{grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px}
+#parent .prize-setting h4{margin:0}
+.prize-setting form{display:grid;gap:5px;margin:0}
+.prize-setting form .actions{margin:0}
+@media(min-width:721px){
+ .prize-setting>div{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,3fr);gap:10px;align-items:center}
+ .prize-setting form{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+}
+@media(max-width:720px){
+ #parent:has(.parent-home) #parent-content{padding-top:8px}
+ .parent-home,.parent-overview-grid,.parent-settings{gap:8px}
+ .prize-setting form{margin-top:4px}
+}
+.route-crest,.celebration-route + p .ui-art{width:44px;height:auto;vertical-align:middle}
+.world-board:is([data-route=boy],[data-route=girl]){aspect-ratio:1024/1536}
+#world-chest-cover{position:absolute;display:grid;place-items:center;pointer-events:none}
+#world-chest-cover[hidden]{display:none}
+[data-route=boy] #world-chest-cover{left:35%;top:5.7%;width:21%;height:12%;isolation:isolate}
+[data-route=boy] #world-chest-cover::before{content:"";position:absolute;inset:-10% -12%;z-index:-1;background:linear-gradient(#bf9bce,#dcab9a 47%,#80694a 78%,#524c32);mask-image:radial-gradient(ellipse,#000 41%,#000c 51%,transparent 71%)}
+[data-route=boy] #world-chest-cover img{width:100%;height:100%}
+.world-board:is([data-route=boy],[data-route=girl]) .world-step span{box-sizing:border-box;width:3.35cqi;min-width:0;height:3.1cqi;padding:0;letter-spacing:-.25px;font-size:clamp(8px,2.25cqi,15px)}
+.world-board:is([data-route=boy],[data-route=girl]) .world-step.waypoint span{width:5.2cqi;height:5.2cqi}
+[data-route=girl] #world-chest-cover{left:27%;top:7%;width:19%;height:10%;border-radius:45%;background:radial-gradient(ellipse,#a560a1 48%,transparent 73%)}
+#world-chest-cover img{width:92%;height:100%;object-fit:contain}
 </style>
 </head>
 <body data-tab="boy">
@@ -1107,9 +1161,10 @@ body[data-storage-warning] .app::before,body[data-storage-warning] dialog[open]:
   <section id="home"></section>
   <div class="dashboard">
   <section id="profile" aria-label="Профиль"></section>
-  <section id="map" class="world-map" hidden aria-label="Общая карта">
+  <section id="map" class="world-map" hidden aria-label="Карта приключений">
+    <nav id="route-picker" aria-label="Маршруты"></nav>
     <article class="world-brief">
-      <div class="world-prize"><div><h1>Семейное приключение</h1><p id="map-prize-name"></p></div><img id="map-chest" class="ui-art" alt=""></div>
+      <div class="world-prize"><div><h1 id="route-title">Семейное приключение</h1><p id="map-prize-name"></p></div><img id="map-chest" class="ui-art" alt=""></div>
       <p id="map-status" role="status"></p><progress id="map-progress" max="30" value="0" aria-label="Общий прогресс семьи"></progress>
       <div class="world-totals"><span><img src="../assets/ui/trophy.webp" alt=""><span id="map-adventures"></span></span><span><img src="../assets/ui/star.webp" alt=""><span id="map-remaining"></span></span></div>
     </article>
@@ -1117,7 +1172,8 @@ body[data-storage-warning] .app::before,body[data-storage-warning] dialog[open]:
     <button type="button" id="map-locate">К текущей точке</button>
     <div class="world-window" id="map-window" tabindex="0" role="region" aria-label="Карта мира — маршрут семьи">
       <div id="board" class="world-board" aria-label="Дорожка из 30 шагов">
-        <img src="../assets/map/world.webp" alt="Тропа от домика через лес и мост к горной вершине" width="941" height="1672">
+        <img id="world-landscape" src="../assets/map/world.webp" alt="Тропа от домика через лес и мост к горной вершине" width="941" height="1672">
+        <div id="world-chest-cover" hidden></div>
         <div id="world-points"></div><div id="world-token" class="world-token" aria-hidden="true"><img src="../assets/map/map-pawn.webp" alt=""></div>
       </div>
     </div>
@@ -1193,6 +1249,26 @@ const today = () => new Date().toLocaleDateString("en-CA");
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const bounded = (value, fallback = 0) => integer(value) ? value : fallback;
 
+const personalIds = ["boy", "girl"];
+const routeIds = [...personalIds, "family"];
+const worlds = {
+  boy: { title:"Королевство чемпионов", stages:["Дом героя","Арена чемпионов","Горная крепость","Сокровище чемпиона"] },
+  girl: { title:"Королевство чудес", stages:["Дом волшебницы","Сад творчества","Дворец музыки","Волшебное сокровище"] },
+  family: { title:"Семейное приключение", stages:["Домик у тропы","Лесная тропа","Подъём над водопадом","Семейное сокровище"] }
+};
+const emptyPersonal = () => Object.fromEntries(personalIds.map(id => [id, {steps:0, adventures:0, prize:""}]));
+const route = id => id === "family"
+  ? {steps:state.steps, adventures:state.adventures, prize:state.familyPrize}
+  : state.personal[id];
+const prizeName = id => route(id).prize || "Приз пока не назначен";
+const crest = id => uiArt("adventure-" + id + "-crest", "route-crest");
+const worldArt = (id, name) => id === "family"
+  ? "map/" + (name === "preview" ? "world" : name)
+  : "map/personal/" + id + "/" + name;
+const stageArtFor = (id, step) => worldArt(id, "stage-" + (id === "family"
+  ? ["home","forest","waterfall","summit"][step / 10] : step));
+let mapRoute = "family";
+
 function freshState() {
   const child = () => ({ xp: 0, coins: 0, energy: MAX_ENERGY });
   return {
@@ -1203,6 +1279,7 @@ function freshState() {
     steps: 0,
     adventures: 0,
     familyPrize: DEFAULT_FAMILY_PRIZE,
+    personal: emptyPersonal(),
     undo: null,
     quests: structuredClone(defaultQuests),
     rewards: structuredClone(defaultRewards),
@@ -1230,7 +1307,7 @@ function questIllustration(item) {
 function itemAvailable(item, hero) {
   return !item.archived && (!item.assignee || item.assignee === "both" || item.assignee === hero);
 }
-const eventKinds = { quest:"Квесты", reward:"Награды", energy:"Энергия", family:"Семейное приключение",
+const eventKinds = { quest:"Квесты", reward:"Награды", energy:"Энергия", family:"Семейное приключение", adventure:"Приключения",
   undo:"Отмена", catalog:"Каталоги", settings:"Настройки", legacy:"Старые записи" };
 
 function validHistoryEntry(item) {
@@ -1238,6 +1315,9 @@ function validHistoryEntry(item) {
     && (item.kind === undefined || (typeof item.kind === "string" && item.kind !== "legacy" && Object.hasOwn(eventKinds,item.kind)))
     && (item.hero === undefined || (typeof item.hero === "string" && Object.hasOwn(profiles,item.hero)))
     && (item.itemId === undefined || typeof item.itemId === "string")
+    && (item.routes === undefined || (item.routes && typeof item.routes === "object" && !Array.isArray(item.routes)
+      && Object.entries(item.routes).every(([id, change]) => routeIds.includes(id) && change
+        && [change.from, change.to].every(step => integer(step) && step <= GOAL))))
     && ["coins","xp","energy"].every(key => item[key] === undefined || Number.isSafeInteger(item[key]));
 }
 function validState(value) {
@@ -1245,6 +1325,7 @@ function validState(value) {
       || typeof value.day !== "string" || !integer(value.steps) || value.steps > GOAL
       || (value.adventures !== undefined && !integer(value.adventures))
       || (value.familyPrize !== undefined && (typeof value.familyPrize !== "string" || !value.familyPrize.trim() || value.familyPrize.length > PRIZE_LIMIT))
+      || (value.personal !== undefined && !validPersonal(value.personal, true))
       || (value.undo != null && !validUndo(value.undo))) return false;
   const validItem = (item, art) => item && typeof item.id === "string" && typeof item.name === "string"
     && item.name.trim() && item.name.length <= 80 && integer(item.value) && item.value > 0
@@ -1264,13 +1345,22 @@ function validKids(kids) {
       && integer(child.energy) && child.energy <= MAX_ENERGY;
   });
 }
+function validPersonal(value, withPrize) {
+  return personalIds.every(id => {
+    const item = value?.[id];
+    return item && integer(item.steps) && item.steps <= GOAL && integer(item.adventures)
+      && (!withPrize || (typeof item.prize === "string" && item.prize.length <= PRIZE_LIMIT
+        && item.prize === item.prize.trim()));
+  });
+}
 function validUndo(undo) {
   return typeof undo.day === "string" && validKids(undo.kids)
     && integer(undo.steps) && undo.steps <= GOAL && integer(undo.adventures)
+    && (undo.personal === undefined || validPersonal(undo.personal, false))
     && typeof undo.label === "string" && undo.label.length <= 180;
 }
 function migrate(saveData) {
-  return { ...saveData, adventures: saveData.adventures ?? 0, familyPrize: saveData.familyPrize?.trim() ?? DEFAULT_FAMILY_PRIZE, undo: saveData.undo ?? null };
+  return { ...saveData, personal: saveData.personal ?? emptyPersonal(), adventures: saveData.adventures ?? 0, familyPrize: saveData.familyPrize?.trim() ?? DEFAULT_FAMILY_PRIZE, undo: saveData.undo ?? null };
 }
 
 let state = freshState();
@@ -1299,7 +1389,10 @@ function isDuplicate(button, event) {
 }
 function rememberAction(label) {
   state.undo = { day: state.day, kids: structuredClone(state.kids), steps: state.steps,
-    adventures: state.adventures, label };
+    adventures: state.adventures, label, personal: Object.fromEntries(personalIds.map(id => {
+      const {steps, adventures} = route(id);
+      return [id, {steps, adventures}];
+    })) };
 }
 function undoAction() {
   const previous = state.undo;
@@ -1317,12 +1410,19 @@ function undoAction() {
     Object.assign(state.kids[id], { xp, coins });
     if (state.day === previous.day) state.kids[id].energy = energy;
   }
+  const before = Object.fromEntries(routeIds.map(id => [id, route(id).steps]));
+  for (const id of personalIds) {
+    if (previous.personal) {
+      route(id).steps = previous.personal[id].steps;
+      route(id).adventures = previous.personal[id].adventures;
+    }
+  }
   state.steps = previous.steps;
   state.adventures = previous.adventures;
   state.undo = null;
   lastMapAdvance = null;
   $("parent").querySelectorAll(".milestone,.reward-burst,.flying-coin").forEach(node => node.remove());
-  update("Отменено: " + previous.label, state.steps, false, {kind:"undo",...changes});
+  update("Отменено: " + previous.label, state.steps, false, {kind:"undo",...changes,routes:routeChanges(before)});
 }
 
 function save() {
@@ -1354,6 +1454,11 @@ function notify(message) {
   toastId = setTimeout(() => $("toast").classList.remove("visible"), 3200);
 }
 function log(text, details) {
+  if (details?.routes) {
+    for (const [id, {from, to}] of Object.entries(details.routes)) {
+      text += ` · ${worlds[id].title} ${from} → ${to}/${GOAL}`;
+    }
+  }
   state.history.unshift({ text, at: new Date().toISOString(), ...details });
   state.history.length = Math.min(50, state.history.length);
 }
@@ -1492,41 +1597,67 @@ const trailBends = {
   25:[[478,211],[513,198]],27:[[745,163]],28:[[791,130]],29:[[782,98]]
 };
 const worldPosition = ([x,y]) => ({left:x/941*100+"%",top:y/1672*100+"%"});
-function renderMap(previous = state.steps) {
-  const steps = state.steps;
+const personalTrails = {
+  boy: [[621,1467],[430,1432],[248,1360],[269,1307],[426,1225],[595,1147],[510,1066],[335,997],[173,955],[217,902],[350,852],[482,818],[604,791],[696,770],[759,746],[785,710],[778,669],[752,634],[709,611],[660,600],[608,586],[444,557],[335,513],[439,467],[609,431],[696,382],[651,350],[597,334],[551,310],[593,290],[528,267]],
+  girl: [[595,1402],[449,1364],[302,1332],[231,1271],[303,1204],[436,1149],[530,1082],[451,1007],[576,982],[525,930],[410,891],[310,866],[243,847],[182,823],[138,802],[120,762],[163,727],[207,710],[263,689],[321,673],[390,657],[546,632],[705,594],[642,548],[485,482],[619,428],[688,376],[563,331],[512,309],[551,287],[443,262]]
+};
+const personalBends = {
+  boy:{2:[[302,1402]],4:[[342,1254]],6:[[601,1117],[564,1090]],8:[[231,984]],9:[[164,929]],23:[[348,491]],26:[[684,365]],28:[[555,322]],29:[[558,299]],30:[[551,282]]},
+  girl:{3:[[250,1307]],5:[[367,1178]],7:[[519,1050]],8:[[514,1007],[556,1000]],9:[[571,950]],23:[[719,574]],24:[[554,520],[470,496]],26:[[681,411]],27:[[660,353],[596,336]],28:[[529,320]],29:[[520,297]],30:[[494,277],[471,269]]}
+};
+function renderMap(previous) {
+  const id = mapRoute;
+  const {steps, adventures} = route(id);
+  const family = id === "family";
+  const trail = family ? worldTrail : personalTrails[id];
+  const bends = family ? trailBends : personalBends[id];
+  const position = family ? worldPosition : ([x,y]) => ({left:x/1024*100+"%",top:y/1536*100+"%"});
+  $("route-picker").innerHTML = routeIds.map(key => `<button type="button" data-map-route="${key}" aria-pressed="${id === key}">${crest(key)}<span>${key === "family" ? "Семейная" : profiles[key].name}</span></button>`).join("");
+  $("route-title").textContent = worlds[id].title;
+  $("map-progress").setAttribute("aria-label", "Прогресс: " + worlds[id].title);
+  $("map-window").setAttribute("aria-label", worlds[id].title + " — карта");
+  $("board").dataset.route = id;
+  const landscape = $("world-landscape");
+  const src = "../assets/" + worldArt(id,"world") + ".webp";
+  if (landscape.getAttribute("src") !== src) landscape.src = src;
+  landscape.alt = family ? "Тропа от домика через лес и мост к горной вершине" : worlds[id].title;
+  landscape.width = family ? 941 : 1024;
+  landscape.height = family ? 1672 : 1536;
+  $("world-chest-cover").hidden = !(id === "boy" && steps < GOAL || id === "girl" && steps === GOAL);
+  $("world-chest-cover").innerHTML = $("world-chest-cover").hidden ? "" : uiArt(steps === GOAL ? "chest-open" : "chest");
+
   $("map-progress").value = steps;
-  $("map-prize-name").textContent = state.familyPrize;
+  $("map-prize-name").textContent = prizeName(id);
   $("map-chest").src = "../assets/ui/" + (steps === GOAL ? "chest-open" : "chest") + ".webp";
-  const stages = [[0,"Домик у тропы"],[10,"Лесная тропа"],[20,"Подъём над водопадом"],[30,"Семейное сокровище"]];
+  const stages = worlds[id].stages.map((title, index) => [index * 10, title]);
   const currentStage = stages.findLast(([step]) => step <= steps)[0];
-  const illustrations = ["home","forest","waterfall","summit"];
-  $("world-stages-list").innerHTML = stages.map(([step, title], index) => {
+  $("world-stages-list").innerHTML = stages.map(([step, title]) => {
     const phase = steps === GOAL || step < currentStage ? "passed" : step === currentStage ? "current" : "ahead";
     const status = {passed:"Достигнуто",current:"Текущий этап",ahead:"Впереди"}[phase];
     const badge = phase === "ahead" ? uiArt("lock") : phase === "current" ? "◆" : "✓";
     return `<li data-phase="${phase}" class="${step === steps && previous + 1 === steps ? "stage-arrival" : ""}" aria-label="${title}, ${status}" ${phase === "current" ? 'aria-current="true"' : ""}>
-      <div class="stage-image"><img src="../assets/map/stage-${illustrations[index]}.webp" alt="">${step === GOAL ? uiArt(steps === GOAL ? "chest-open" : "chest","stage-chest") : ""}<b aria-hidden="true">${badge}</b></div>
+      <div class="stage-image"><img src="../assets/${stageArtFor(id, step)}.webp" alt="">${step === GOAL ? uiArt(steps === GOAL ? "chest-open" : "chest","stage-chest") : ""}<b aria-hidden="true">${badge}</b></div>
       <span>${title}<small>${step ? "Шаг " + step : "Старт"}</small></span></li>`;
   }).join("");
   $("map-status").textContent = steps + " из 30 шагов";
-  $("map-remaining").textContent = steps === GOAL ? "Семейный приз открыт!" : "Осталось шагов: " + (GOAL - steps);
-  $("map-adventures").textContent = "Завершено приключений: " + state.adventures;
+  $("map-remaining").textContent = steps === GOAL ? (route(id).prize ? "Приз открыт!" : "Приз пока не назначен") : "Осталось шагов: " + (GOAL - steps);
+  $("map-adventures").textContent = "Завершено приключений: " + adventures;
   const board = $("board");
   board.classList.remove("unlocked-now");
   pawnAnimation?.cancel();
-  $("world-points").innerHTML = worldTrail.map(([x,y], step) => {
-    const point = worldPosition([x,y]);
+  $("world-points").innerHTML = trail.map(([x,y], step) => {
+    const point = position([x,y]);
     return `<div class="world-step ${step < steps ? "passed" : ""} ${step === steps ? "current" : ""} ${step === 10 || step === 20 ? "waypoint" : ""} ${step === GOAL ? "world-goal" : ""}"
       data-arrival="${step === steps && previous + 1 === steps}" data-step="${step}" style="left:${point.left};top:${point.top}" aria-label="${step ? "Шаг " + step : "Старт"}"${step === steps ? ' aria-current="step"' : ""}>
-      ${step === GOAL ? uiArt(steps === GOAL ? "chest-open" : "chest") : ""}<span>${step || "Старт"}</span></div>`;
+      ${step === GOAL && family ? uiArt(steps === GOAL ? "chest-open" : "chest") : ""}<span>${step || "Старт"}</span></div>`;
   }).join("");
   const pawn = $("world-token");
-  Object.assign(pawn.style, worldPosition(worldTrail[steps]));
+  Object.assign(pawn.style, position(trail[steps]));
   pawn.hidden = steps === GOAL;
   if (steps === previous + 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     pawn.hidden = false;
-    const path = [worldTrail[previous], ...(trailBends[steps] ?? []), worldTrail[steps]];
-    pawnAnimation = pawn.animate(path.map(worldPosition), {duration:460,easing:"ease-in-out"});
+    const path = [trail[previous], ...(bends[steps] ?? []), trail[steps]];
+    pawnAnimation = pawn.animate(path.map(position), {duration:460,easing:"ease-in-out"});
     pawnAnimation.onfinish = () => { pawn.hidden = steps === GOAL; };
   }
 }
@@ -1543,7 +1674,7 @@ function renderHud() {
     <div class="hud-tile hud-energy" role="img" aria-label="${child.energy} из 3 сфер">${Array.from({length:3}, (_, i) => i < child.energy ? uiArt("energy", "lit") : uiArt("energy-off")).join("")}</div>`;
 }
 function renderHome() {
-  const boy = tab === "boy", info = profiles[tab], remaining = GOAL - state.steps;
+  const boy = tab === "boy", info = profiles[tab];
   const home = $("home");
   if (home.dataset.hero !== tab) {
     home.dataset.hero = tab;
@@ -1552,12 +1683,18 @@ function renderHome() {
         <div class="room-copy"><h1>Привет, ${info.name}!</h1><p>${boy ? "Готов к новым приключениям?" : "Какое приключение придумаем сегодня?"}</p></div></article>
       <div class="home-side">
         <button type="button" class="quest-entry" data-section="quests"><img class="ui-art" src="../assets/ui/nav-quests.webp" alt=""><span><strong>К заданиям</strong></span><span class="card-arrow" aria-hidden="true">→</span></button>
-        <button type="button" class="family-card" data-section="map"></button>
+        ${[tab,"family"].map(id => `<button type="button" class="family-card adventure-entry" data-section="map" data-route="${id}"></button>`).join("")}
       </div>`;
   }
-  home.querySelector(".family-card").innerHTML = `<img class="family-art" src="../assets/map/world.webp" alt=""><div><h2>Семейное приключение</h2><p><strong>${state.steps} из ${GOAL} шагов</strong></p>
-    <progress value="${state.steps}" max="${GOAL}" aria-label="Семейный прогресс"></progress>
-    <p class="family-note">${esc(state.familyPrize)}</p><small>${remaining ? "Осталось шагов: " + remaining : "Семейный приз открыт!"}</small></div>${uiArt(remaining ? "chest" : "chest-open", "chest-art")}`;
+  for (const button of home.querySelectorAll(".adventure-entry")) {
+    const id = button.dataset.route;
+    const {steps} = route(id);
+    button.innerHTML = `<img class="family-art" src="../assets/${worldArt(id, "preview")}.webp" alt="">
+      ${crest(id)}<span class="adventure-copy"><strong>${worlds[id].title}</strong>
+      <span>${steps} из ${GOAL} шагов</span>
+      <progress value="${steps}" max="${GOAL}" aria-label="Прогресс: ${worlds[id].title}"></progress></span>
+      <span class="card-arrow" aria-hidden="true">→</span>`;
+  }
 }
 function render(previous, energyChanged) {
   document.body.dataset.tab = tab;
@@ -1574,7 +1711,7 @@ function render(previous, energyChanged) {
   renderHud();
   if (section === "home") renderHome();
   if (!$("catalog").hidden) renderProfile(energyChanged);
-  if (section === "map") renderMap(previous);
+  if (section === "map") renderMap(lastMapAdvance?.[mapRoute]?.from);
   $("history").innerHTML = state.history.slice(0, 7).map(event => {
     const stamp = new Date(event.at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     return `<li><time datetime="${esc(event.at)}">${esc(stamp)}</time>${esc(event.text.replaceAll("\u{1FA99}", "монет").replaceAll("\u{1F3C6}", ""))}</li>`;
@@ -1627,12 +1764,12 @@ function parentOverview() {
     ${parentButton("Управление энергией",'data-parent-work="energy"',"energy")}
     ${parentButton("Отменить действие",'data-parent-work="undo" ' + (state.undo ? "" : "disabled"),"undo")}
     </div>${state.undo ? `<p class="parent-caption">Можно отменить: ${esc(state.undo.label)}</p>` : ""}</section>
-    <section class="parent-section paper parent-family">${uiArt(state.steps === GOAL ? "chest-open" : "chest")}<h3>Семейное приключение</h3><p>${esc(state.familyPrize)}</p>
-      <strong>${state.steps} из ${GOAL} шагов</strong><progress value="${state.steps}" max="${GOAL}" aria-label="Семейный прогресс"></progress>
-      <p>Осталось шагов: ${GOAL - state.steps} · Завершено: ${state.adventures}</p>
-      <ol class="parent-stage-summary" aria-label="Этапы маршрута">${["home","forest","waterfall","summit"].map((art,index) =>
-        `<li ${state.steps < index*10 ? "data-future" : ""}><img src="../assets/map/stage-${art}.webp" alt=""><span>${index ? index*10 : "Старт"}</span></li>`).join("")}</ol>
-      <div class="actions">${parentButton("Изменить приз",'data-parent-tab="settings" data-prize-link')}${state.steps === GOAL ? parentButton("Семейный приз получен","data-family") : ""}</div></section></div>
+    <section class="parent-section parent-adventures"><h3>Приключения</h3>
+      ${routeIds.map(id => `<article class="paper parent-route">${crest(id)}<div><h4>${worlds[id].title}</h4>
+        <strong>${route(id).steps} из ${GOAL} шагов</strong><progress value="${route(id).steps}" max="${GOAL}" aria-label="Прогресс: ${worlds[id].title}"></progress>
+        <p>${esc(prizeName(id))}</p>
+        ${route(id).steps === GOAL && route(id).prize ? parentButton("Приз получен",'data-family="' + id + '"') : ""}</div></article>`).join("")}
+    </section></div>
     <section class="parent-section"><div class="parent-title-row"><h3>Последние действия</h3>${parentButton("Вся история",'data-parent-tab="history"',"history-book")}</div>
     ${state.history.length ? `<ul class="parent-list">${state.history.slice(0,3).map(entry => parentHistoryRow(entry,true)).join("")}</ul>` : "<p>Событий пока нет.</p>"}</section></div>`;
 }
@@ -1744,8 +1881,11 @@ function parentHistory() {
 function parentSettings() {
   const pin = (name,label) => `<label>${label}<input type="password" name="${name}" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="${name === "current" ? "current-password" : "new-password"}"></label>`;
   return `<h3>Настройки</h3><div class="parent-stack parent-settings">
-    <article class="parent-section paper parent-setting">${uiArt("chest")}<div><h4>Семейное приключение</h4><form data-kind="family-prize">
-      <label>Название приза<input name="prize" maxlength="${PRIZE_LIMIT}" value="${esc(state.familyPrize)}" required></label><div class="actions"><button class="primary">Сохранить приз</button></div></form></div></article>
+    ${routeIds.map(id => `<article class="parent-section paper parent-setting prize-setting">${crest(id)}<div><h4>${worlds[id].title}</h4>
+      <form data-kind="adventure-prize" data-route="${id}">
+        <label>Название приза<input name="prize" maxlength="${PRIZE_LIMIT}" value="${esc(route(id).prize)}" required></label>
+        <div class="actions"><button class="primary">Сохранить приз</button></div>
+      </form></div></article>`).join("")}
     <article class="parent-section paper parent-setting">${uiArt("parent-shield")}<div><h4>Безопасность</h4><details><summary>Сменить PIN</summary>
       <form data-kind="change-pin">${pin("current","Действующий PIN")}${pin("next","Новый PIN")}${pin("repeat","Повторите новый PIN")}
       <div class="actions"><button class="primary">Сохранить новый PIN</button></div></form></details></div></article>
@@ -1908,7 +2048,12 @@ $("celebration").addEventListener("click", event => {
 $("parent").addEventListener("cancel", event => {
   if (!$("celebration").hidden) { event.preventDefault(); dismissCelebration(); }
 });
-function celebrateQuest(item, previous, before, restores, newLevel) {
+function celebrateQuest(item, previous, before, restores, newLevel, personalBefore) {
+  const personalStep = state.personal[target].steps;
+  const personalStage = personalBefore !== personalStep && personalStep % 10 === 0;
+  const personalFinish = personalStage && personalStep === GOAL;
+  const personal = `<p class="celebration-route ${personalFinish ? "celebration-route-complete" : ""}">${worlds[target].title} · ${personalBefore === personalStep ? "" : personalBefore + " → "}${personalStep}/${GOAL}</p>
+    ${personalStage ? `<p>${personalFinish ? crest(target) + uiArt("chest-open") : `<img class="stage-thumb" src="../assets/${stageArtFor(target, personalStep)}.webp" alt="">`} ${worlds[target].stages[personalStep / 10]}${personalFinish ? " · " + esc(prizeName(target)) : ""}</p>` : ""}`;
   const child = state.kids[target], step = state.steps;
   const stage = previous !== step && ({10:"Лесная тропа",20:"Подъём над водопадом",30:"Семейное сокровище"})[step];
   const family = stage && step === GOAL;
@@ -1920,9 +2065,9 @@ function celebrateQuest(item, previous, before, restores, newLevel) {
   const route = family
     ? `<p class="celebration-route celebration-route-complete"><span>Семейный маршрут</span><strong>${step}/${GOAL}</strong></p>`
     : `<p class="celebration-route">Семейный маршрут · ${previous === step ? "" : previous + " → "}${step}/${GOAL}</p>`;
-  const details = `${route}
+  const details = `${route}${personal}
     ${family || kind === "stage" ? `<p class="celebration-note">Квест выполнен · ${esc(item.name)}</p>` : ""}
-    ${newLevel && family ? `<p class="celebration-note">Новый уровень · ${newLevel}</p>` : ""}
+    ${newLevel && (family || personalFinish) ? `<p class="celebration-note">Новый уровень · ${newLevel}</p>` : ""}
     ${newLevel && stage && !family ? `<p><img class="stage-thumb" src="../assets/${stageArt}.webp" alt=""> Открыт этап «${stage}»</p>` : ""}
     <div class="celebration-values">
       <span>${uiArt("coin")} +${child.coins-before.coins} монет</span>
@@ -1930,10 +2075,15 @@ function celebrateQuest(item, previous, before, restores, newLevel) {
       ${restores ? `<span>${uiArt("energy")} +1 сфера</span>` : ""}
     </div>
     <p class="celebration-total">У ${target === "boy" ? "Мота" : "Ульяши"} <span data-counter="coins">${child.coins}</span> монет · <span data-counter="xp">${child.xp}</span> XP</p>`;
-  showCelebration({kind,title:titles[kind],art,headline,details,heroes:family ? [target,target === "boy" ? "girl" : "boy"] : [target],
+  showCelebration({kind:personalFinish ? "family" : kind,title:personalFinish ? (family ? "Два сокровища открыты!" : "Личное сокровище!") : titles[kind],art:personalFinish ? "ui/chest-open" : art,headline,details,heroes:family ? [target,target === "boy" ? "girl" : "boy"] : [target],
     level:newLevel,button:family ? "Ура!" : newLevel ? "Супер!" : "Отлично!"});
 }
 
+function routeChanges(before) {
+  return Object.fromEntries(Object.keys(before)
+    .filter(id => before[id] !== route(id).steps)
+    .map(id => [id, {from:before[id], to:route(id).steps}]));
+}
 function grantQuest(item, start) {
   rememberAction(profiles[target].name + " — " + item.name);
   const child = state.kids[target];
@@ -1944,15 +2094,18 @@ function grantQuest(item, start) {
   if (restores) child.energy = 1;
   child.coins = bounded(child.coins + item.value, child.coins);
   child.xp = bounded(child.xp + item.value, child.xp);
+  const personalBefore = route(target).steps;
+  route(target).steps = Math.min(GOAL, personalBefore + 1);
   state.steps = Math.min(GOAL, state.steps + 1);
-  if (previous < GOAL) lastMapAdvance = { previous, next: state.steps };
+  const routes = routeChanges({family:previous, [target]:personalBefore});
+  lastMapAdvance = routes;
   const milestone = previous < GOAL && state.steps === GOAL;
   if (milestone) log("Команда открыла приз «" + state.familyPrize + "»", {kind:"family"});
   update(profiles[target].name + " — " + item.name + " +" + item.value + " монет и XP"
     + (restores ? " · сфера зажглась" : "") + (milestone ? " · семейный приз открыт!" : "")
-    + (Math.floor(child.xp / XP_PER_LEVEL) > oldLevel ? " · новый уровень!" : ""), previous, restores, {kind:"quest",hero:target,itemId:item.id,coins:child.coins-before.coins,xp:child.xp-before.xp,energy:Number(restores)});
+    + (Math.floor(child.xp / XP_PER_LEVEL) > oldLevel ? " · новый уровень!" : ""), previous, restores, {kind:"quest",hero:target,itemId:item.id,coins:child.coins-before.coins,xp:child.xp-before.xp,energy:Number(restores),routes});
   const level = 1 + Math.floor(child.xp / XP_PER_LEVEL);
-  celebrateQuest(item, previous, before, restores, level > oldLevel + 1 ? level : null);
+  celebrateQuest(item, previous, before, restores, level > oldLevel + 1 ? level : null, personalBefore);
   questFeedback(start, before, child);
   if (milestone) $("board").classList.add("unlocked-now");
   tactile(milestone ? [35, 45, 60] : level > oldLevel + 1 ? [22, 35, 35] : 18);
@@ -2011,12 +2164,12 @@ document.querySelector(".app").addEventListener("click", event => {
   resetDailyEnergy();
   if (hero) tab = hero;
   if (next) section = next;
-  const previous = section === "map" && lastMapAdvance?.next === state.steps ? lastMapAdvance.previous : state.steps;
+  if (button.dataset.route) mapRoute = button.dataset.route;
+  render();
   if (section === "map") lastMapAdvance = null;
-  render(previous);
   if (next) {
     window.scrollTo(0, 0);
-    if (next === "map" && matchMedia("(min-width: 900px)").matches) locateFamily(false);
+    if (next === "map" && matchMedia("(min-width: 900px)").matches) locateRoute(false);
     document.querySelector('.world-nav [data-section="' + section + '"]')?.focus({preventScroll:true});
   }
   animateFeedback($(section === "home" ? "home" : section === "map" ? "map" : "catalog"), 5);
@@ -2148,14 +2301,22 @@ $("parent").addEventListener("click", event => {
     return;
   }
   if (family) {
-    if (state.steps !== GOAL || !integer(state.adventures + 1)
-        || !confirm("Отметить семейный приз полученным и начать новое путешествие?")) return;
-    rememberAction("получение семейного приза");
-    state.adventures += 1;
-    state.steps = 0;
+    const id = data.family || "family";
+    if (!routeIds.includes(id)) return;
+    const adventure = route(id);
+    if (adventure.steps !== GOAL || !adventure.prize || !integer(adventure.adventures + 1)
+        || !confirm(`Отметить приз «${adventure.prize}» полученным и начать новое путешествие?`)) return;
+    rememberAction("получение приза — " + worlds[id].title);
+    if (id === "family") {
+      state.adventures += 1;
+      state.steps = 0;
+    } else {
+      adventure.adventures += 1;
+      adventure.steps = 0;
+    }
     lastMapAdvance = null;
-    $("parent").querySelector(".milestone.chest-open")?.remove();
-    update("Получен семейный приз «" + state.familyPrize + "». Началось новое путешествие!", state.steps, false, {kind:"family"});
+    update("Получен приз «" + adventure.prize + "». Началось новое путешествие!", state.steps, false,
+      {kind:id === "family" ? "family" : "adventure", routes:routeChanges({[id]:GOAL})});
     return;
   }
   const child = state.kids[target], before = child.energy;
@@ -2233,12 +2394,15 @@ $("parent-content").addEventListener("submit", event => {
   }
   if (!unlocked) return;
   const data = new FormData(form);
-  if (form.dataset.kind === "family-prize") {
+  if (form.dataset.kind === "adventure-prize") {
+    const id = form.dataset.route;
+    if (!routeIds.includes(id)) return;
     const prize = String(data.get("prize") ?? "").trim();
-    if (!prize || prize.length > PRIZE_LIMIT) { status.textContent = "Введите название семейного приза."; return; }
-    if (state.familyPrize === prize) { status.textContent = "Это название уже сохранено."; return; }
-    state.familyPrize = prize;
-    update("Изменён семейный приз: " + prize, state.steps, false, {kind:"settings"});
+    if (!prize || prize.length > PRIZE_LIMIT) { status.textContent = "Введите название приза."; return; }
+    if (route(id).prize === prize) { status.textContent = "Это название уже сохранено."; return; }
+    if (id === "family") state.familyPrize = prize;
+    else route(id).prize = prize;
+    update(worlds[id].title + " · изменён приз: " + prize, state.steps, false, {kind:"settings"});
     return;
   }
   if (form.dataset.kind === "change-pin") {
@@ -2327,7 +2491,7 @@ $("backup-file").addEventListener("change", async event => {
     $("backup-status").textContent = "Этот файл не похож на резервную копию семейной RPG.";
   }
 });
-function locateFamily(animate) {
+function locateRoute(animate) {
   const marker = $("world-points").querySelector("[aria-current=step]");
   if (!marker) return;
   const behavior = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant";
@@ -2336,7 +2500,16 @@ function locateFamily(animate) {
     frame.scrollTo({top:marker.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop - frame.clientHeight / 2,behavior});
   } else marker.scrollIntoView({block:"center",behavior});
 }
-$("map-locate").addEventListener("click", () => locateFamily(true));
+$("route-picker").addEventListener("click", event => {
+  const button = event.target.closest("[data-map-route]");
+  if (!button || button.dataset.mapRoute === mapRoute) return;
+  mapRoute = button.dataset.mapRoute;
+  renderMap(lastMapAdvance?.[mapRoute]?.from);
+  lastMapAdvance = null;
+  $("route-picker").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  locateRoute(false);
+});
+$("map-locate").addEventListener("click", () => locateRoute(true));
 function refreshDay() {
   if (resetDailyEnergy()) {
     render();
