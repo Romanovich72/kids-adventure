@@ -963,6 +963,107 @@ body:has(#parent[open]){overflow:hidden}
  .parent-quick .ui-art{width:23px;height:23px}
  .parent-filter input[type=search]{flex-basis:100%}
 }
+#parent.show-celebration{
+  width:min(780px,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);
+  margin:auto;border-radius:24px;border:2px solid #d5a555;background:#301c40
+}
+#parent.show-celebration>:not(#celebration):not(.flying-coin):not(.reward-burst){display:none}
+#celebration{overflow:auto;min-height:0;padding:12px;color:#42251c;text-align:center;overscroll-behavior:contain}
+.celebration-card{
+  border:1px solid #e3b661;border-radius:15px;padding:0 clamp(16px,4vw,36px) 25px;
+  background:radial-gradient(ellipse at 50% 32%,#fff5ceaa,transparent 58%),var(--paper-art) center/cover,#f5d399;
+  overflow-wrap:anywhere
+}
+#celebration h2{
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  margin:0 auto;width:min(100%,518px);aspect-ratio:3;
+  color:#fff4bc;font:700 clamp(25px,3vw,36px)/1.04 var(--display);text-shadow:0 2px 3px #401640
+}
+#celebration h2 span{position:absolute;inset:63% 11% auto;transform:translateY(-50%)}
+#celebration[data-kind=family] h2{font-size:clamp(23px,3vw,33px)}
+#celebration h2::before{
+  content:"";position:absolute;z-index:-1;inset:0 0 auto;aspect-ratio:1024/547;
+  background:url("../assets/ui/celebration-ribbon.webp") center top/100% auto no-repeat;pointer-events:none
+}
+.celebration-scene{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px}
+.celebration-scene figure{margin:0;color:#563021;font-weight:700}
+.celebration-scene figure img{
+  display:block;width:94px;aspect-ratio:1;object-fit:cover;margin:0 auto 5px;
+  border:3px solid #d4a045;border-radius:50%;box-shadow:0 3px 9px #70411f38
+}
+.celebration-art{
+  position:relative;flex:none;width:clamp(150px,22dvh,196px);aspect-ratio:1
+}
+.celebration-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 7px #b1793377)}
+.celebration-art strong{
+  position:absolute;inset:30% 0 auto;color:#ffefb0;font:700 clamp(45px,6dvh,60px)/1 var(--display)
+}
+#celebration[data-kind=stage] .celebration-art{width:116px}
+#celebration[data-kind=stage] .celebration-art img,.stage-thumb{border-radius:16%}
+#celebration[data-kind=family] .celebration-scene{
+  --chest-size:clamp(180px,29dvh,248px);
+  display:grid;grid-template-columns:minmax(0,1fr) var(--chest-size) minmax(0,1fr);
+  max-width:552px;margin-inline:auto;gap:16px
+}
+#celebration[data-kind=family] .celebration-art{
+  width:100%;background:radial-gradient(ellipse,#ffe79ba8,transparent 70%)
+}
+#celebration h3{
+  max-width:24ch;margin:12px auto;font:700 clamp(25px,3.2vw,34px)/1.12 var(--display);text-wrap:balance
+}
+#celebration[data-kind=family] h3{
+  max-width:25ch;color:#593015;font-size:clamp(28px,3.4vw,39px)
+}
+#celebration p{margin:6px 0}
+#celebration .celebration-note,.celebration-total{font-size:14px;color:#69432b}
+#celebration .celebration-route-complete{
+  display:inline-flex;align-items:center;justify-content:center;gap:13px;
+  margin:0 auto 9px;padding:5px 16px;border:1px solid #d29d4e;border-radius:24px;background:#ffe8b68c;
+  color:#69421f;font-size:14px;font-weight:650
+}
+.celebration-route-complete strong{font:700 29px/1 var(--display);font-variant-numeric:tabular-nums;color:#4d2a13}
+.celebration-values{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;width:fit-content;max-width:100%;
+  margin:14px auto 8px;padding:7px 12px;border-block:1px solid #c4925766;font-weight:700
+}
+.celebration-values span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#celebration .ui-art,.stage-thumb{display:inline-block;width:25px;height:25px;vertical-align:middle}
+#parent .celebration-dismiss{
+  margin-top:14px;min-width:170px;border-color:#587338;color:#fff7d5;background:linear-gradient(#61863e,#365a32)
+}
+@media(prefers-reduced-motion:no-preference){
+  #celebration .celebration-art{animation:popup .35s ease-out}
+  #celebration[data-kind=family] .celebration-art{animation:chest-open .7s ease-out}
+}
+@media(max-width:720px){
+  #parent.show-celebration{
+    width:min(430px,calc(100% - 20px));max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+  }
+  #celebration{padding:7px}
+  .celebration-card{padding:0 12px 15px}
+  #celebration h2{font-size:clamp(18px,5.6vw,27px)}
+  #celebration[data-kind=family] h2{font-size:clamp(17px,5vw,25px)}
+  .celebration-scene{margin-top:13px;gap:13px}
+  .celebration-scene figure{font-size:13px}
+  .celebration-scene figure img{width:clamp(44px,14vw,62px)}
+  .celebration-art{width:clamp(100px,32vw,132px)}
+  .celebration-art strong{font-size:36px}
+  #celebration[data-kind=stage] .celebration-art{width:88px}
+  #celebration[data-kind=family] .celebration-scene{--chest-size:clamp(118px,42vw,176px);gap:5px}
+  #celebration h3{margin:11px auto;font-size:clamp(22px,6vw,27px)}
+  #celebration[data-kind=family] h3{font-size:clamp(23px,6.6vw,29px)}
+  #celebration .celebration-route-complete{margin-bottom:5px;padding:4px 12px;font-size:12px;gap:9px}
+  .celebration-route-complete strong{font-size:24px}
+  #celebration .celebration-note,.celebration-total{font-size:12px}
+  .celebration-values{gap:4px 8px;margin:10px auto 6px;padding:6px 2px;font-size:12px}
+  .celebration-values span{gap:3px}
+  #celebration .ui-art,.stage-thumb{width:20px;height:20px}
+  #parent .celebration-dismiss{margin-top:10px;width:min(100%,200px)}
+}
+body[data-storage-warning] .app::before,body[data-storage-warning] dialog[open]::before{
+  content:"Прогресс только в памяти. Скачайте JSON до закрытия страницы.";display:block;
+  padding:6px 12px;color:#522c19;background:#ffe4af;font-size:14px;text-align:center;flex:none
+}
 </style>
 </head>
 <body data-tab="boy">
@@ -1034,6 +1135,7 @@ body:has(#parent[open]){overflow:hidden}
 <dialog id="parent" aria-labelledby="parent-title">
   <div class="parent-heading"><img class="ui-art" src="../assets/ui/parent-shield.webp" alt=""><h2 id="parent-title">Пульт родителя</h2><button type="button" data-close aria-label="Закрыть пульт">×</button></div>
   <nav id="parent-nav" class="parent-nav" aria-label="Разделы родительского пульта" hidden></nav>
+  <section id="celebration" hidden></section>
   <div id="parent-content"></div>
   <p class="hint" id="parent-status" role="status"></p>
 </dialog>
@@ -1173,8 +1275,10 @@ function migrate(saveData) {
 
 let state = freshState();
 let storageFailed = false;
+let lastStored = null;
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  lastStored = localStorage.getItem(STORAGE_KEY);
+  const saved = JSON.parse(lastStored || "null");
   if (validState(saved)) state = migrate(saved);
 } catch { storageFailed = true; }
 let tab = "boy";
@@ -1222,9 +1326,27 @@ function undoAction() {
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch { notify("Браузер не сохранил изменения. Скачайте резервную копию."); }
+  try {
+    if (reloadIfChanged()) return false;
+    const serialized = JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY, serialized);
+    lastStored = serialized;
+    document.body.removeAttribute("data-storage-warning");
+  } catch {
+    document.body.setAttribute("data-storage-warning","");
+  }
+  return true;
 }
+function reloadIfChanged() {
+  if (localStorage.getItem(STORAGE_KEY) === lastStored) return false;
+  location.reload();
+  return true;
+}
+window.addEventListener("storage", event => {
+  if (event.key === STORAGE_KEY || event.key === null) {
+    try { reloadIfChanged(); } catch { document.body.setAttribute("data-storage-warning",""); }
+  }
+});
 function notify(message) {
   clearTimeout(toastId);
   $("toast").textContent = message;
@@ -1674,7 +1796,7 @@ function animateFeedback(element, offset = 4) {
 }
 function update(message, previous = state.steps, energyChanged = false, details) {
   log(message, details);
-  save();
+  if (!save()) return;
   render(previous, energyChanged);
   renderParent();
   $("parent-status").textContent = message;
@@ -1689,7 +1811,7 @@ function celebrate() {
   burst.className = "reward-burst";
   burst.setAttribute("aria-hidden", "true");
   const colors = ["#ffd04d", "#f46e85", "#a688eb", "#81d1a7"];
-  for (let index = 0; index < 22; index++) {
+  for (let index = 0; index < 12; index++) {
     const particle = document.createElement("i");
     const angle = index * 2.39996;
     const radius = 55 + index * 6;
@@ -1754,17 +1876,62 @@ function questFeedback(start, before, child) {
   }
 }
 
-function showMilestone(title, description, artwork, level) {
-  const banner = document.createElement("aside");
-  banner.className = "milestone " + artwork;
-  banner.setAttribute("role", "status");
-  banner.innerHTML = `<span class="milestone-art">${icon(artwork)}${level ? `<b>${level}</b>` : ""}</span><div><strong>${esc(title)}</strong><p>${esc(description)}</p></div>`;
-  const surface = $("parent").open ? $("parent") : document.body;
-  const current = surface.querySelector(".milestone");
-  if (current?.classList.contains("chest-open") && artwork !== "chest-open") return;
-  current?.remove();
-  surface.append(banner);
-  setTimeout(() => banner.remove(), 3800);
+function showCelebration({kind,title,art,headline,details,heroes,level,button}) {
+  const parent = $("parent"), panel = $("celebration");
+  if (!parent.open || !unlocked) return;
+  const portraits = heroes.map(id => `<figure><img src="../img/${id}.jpg" alt=""><figcaption>${profiles[id].name}</figcaption></figure>`);
+  const illustration = `<div class="celebration-art"><img src="../assets/${art}.webp" alt="">${kind === "level" ? `<strong>${level}</strong>` : ""}</div>`;
+  panel.dataset.kind = kind;
+  panel.innerHTML = `<div class="celebration-card"><h2 id="celebration-title"><span>${title}</span></h2>
+    <div class="celebration-scene">${portraits[0]}${illustration}${portraits[1] ?? ""}</div>
+    <h3>${esc(headline)}</h3>${details}
+    <button type="button" class="celebration-dismiss">${button}</button></div>`;
+  parent.classList.add("show-celebration");
+  parent.setAttribute("aria-labelledby","celebration-title");
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  panel.querySelector("button").focus({preventScroll:true});
+  celebrate();
+}
+function dismissCelebration() {
+  const parent = $("parent"), panel = $("celebration");
+  panel.hidden = true;
+  panel.replaceChildren();
+  parent.classList.remove("show-celebration");
+  parent.setAttribute("aria-labelledby","parent-title");
+  parent.querySelectorAll(".flying-coin,.reward-burst").forEach(node => node.remove());
+  if (parent.open) $("parent-content").querySelector("[data-pick]:not(:disabled),[data-parent-work]")?.focus({preventScroll:true});
+}
+$("celebration").addEventListener("click", event => {
+  if (event.target.closest(".celebration-dismiss")) dismissCelebration();
+});
+$("parent").addEventListener("cancel", event => {
+  if (!$("celebration").hidden) { event.preventDefault(); dismissCelebration(); }
+});
+function celebrateQuest(item, previous, before, restores, newLevel) {
+  const child = state.kids[target], step = state.steps;
+  const stage = previous !== step && ({10:"Лесная тропа",20:"Подъём над водопадом",30:"Семейное сокровище"})[step];
+  const family = stage && step === GOAL;
+  const stageArt = step === 10 ? "map/stage-forest" : "map/stage-waterfall";
+  const kind = family ? "family" : newLevel ? "level" : stage ? "stage" : "quest";
+  const titles = {family:"Семейное сокровище!",level:"Новый уровень!",stage:"Новый этап!",quest:"Квест выполнен!"};
+  const art = family ? "ui/chest-open" : newLevel ? "ui/level-medal" : stage ? stageArt : "ui/quest-success";
+  const headline = family ? state.familyPrize : kind === "stage" ? stage : item.name;
+  const route = family
+    ? `<p class="celebration-route celebration-route-complete"><span>Семейный маршрут</span><strong>${step}/${GOAL}</strong></p>`
+    : `<p class="celebration-route">Семейный маршрут · ${previous === step ? "" : previous + " → "}${step}/${GOAL}</p>`;
+  const details = `${route}
+    ${family || kind === "stage" ? `<p class="celebration-note">Квест выполнен · ${esc(item.name)}</p>` : ""}
+    ${newLevel && family ? `<p class="celebration-note">Новый уровень · ${newLevel}</p>` : ""}
+    ${newLevel && stage && !family ? `<p><img class="stage-thumb" src="../assets/${stageArt}.webp" alt=""> Открыт этап «${stage}»</p>` : ""}
+    <div class="celebration-values">
+      <span>${uiArt("coin")} +${child.coins-before.coins} монет</span>
+      <span>${uiArt("star")} +${child.xp-before.xp} XP</span>
+      ${restores ? `<span>${uiArt("energy")} +1 сфера</span>` : ""}
+    </div>
+    <p class="celebration-total">У ${target === "boy" ? "Мота" : "Ульяши"} <span data-counter="coins">${child.coins}</span> монет · <span data-counter="xp">${child.xp}</span> XP</p>`;
+  showCelebration({kind,title:titles[kind],art,headline,details,heroes:family ? [target,target === "boy" ? "girl" : "boy"] : [target],
+    level:newLevel,button:family ? "Ура!" : newLevel ? "Супер!" : "Отлично!"});
 }
 
 function grantQuest(item, start) {
@@ -1784,16 +1951,10 @@ function grantQuest(item, start) {
   update(profiles[target].name + " — " + item.name + " +" + item.value + " монет и XP"
     + (restores ? " · сфера зажглась" : "") + (milestone ? " · семейный приз открыт!" : "")
     + (Math.floor(child.xp / XP_PER_LEVEL) > oldLevel ? " · новый уровень!" : ""), previous, restores, {kind:"quest",hero:target,itemId:item.id,coins:child.coins-before.coins,xp:child.xp-before.xp,energy:Number(restores)});
-  questFeedback(start, before, child);
   const level = 1 + Math.floor(child.xp / XP_PER_LEVEL);
-  if (milestone) {
-    const levelMessage = level > oldLevel + 1 ? " · " + profiles[target].name + " — уровень " + level : "";
-    showMilestone("Семейный приз открыт!", state.familyPrize + levelMessage, "chest-open");
-    $("board").classList.add("unlocked-now");
-  } else if (level > oldLevel + 1) {
-    showMilestone("Новый уровень!", profiles[target].name + " · Уровень " + level, "star", level);
-  }
-  if (milestone || level > oldLevel + 1) celebrate();
+  celebrateQuest(item, previous, before, restores, level > oldLevel + 1 ? level : null);
+  questFeedback(start, before, child);
+  if (milestone) $("board").classList.add("unlocked-now");
   tactile(milestone ? [35, 45, 60] : level > oldLevel + 1 ? [22, 35, 35] : 18);
 }
 function giveReward(item) {
@@ -1812,7 +1973,8 @@ function giveReward(item) {
   parentAction = null;
   update(profiles[target].name + " — награда «" + item.name + "», −" + item.value + " монет", state.steps, false, {kind:"reward",hero,itemId:id,coins:-cost});
   if (tab === hero) animateShopBalance(previousCoins, child.coins);
-  celebrate();
+  showCelebration({kind:"reward",title:"Награда получена!",art:"rewards/" + rewardIllustration(item),
+    headline:item.name,heroes:[hero],button:"Отлично!",details:`<div class="celebration-values"><span>${uiArt("coin")} −${previousCoins-child.coins} монет</span></div><p>Осталось: ${child.coins} монет</p>`});
   tactile(30);
 }
 
@@ -1878,6 +2040,7 @@ $("parent-open").addEventListener("click", () => {
   $("pin-value").focus();
 });
 $("parent").addEventListener("close", () => {
+  if (!$("celebration").hidden) dismissCelebration();
   unlocked = false;
   editing = pendingAction = parentAction = null;
   renderParent();
@@ -2003,6 +2166,12 @@ $("parent").addEventListener("click", event => {
   child.energy = next;
   update(profiles[target].name + " — " + label + " · " + next + " из 3 сфер", state.steps, true,
     {kind:"energy",hero:target,energy:next-before});
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const spheres = document.querySelectorAll(".parent-energy .parent-orbs img");
+    for (let i = Math.min(before,next); i < Math.max(before,next); i++) {
+      spheres[i]?.animate([{opacity:next > before ? .4 : 1,transform:"scale(1.16)"},{opacity:1,transform:"scale(1)"}],{duration:380});
+    }
+  }
   tactile(28);
 });
 $("parent-content").addEventListener("input", event => {
@@ -2048,7 +2217,7 @@ $("parent-content").addEventListener("submit", event => {
       $("pin-value").select();
       return;
     }
-    if (!state.pin) { state.pin = pin; save(); }
+    if (!state.pin) { state.pin = pin; if (!save()) return; }
     unlocked = true;
     const request = pendingAction;
     pendingAction = null;
@@ -2179,6 +2348,7 @@ setInterval(refreshDay, 30000);
 $("parent-nav").innerHTML = Object.entries(parentTabs).map(([id,label]) => parentButton(label, 'data-parent-tab="' + id + '"')).join("");
 resetDailyEnergy();
 render();
+if (storageFailed) document.body.setAttribute("data-storage-warning","");
 if (storageFailed) notify("Проверьте доступ к хранилищу браузера. Прогресс можно сохранить в JSON.");
 if (!state.pin) $("parent-open").click();
 </script>
