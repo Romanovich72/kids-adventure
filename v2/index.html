@@ -682,6 +682,10 @@ body[data-tab=girl] .room-copy h1{color:#ffe1cb}
 .quest-pay .ui-art { width:23px; height:23px; }
 .quest-action { margin-top:9px; padding:7px 11px; color:#41251d; background:linear-gradient(#ffe495,#edab4e); border:1px solid #b47836; border-radius:11px; font-size:13px; box-shadow:inset 0 1px #fff6d6,0 2px #986039; }
 .quest-action:active { transform:translateY(2px); }
+[data-quest-hall] { margin-top:0; }
+[data-quest-hall][aria-pressed=false] { color:#f6e1bb; background:#392449; box-shadow:none; }
+.quest-meta .route-crest { object-fit:contain; }
+.quest-team-copy p { margin:6px 0; overflow-wrap:anywhere; }
 .quest-confirmed { color:#275138; margin:5px 0 0; font-size:12px; font-weight:700; }
 .quest-note { margin:14px 0 0; padding:6px 0; color:#f5e4cd; font-size:13px; }
 @media(min-width:760px){.quest-hall{max-width:1030px;margin:auto}.quest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.quest-hall .quest-grid > .quest-mission{min-height:157px;padding:10px 15px}.quest-object{max-width:135px}.quest-meta{margin:11px 0}.quest-banner{padding-block:15px}}
@@ -1230,10 +1234,80 @@ const defaultQuests = [
   { id: "dishes", name: "Мытьё посуды", value: 4, icon: "dishes" },
   { id: "homework", name: "Уроки без напоминаний", value: 5, icon: "homework" },
 ];
+const teamQuests = [
+  {
+    "id": "alliance-1",
+    "name": "Сила команды",
+    "description": "Вместе выполнить домашнее поручение, распределив обязанности без споров.",
+    "value": 4,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-2",
+    "name": "Мирный договор",
+    "description": "Самостоятельно разрешить разногласие, выслушав друг друга и найдя компромисс.",
+    "value": 5,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-3",
+    "name": "Рука помощи",
+    "description": "Каждый помогает другому в каком-либо деле.",
+    "value": 3,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-4",
+    "name": "Общее творение",
+    "description": "Вместе нарисовать картину, построить LEGO или придумать историю.",
+    "value": 4,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-5",
+    "name": "Игра по правилам",
+    "description": "Провести не менее 30 минут за совместной игрой, соблюдая договорённости.",
+    "value": 3,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-6",
+    "name": "Мост дружбы",
+    "description": "После ссоры обсудить произошедшее и вместе исправить её последствия.",
+    "value": 4,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-7",
+    "name": "День единства",
+    "description": "В течение дня уважительно общаться, не оскорблять друг друга и решать споры словами.",
+    "value": 5,
+    "icon": "quest",
+    "assignee": "team"
+  },
+  {
+    "id": "alliance-8",
+    "name": "Тайная миссия",
+    "description": "Особое совместное поручение от мамы или папы.",
+    "value": 5,
+    "icon": "quest",
+    "assignee": "team"
+  }
+];
 const defaultRewards = [
   { id: "sweets", name: "Сладости", value: 10, icon: "sweets" },
   { id: "console", name: "Игра в приставку", value: 15, icon: "console" },
   { id: "home", name: "Остаться дома вместо школы", value: 120, icon: "home" },
+];
+const teamPenalties = [
+  ["Взаимные оскорбления",1], ["Обоюдная провокация конфликта",1],
+  ["Намеренный срыв общей договорённости обоими",1], ["Драка по обоюдной инициативе",2]
 ];
 const penalties = [
   { name: "Бардак", value: 1 },
@@ -1281,7 +1355,8 @@ function freshState() {
     familyPrize: DEFAULT_FAMILY_PRIZE,
     personal: emptyPersonal(),
     undo: null,
-    quests: structuredClone(defaultQuests),
+    quests: structuredClone([...defaultQuests,...teamQuests]),
+    teamDone: [],
     rewards: structuredClone(defaultRewards),
     history: [],
   };
@@ -1307,6 +1382,10 @@ function questIllustration(item) {
 function itemAvailable(item, hero) {
   return !item.archived && (!item.assignee || item.assignee === "both" || item.assignee === hero);
 }
+const isTeam = item => item.assignee === "team";
+const teamAvailable = item => isTeam(item) && !item.archived && (state.day !== today() || !state.teamDone.includes(item.id));
+const parentAvailable = (item, hero) => itemAvailable(item, hero) || teamAvailable(item);
+const validTeamDone = list => Array.isArray(list) && list.length <= 208 && list.every(id => typeof id === "string") && new Set(list).size === list.length;
 const eventKinds = { quest:"Квесты", reward:"Награды", energy:"Энергия", family:"Семейное приключение", adventure:"Приключения",
   undo:"Отмена", catalog:"Каталоги", settings:"Настройки", legacy:"Старые записи" };
 
@@ -1314,6 +1393,7 @@ function validHistoryEntry(item) {
   return item && typeof item.text === "string" && typeof item.at === "string" && !isNaN(Date.parse(item.at))
     && (item.kind === undefined || (typeof item.kind === "string" && item.kind !== "legacy" && Object.hasOwn(eventKinds,item.kind)))
     && (item.hero === undefined || (typeof item.hero === "string" && Object.hasOwn(profiles,item.hero)))
+    && (item.children === undefined || (item.children && personalIds.every(id => item.children[id] && ["coins","xp","energy"].every(key => Number.isSafeInteger(item.children[id][key])))))
     && (item.itemId === undefined || typeof item.itemId === "string")
     && (item.routes === undefined || (item.routes && typeof item.routes === "object" && !Array.isArray(item.routes)
       && Object.entries(item.routes).every(([id, change]) => routeIds.includes(id) && change
@@ -1326,15 +1406,17 @@ function validState(value) {
       || (value.adventures !== undefined && !integer(value.adventures))
       || (value.familyPrize !== undefined && (typeof value.familyPrize !== "string" || !value.familyPrize.trim() || value.familyPrize.length > PRIZE_LIMIT))
       || (value.personal !== undefined && !validPersonal(value.personal, true))
+      || (value.teamDone !== undefined && !validTeamDone(value.teamDone))
       || (value.undo != null && !validUndo(value.undo))) return false;
   const validItem = (item, art) => item && typeof item.id === "string" && typeof item.name === "string"
     && item.name.trim() && item.name.length <= 80 && integer(item.value) && item.value > 0
     && item.value <= 999 && typeof item.icon === "string"
     && (item.archived === undefined || typeof item.archived === "boolean")
-    && (item.assignee === undefined || ["boy","girl","both"].includes(item.assignee))
+    && (item.assignee === undefined || (["boy","girl","both"].includes(item.assignee) || (art === questArt && isTeam(item))))
+    && (item.description === undefined || (typeof item.description === "string" && item.description.length <= 240))
     && (item.illustrationId === undefined || art.has(item.illustrationId));
   return validKids(value.kids) && [value.quests, value.rewards].every((items, index) => Array.isArray(items) && items.length > 0
-    && items.length <= 200 && items.every(item => validItem(item, index === 0 ? questArt : rewardArt)) && new Set(items.map(item => item.id)).size === items.length)
+    && items.length <= (index === 0 && value.teamDone !== undefined ? 208 : 200) && items.every(item => validItem(item, index === 0 ? questArt : rewardArt)) && new Set(items.map(item => item.id)).size === items.length)
     && Array.isArray(value.history) && value.history.length <= 50 && value.history.every(validHistoryEntry);
 }
 
@@ -1357,10 +1439,19 @@ function validUndo(undo) {
   return typeof undo.day === "string" && validKids(undo.kids)
     && integer(undo.steps) && undo.steps <= GOAL && integer(undo.adventures)
     && (undo.personal === undefined || validPersonal(undo.personal, false))
+    && (undo.teamDone === undefined || validTeamDone(undo.teamDone))
     && typeof undo.label === "string" && undo.label.length <= 180;
 }
 function migrate(saveData) {
-  return { ...saveData, personal: saveData.personal ?? emptyPersonal(), adventures: saveData.adventures ?? 0, familyPrize: saveData.familyPrize?.trim() ?? DEFAULT_FAMILY_PRIZE, undo: saveData.undo ?? null };
+  const quests = [...saveData.quests];
+  if (saveData.teamDone === undefined) {
+    for (const seed of teamQuests) {
+      let id = seed.id;
+      while (quests.some(item => item.id === id)) id += "-team";
+      quests.push({...seed,id});
+    }
+  }
+  return { ...saveData, quests, teamDone:saveData.teamDone ?? [], personal: saveData.personal ?? emptyPersonal(), adventures: saveData.adventures ?? 0, familyPrize: saveData.familyPrize?.trim() ?? DEFAULT_FAMILY_PRIZE, undo: saveData.undo ?? null };
 }
 
 let state = freshState();
@@ -1389,7 +1480,7 @@ function isDuplicate(button, event) {
 }
 function rememberAction(label) {
   state.undo = { day: state.day, kids: structuredClone(state.kids), steps: state.steps,
-    adventures: state.adventures, label, personal: Object.fromEntries(personalIds.map(id => {
+    adventures: state.adventures, label, teamDone:[...state.teamDone], personal: Object.fromEntries(personalIds.map(id => {
       const {steps, adventures} = route(id);
       return [id, {steps, adventures}];
     })) };
@@ -1401,7 +1492,7 @@ function undoAction() {
     state.kids[id].xp !== previous.kids[id].xp || state.kids[id].coins !== previous.kids[id].coins
     || (state.day === previous.day && state.kids[id].energy !== previous.kids[id].energy));
   const hero = affected.length === 1 ? affected[0] : undefined;
-  const changes = hero ? {
+  const changes = previous.teamDone && affected.length > 1 ? {children:childChanges(state.kids,previous.kids,state.day === previous.day)} : hero ? {
     hero, coins:previous.kids[hero].coins - state.kids[hero].coins, xp:previous.kids[hero].xp - state.kids[hero].xp,
     energy:state.day === previous.day ? previous.kids[hero].energy - state.kids[hero].energy : 0
   } : {};
@@ -1419,6 +1510,7 @@ function undoAction() {
   }
   state.steps = previous.steps;
   state.adventures = previous.adventures;
+  if (state.day === previous.day && previous.teamDone) state.teamDone = previous.teamDone;
   state.undo = null;
   lastMapAdvance = null;
   $("parent").querySelectorAll(".milestone,.reward-burst,.flying-coin").forEach(node => node.remove());
@@ -1465,6 +1557,7 @@ function log(text, details) {
 function resetDailyEnergy() {
   if (state.day === today()) return false;
   state.day = today();
+  state.teamDone = [];
   for (const child of Object.values(state.kids)) child.energy = MAX_ENERGY;
   save();
   return true;
@@ -1509,22 +1602,29 @@ function renderProfile(energyChanged = false) {
 
 
 let pendingAction = null;
+let teamHall = false;
 function questHall() {
   const child = state.kids[tab];
-  const quests = state.quests.filter(item => itemAvailable(item, tab));
+  const quests = state.quests.filter(item => teamHall ? isTeam(item) && !item.archived : itemAvailable(item, tab));
   return `<article class="panel quests quest-hall">
     <div class="quest-banner"><img src="../assets/scenes/quests.webp" alt=""><h1>Зал приключений</h1><p>Выбирай квесты и собирай монеты для наград.</p></div>
-    <div class="quest-meta"><img src="${profiles[tab].photo}" alt=""><strong>${profiles[tab].name}</strong><span>Доступно квестов: ${quests.length}</span></div>
-    <div class="quest-grid">${quests.length ? "" : "<p class=\"quest-empty\">Пока нет заданий для этого героя. Родитель может добавить или вернуть квест из архива.</p>"}${quests.map(item => {
+    <div class="actions quest-meta" role="group" aria-label="Тип квестов">
+      <button type="button" class="quest-action" data-quest-hall="personal" aria-pressed="${!teamHall}">Личные</button>
+      <button type="button" class="quest-action" data-quest-hall="team" aria-pressed="${teamHall}">Совместные</button>
+    </div>
+    ${teamHall ? `<div class="quest-meta">${crest("boy")}${crest("girl")}<strong>Союз героев</strong></div>` : `<div class="quest-meta"><img src="${profiles[tab].photo}" alt=""><strong>${profiles[tab].name}</strong><span>Доступно квестов: ${quests.length}</span></div>`}
+    <div class="quest-grid">${quests.length ? "" : "<p class=\"quest-empty\">Пока нет заданий в этом разделе. Родитель может добавить или вернуть квест из архива.</p>"}${quests.map(item => {
       const art = questIllustration(item);
-      const confirmed = state.undo?.label === profiles[tab].name + " — " + item.name
+      const done = teamHall && !teamAvailable(item);
+      const confirmed = !teamHall && state.undo?.label === profiles[tab].name + " — " + item.name
         && child.xp > state.undo.kids[tab].xp;
       return `<article class="quest-mission"><div class="quest-object">${icon("homework")}<img src="../assets/quests/${art}.webp" alt="" loading="lazy"></div>
-        <div><span class="quest-pay">${uiArt("coin")} +${item.value}</span><h2 title="${esc(item.name)}">${esc(item.name)}</h2>
+        <div class="${teamHall ? "quest-team-copy" : ""}">${teamHall ? "" : `<span class="quest-pay">${uiArt("coin")} +${item.value}</span>`}<h2 title="${esc(item.name)}">${esc(item.name)}</h2>
+        ${teamHall ? `<p>${esc(item.description ?? "")}</p><p><strong>Каждому +${item.value} монет и +${item.value} XP</strong></p>` : ""}
         ${confirmed ? '<p class="quest-confirmed" role="status">Последний квест засчитан</p>' : ""}
-        <button type="button" class="quest-action" data-request-quest="${esc(item.id)}" aria-label="Выполнить: ${esc(item.name)}">Выполнить</button></div></article>`;
+        <button type="button" class="quest-action" data-request-quest="${esc(item.id)}" ${done ? "disabled" : ""} aria-label="${done ? "Засчитан сегодня" : "Выполнить"}: ${esc(item.name)}">${done ? "Засчитан сегодня" : "Выполнить"}</button></div></article>`;
     }).join("")}</div>
-    <p class="quest-note">Родитель подтверждает выполнение. Квесты можно проходить снова.</p>
+    <p class="quest-note">Родитель подтверждает выполнение. ${teamHall ? "Каждый совместный квест можно засчитать один раз в день." : "Квесты можно проходить снова."}</p>
   </article>`;
 }
 function catalogueFields(type, item) {
@@ -1533,8 +1633,9 @@ function catalogueFields(type, item) {
   const selected = rewards ? rewardIllustration(item) : questIllustration(item);
   return `<fieldset data-catalog-fields="${type}">
     <legend>${rewards ? "Настройки награды" : "Настройки квеста"}</legend>
-    <label>Кому доступен<select name="assignee">${[["both","Обоим детям"],["boy","Моту"],["girl","Ульяше"]].map(([id,label]) =>
+    <label>Кому доступен<select name="assignee">${[["both",rewards ? "Обоим детям" : "Обоим детям (каждый самостоятельно)"],["boy","Моту"],["girl","Ульяше"],...(rewards ? [] : [["team","Совместный (вдвоём)"]])].map(([id,label]) =>
       `<option value="${id}" ${(item?.assignee ?? "both") === id ? "selected" : ""}>${label}</option>`).join("")}</select></label>
+    ${rewards ? "" : `<label>Описание<input name="description" maxlength="240" value="${esc(item?.description ?? "")}"></label>`}
     <div role="group" aria-label="Иллюстрация" class="quest-art-picker">${Array.from(art, ([id,label]) =>
       `<label><input type="radio" name="${rewards ? "rewardIllustration" : "illustrationId"}" value="${id}" ${selected === id ? "checked" : ""}><span><img src="../assets/${type}/${id}.webp" loading="lazy" alt="">${label}</span></label>`).join("")}</div>
     ${rewards ? `<p>Предпросмотр карточки</p><div class="reward-preview">${rewardCard(item ?? {id:"",name:"Новая награда",value:1},state.kids[target],true)}</div>` : ""}
@@ -1743,12 +1844,13 @@ function parentHistoryRow(entry, withDate = false) {
   const art = {quest:"nav-quests",reward:"coin",energy:"energy",family:"chest",undo:"undo",catalog:"nav-quests",settings:"parent-shield"}[entry.kind] ?? "history-book";
   const values = [["coins","монет"],["xp","XP"],["energy","сфер"]].filter(([key]) => entry[key])
     .map(([key,label]) => (entry[key] > 0 ? "+" : "−") + Math.abs(entry[key]) + " " + label);
+  const children = entry.children ? personalIds.map(id => `<small>${profiles[id].name} · ${childDelta(entry.children[id])}</small>`).join("") : "";
   const title = [profiles[entry.hero]?.name, entry.kind ? eventKinds[entry.kind] : "Без категории"].filter(Boolean).join(" · ");
   const date = new Date(entry.at);
   const time = date.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
   const month = withDate ? date.toLocaleDateString("ru-RU",{month:"short"}).replace(/\.$/,"") : "";
   const timestamp = withDate ? date.getDate() + " " + month + ", " + time : time;
-  return `<li>${uiArt(art)}<span>${esc(entry.text)}${title ? `<small>${title}</small>` : ""}${values.length ? `<small>${values.join(" · ")}</small>` : ""}</span>
+  return `<li>${uiArt(art)}<span>${esc(entry.text)}${title ? `<small>${title}</small>` : ""}${values.length ? `<small>${values.join(" · ")}</small>` : ""}${children}</span>
     <time datetime="${esc(entry.at)}">${esc(timestamp)}</time></li>`;
 }
 function parentOverview() {
@@ -1782,7 +1884,11 @@ function parentUndo() {
     return metrics.length ? `<p>${profile.name}: ${metrics.map(([key,label]) => label + " " + state.kids[id][key] + " → " + previous.kids[id][key]).join(", ")}</p>` : "";
   }).join("");
   return `<section class="parent-section parent-confirm"><h3>Отменить действие?</h3><p>${esc(previous.label)}</p>${changes}
-    ${previous.steps !== state.steps ? `<p>Шаг карты: ${state.steps} → ${previous.steps}</p>` : ""}
+    ${routeIds.map(id => {
+      const step = id === "family" ? previous.steps : previous.personal?.[id].steps;
+      return step !== undefined && step !== route(id).steps
+        ? `<p>${worlds[id].title} · ${route(id).steps} → ${step}/${GOAL}</p>` : "";
+    }).join("")}
     ${previous.adventures !== state.adventures ? `<p>Завершено приключений: ${state.adventures} → ${previous.adventures}</p>` : ""}
     <div class="actions">${parentButton("Назад",'data-parent-work=""')}<button type="button" class="primary" data-undo>Подтвердить отмену</button></div></section>`;
 }
@@ -1795,25 +1901,26 @@ function parentWorkArea() {
       ${parentButton("Погасить сферу",'data-energy="-1" ' + (child.energy ? "" : "disabled"))}
       ${parentButton("Восстановить сферу",'data-energy="1" ' + (child.energy === MAX_ENERGY ? "disabled" : ""))}
     </div><h4>Штрафы</h4><div class="actions">${penalties.map((item,index) =>
-      parentButton(`${item.name} −${item.value}`,`data-energy="-${item.value}" data-penalty="${index}" ${child.energy ? "" : "disabled"}`)).join("")}</div></section>`;
+      parentButton(`${item.name} −${item.value}`,`data-energy="-${item.value}" data-penalty="${index}" ${child.energy ? "" : "disabled"}`)).join("")}</div><h4>Совместные санкции для обоих</h4><div class="actions">${teamPenalties.map(([label,value],index) => parentButton(label + " · −" + value + " каждому", `data-team-penalty="${index}" ${personalIds.some(id => state.kids[id].energy) ? "" : "disabled"}`)).join("")}</div></section>`;
   const quest = parentWork === "quest", type = quest ? "quests" : "rewards";
   const heading = quest ? "Засчитать квест" : "Выдать награду";
   const item = parentAction && state[type][parentAction.index];
-  if (item && item.id === parentAction.id && itemAvailable(item,target)) {
+  if (item && item.id === parentAction.id && parentAvailable(item,target)) {
     const available = quest || (child.energy > 0 && child.coins >= item.value);
     const coins = bounded(child.coins + item.value,child.coins) - child.coins;
     const xp = bounded(child.xp + item.value,child.xp) - child.xp;
-    const outcome = quest ? `<p>+${coins} монет · +${xp} XP</p><p>Энергия: ${child.energy} → ${child.energy || 1} из 3</p><p>Карта: ${state.steps} → ${Math.min(GOAL,state.steps+1)} из ${GOAL}</p>` :
+    const team = quest && isTeam(item);
+    const outcome = team ? `<p>Каждому +${item.value} монет и +${item.value} XP. Каждый маршрут продвинется на шаг до 30.</p>` : quest ? `<p>+${coins} монет · +${xp} XP</p><p>Энергия: ${child.energy} → ${child.energy || 1} из 3</p><p>Карта: ${state.steps} → ${Math.min(GOAL,state.steps+1)} из ${GOAL}</p>` :
       `<p>Стоимость: ${item.value} монет</p><p>${available ? `Баланс: ${child.coins} → ${child.coins-item.value} монет` : !child.energy ? "Магазин на паузе: нет энергии." : `Не хватает ${item.value-child.coins} монет.`}</p>`;
-    return `<section class="parent-section parent-confirm"><h3>${heading}?</h3><p>Ребёнок: <strong>${name}</strong></p><ul class="parent-list"><li>${catalogImage(type,item)}<strong>${esc(item.name)}</strong></li></ul>${outcome}
+    return `<section class="parent-section parent-confirm"><h3>${heading}?</h3><p>Ребёнок: <strong>${team ? "Мот и Ульяша" : name}</strong></p><ul class="parent-list"><li>${catalogImage(type,item)}<strong>${esc(item.name)}</strong></li></ul>${outcome}
       <div class="actions">${parentButton("Отмена","data-parent-cancel")}<button type="button" class="primary" data-parent-confirm="${type}:${parentAction.index}" ${available ? "" : "disabled"}>Подтвердить</button></div></section>`;
   }
   const rows = state[type].map((entry,index) => {
-    if (!itemAvailable(entry,target)) return "";
+    if (!parentAvailable(entry,target) && !(quest && isTeam(entry) && !entry.archived)) return "";
     const missing = Math.max(0,entry.value - child.coins);
     const availability = quest ? "" : !child.energy ? "Магазин на паузе: нет энергии" : missing ? `Не хватает ${missing} монет` : "Доступно";
     return `<li data-find="${esc(entry.name.toLocaleLowerCase("ru"))}">${catalogImage(type,entry)}<span><strong>${esc(entry.name)}</strong>
-      <small>${quest ? "+" : ""}${entry.value} монет${availability ? " · " + availability : ""}</small></span>${parentButton("Выбрать",`data-pick="${index}" ${!quest && (!child.energy || missing) ? "disabled" : ""}`)}</li>`;
+      <small>${quest ? "+" : ""}${entry.value} монет${quest && isTeam(entry) ? " каждому · совместный" + (teamAvailable(entry) ? "" : " · засчитан сегодня") : ""}${availability ? " · " + availability : ""}</small></span>${parentButton("Выбрать",`data-pick="${index}" ${(!quest && (!child.energy || missing)) || (quest && isTeam(entry) && !teamAvailable(entry)) ? "disabled" : ""}`)}</li>`;
   }).join("");
   return `<section class="parent-section"><h3>${heading} · ${name}</h3><div class="parent-filter"><input type="search" data-action-search aria-label="Поиск по названию" placeholder="Поиск по названию"></div>
     <ul class="parent-list">${rows}</ul><p class="parent-empty" ${rows ? "hidden" : ""}>Подходящих записей нет.</p></section>`;
@@ -1822,7 +1929,7 @@ function parentCatalogs() {
   const type = catalogType, quest = type === "quests";
   const rows = state[type].map((item,index) => {
     const assignee = item.assignee ?? "both";
-    const whom = {boy:"Моту",girl:"Ульяше",both:"Обоим детям"}[assignee];
+    const whom = {boy:"Моту",girl:"Ульяше",both:"Обоим детям",team:"Совместный"}[assignee];
     return `<li data-find="${esc(item.name.toLocaleLowerCase("ru"))}" data-assignee="${assignee}" data-active="${item.archived ? "archived" : "active"}">
       ${catalogImage(type,item)}<span><strong>${esc(item.name)}</strong><small>${quest ? "+" : ""}${item.value} монет · ${whom} · ${item.archived ? "В архиве" : "Активно"}</small></span>
       <div class="actions">${item.archived ? parentButton("Восстановить",`data-restore="${type}:${index}"`) :
@@ -1841,7 +1948,7 @@ function parentCatalogs() {
     <div class="parent-catalog-grid"><section class="parent-section parent-catalog-list">
       ${parentButton(quest ? "Создать квест" : "Создать награду","data-new-catalog")}
       <div class="parent-filter"><input type="search" data-catalog-filter="query" aria-label="Поиск по названию" placeholder="Поиск по названию" value="${esc(catalogFilter.query)}">
-      <select aria-label="Назначение" data-catalog-filter="assignee">${parentOptions([["","Все дети"],["boy","Мот"],["girl","Ульяша"],["both","Обоим детям"]],catalogFilter.assignee)}</select>
+      <select aria-label="Назначение" data-catalog-filter="assignee">${parentOptions([["","Все дети"],["boy","Мот"],["girl","Ульяша"],["both","Обоим детям"],...(catalogType === "quests" ? [["team","Совместный"]] : [])],catalogFilter.assignee)}</select>
       <select aria-label="Статус" data-catalog-filter="status">${parentOptions([["","Все записи"],["active","Активные"],["archived","Архивные"]],catalogFilter.status)}</select></div>
       <ul class="parent-list">${rows}</ul><p class="parent-empty" hidden>Подходящих записей нет.</p></section>${editor}</div>`;
 }
@@ -1858,7 +1965,7 @@ function filterCatalog() {
   const {query,assignee,status} = catalogFilter;
   filterParentRows(document.querySelector(".parent-catalog-list"), row =>
     row.find.includes(query.trim().toLocaleLowerCase("ru")) && (!status || row.active === status)
-      && (!assignee || row.assignee === assignee || row.assignee === "both"));
+      && (!assignee || row.assignee === assignee || (["boy","girl"].includes(assignee) && row.assignee === "both")));
 }
 function parentHistory() {
   const groups = new Map(), {hero,kind,days} = historyFilter;
@@ -1867,7 +1974,7 @@ function parentHistory() {
   minDate.setDate(minDate.getDate() - (Number(days) - 1));
   for (const entry of state.history) {
     const date = new Date(entry.at);
-    if ((hero && (entry.hero ?? "unknown") !== hero) || (kind && (entry.kind ?? "legacy") !== kind) || (days && date < minDate)) continue;
+    if ((hero && (entry.hero ?? "unknown") !== hero && !Object.hasOwn(entry.children ?? {},hero)) || (kind && (entry.kind ?? "legacy") !== kind) || (days && date < minDate)) continue;
     const label = date.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
     if (!groups.has(label)) groups.set(label,[]);
     groups.get(label).push(entry);
@@ -1943,6 +2050,7 @@ function update(message, previous = state.steps, energyChanged = false, details)
   animateFeedback($("parent-status"));
   if (tab === target) animateFeedback($("profile").querySelector(".stats"));
   notify(message);
+  return true;
 }
 function celebrate() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2084,6 +2192,53 @@ function routeChanges(before) {
     .filter(id => before[id] !== route(id).steps)
     .map(id => [id, {from:before[id], to:route(id).steps}]));
 }
+function childChanges(before, after, sameDay = true) {
+  return Object.fromEntries(personalIds.map(id => [id, {
+    coins:after[id].coins - before[id].coins, xp:after[id].xp - before[id].xp,
+    energy:sameDay ? after[id].energy - before[id].energy : 0
+  }]));
+}
+function childDelta({coins,xp,energy}) {
+  return [[coins,"монет"],[xp,"XP"],[energy,"сфер"]].map(([value,label]) =>
+    (value > 0 ? "+" : "") + value + " " + label).join(" · ");
+}
+function grantTeamQuest(item, start) {
+  if (!teamAvailable(item)) return;
+  rememberAction(item.name);
+  const before = state.undo.kids;
+  const steps = Object.fromEntries(routeIds.map(id => [id, route(id).steps]));
+  for (const id of personalIds) {
+    const child = state.kids[id];
+    child.coins = bounded(child.coins + item.value, child.coins);
+    child.xp = bounded(child.xp + item.value, child.xp);
+    child.energy ||= 1;
+    route(id).steps = Math.min(GOAL, steps[id] + 1);
+  }
+  state.steps = Math.min(GOAL, steps.family + 1);
+  state.teamDone.push(item.id);
+  const children = childChanges(before, state.kids);
+  const routes = routeChanges(steps);
+  lastMapAdvance = routes;
+  if (!update("Совместный квест — " + item.name, steps.family, Boolean(children[tab].energy),
+    {kind:"quest",itemId:item.id,children,routes})) return;
+  const achievements = Object.entries(routes).map(([id,{from,to}]) => {
+    const stage = to % 10 === 0;
+    const art = to === GOAL ? crest(id) + uiArt("chest-open") : `<img class="stage-thumb" src="../assets/${stageArtFor(id,to)}.webp" alt="">`;
+    return `<p class="celebration-route">${worlds[id].title} · ${from} → ${to}/${GOAL}</p>${stage
+      ? `<p>${art} ${worlds[id].stages[to / 10]}${to === GOAL ? " · " + esc(prizeName(id)) : ""}</p>` : ""}`;
+  }).join("");
+  const values = personalIds.map(id => {
+    const level = Math.floor(state.kids[id].xp / XP_PER_LEVEL);
+    return `<p><strong>${profiles[id].name}</strong> · ${childDelta(children[id])}
+      ${level > Math.floor(before[id].xp / XP_PER_LEVEL) ? " · Новый уровень " + (level + 1) : ""}</p>`;
+  }).join("");
+  const finished = Object.values(routes).some(change => change.to === GOAL);
+  showCelebration({kind:finished ? "family" : "quest",title:"Победа команды!",headline:item.name,
+    art:finished ? "ui/chest-open" : "ui/quest-success",details:values + achievements,
+    heroes:personalIds,button:"Продолжить приключение"});
+  questFeedback(start,before[tab],state.kids[tab]);
+  tactile(18);
+}
 function grantQuest(item, start) {
   rememberAction(profiles[target].name + " — " + item.name);
   const child = state.kids[target];
@@ -2149,6 +2304,13 @@ document.querySelectorAll(".portrait-choice img").forEach(img => {
   reveal();
 });
 document.querySelector(".app").addEventListener("click", event => {
+  const hall = event.target.closest("[data-quest-hall]");
+  if (hall) {
+    teamHall = hall.dataset.questHall === "team";
+    renderProfile();
+    $("catalog").querySelector("[data-quest-hall][aria-pressed=true]")?.focus();
+    return;
+  }
   const request = event.target.closest("button[data-request-quest],button[data-request-reward]");
   if (request) {
     pendingAction = { hero: tab, kind: request.hasAttribute("data-request-quest") ? "quest" : "reward",
@@ -2267,7 +2429,7 @@ $("parent").addEventListener("click", event => {
   const actionType = parentWork === "quest" ? "quests" : "rewards";
   if (data.pick !== undefined) {
     const index = Number(data.pick), item = state[actionType][index];
-    if (item && itemAvailable(item,target)) {
+    if (item && parentAvailable(item,target)) {
       parentAction = {index,id:item.id,hero:target};
       parentRefresh("[data-parent-confirm]");
     }
@@ -2275,7 +2437,7 @@ $("parent").addEventListener("click", event => {
   }
   const confirmAction = button.hasAttribute("data-parent-confirm");
   const undo = button.hasAttribute("data-undo"), family = button.hasAttribute("data-family");
-  if (!confirmAction && !undo && !family && data.energy === undefined) return;
+  if (!confirmAction && !undo && !family && data.energy === undefined && data.teamPenalty === undefined) return;
   if (isDuplicate(button,event)) return;
   if (resetDailyEnergy()) {
     render();
@@ -2287,11 +2449,12 @@ $("parent").addEventListener("click", event => {
   }
   if (confirmAction) {
     const chosen = parentAction, item = chosen && state[actionType][chosen.index];
-    if (!item || chosen.hero !== target || item.id !== chosen.id || !itemAvailable(item,target)) return;
+    if (!item || chosen.hero !== target || item.id !== chosen.id || !parentAvailable(item,target)) return;
     if (parentWork === "quest") {
       const start = button.getBoundingClientRect();
       parentAction = null;
-      grantQuest(item,start);
+      if (isTeam(item)) grantTeamQuest(item,start);
+      else grantQuest(item,start);
     } else giveReward(item);
     return;
   }
@@ -2317,6 +2480,16 @@ $("parent").addEventListener("click", event => {
     lastMapAdvance = null;
     update("Получен приз «" + adventure.prize + "». Началось новое путешествие!", state.steps, false,
       {kind:id === "family" ? "family" : "adventure", routes:routeChanges({[id]:GOAL})});
+    return;
+  }
+  if (data.teamPenalty !== undefined) {
+    const penalty = teamPenalties[Number(data.teamPenalty)];
+    if (!penalty || !personalIds.some(id => state.kids[id].energy)) return;
+    const [label, cost] = penalty;
+    rememberAction(label);
+    for (const id of personalIds) state.kids[id].energy = Math.max(0, state.kids[id].energy - cost);
+    update(label, state.steps, true, {kind:"energy",children:childChanges(state.undo.kids,state.kids)});
+    tactile(28);
     return;
   }
   const child = state.kids[target], before = child.energy;
@@ -2385,7 +2558,7 @@ $("parent-content").addEventListener("submit", event => {
     if (request?.hero === target) {
       parentWork = request.kind;
       const list = state[request.kind === "quest" ? "quests" : "rewards"];
-      const index = list.findIndex(item => item.id === request.id && itemAvailable(item,target));
+      const index = list.findIndex(item => item.id === request.id && parentAvailable(item,target));
       if (index >= 0) parentAction = {index,id:request.id,hero:target};
     }
     status.textContent = "";
@@ -2419,14 +2592,15 @@ $("parent-content").addEventListener("submit", event => {
   const art = type === "quests" ? questArt : rewardArt;
   const assignee = data.get("assignee"), illustrationId = data.get(type === "quests" ? "illustrationId" : "rewardIllustration");
   if (!name || name.length > 80 || !integer(value) || value < 1 || value > 999
-      || !["boy","girl","both"].includes(assignee) || !art.has(illustrationId)) return;
+      || !["boy","girl","both",...(type === "quests" ? ["team"] : [])].includes(assignee) || !art.has(illustrationId)) return;
   const fields = {name,value,assignee,illustrationId};
+  if (type === "quests") fields.description = String(data.get("description") ?? "").trim().slice(0,240);
   let item = state[type][index];
   if (index !== null) {
     if (!item || item.archived) return;
     Object.assign(item,fields);
   } else {
-    if (state[type].length >= 200) { status.textContent = "В этой категории уже 200 записей."; return; }
+    if (state[type].length >= (type === "quests" ? 208 : 200)) { status.textContent = "Достигнут лимит записей в каталоге."; return; }
     item = {id:Date.now() + "-" + Math.random().toString(36).slice(2),...fields,icon:type === "quests" ? "star" : "gift"};
     state[type].push(item);
   }
