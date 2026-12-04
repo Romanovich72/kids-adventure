@@ -1379,6 +1379,10 @@ function rewardIllustration(item) {
 function questIllustration(item) {
   return item?.illustrationId ?? (questArt.has(item?.id) ? item.id : questArt.has(item?.icon) ? item.icon : "quest");
 }
+function questDisplayArt(item) {
+  if (item?.assignee === "team" && /^alliance-[1-6]$/.test(item.id)) return item.id;
+  return questIllustration(item);
+}
 function itemAvailable(item, hero) {
   return !item.archived && (!item.assignee || item.assignee === "both" || item.assignee === hero);
 }
@@ -1614,7 +1618,7 @@ function questHall() {
     </div>
     ${teamHall ? `<div class="quest-meta">${crest("boy")}${crest("girl")}<strong>Союз героев</strong></div>` : `<div class="quest-meta"><img src="${profiles[tab].photo}" alt=""><strong>${profiles[tab].name}</strong><span>Доступно квестов: ${quests.length}</span></div>`}
     <div class="quest-grid">${quests.length ? "" : "<p class=\"quest-empty\">Пока нет заданий в этом разделе. Родитель может добавить или вернуть квест из архива.</p>"}${quests.map(item => {
-      const art = questIllustration(item);
+      const art = questDisplayArt(item);
       const done = teamHall && !teamAvailable(item);
       const confirmed = !teamHall && state.undo?.label === profiles[tab].name + " — " + item.name
         && child.xp > state.undo.kids[tab].xp;
@@ -1837,7 +1841,7 @@ function parentOrbs(energy) {
   return `<span class="parent-orbs" role="img" aria-label="${energy} из 3 сфер">${Array.from({length:MAX_ENERGY}, (_, index) => uiArt(index < energy ? "energy" : "energy-off")).join("")}</span>`;
 }
 function catalogImage(type, item) {
-  const name = type === "quests" ? questIllustration(item) : rewardIllustration(item);
+  const name = type === "quests" ? questDisplayArt(item) : rewardIllustration(item);
   return `<img src="../assets/${type}/${name}.webp" alt="">`;
 }
 function parentHistoryRow(entry, withDate = false) {
